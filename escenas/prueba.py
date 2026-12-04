@@ -214,7 +214,7 @@ def construir(args):
     objeto("Base", caja("Base", (3.6, 1.2, 0.4), (0, 0, 0.2)), m_base, maq)
     # postes que sostienen los ejes
     for x in (-0.9, 0.1):
-        objeto("Poste", caja("Poste", (0.12, 0.12, 1.0), (x, -0.32, 0.9)), m_base, maq)
+        objeto("Poste", caja("Poste", (0.12, 0.12, 1.0), (x, 0.32, 0.9)), m_base, maq)
 
     nA, nB, rA, rB = 18, 12, 0.6, 0.4
     gA = objeto("EngraneA", engrane("EngraneA", rA, nA, 0.18), m_engA, maq, (-0.9, 0, 1.4))
@@ -228,17 +228,17 @@ def construir(args):
 
     # Manivela (disco coaxial con el engrane B) + perno
     R, L = 0.25, 1.0
-    disco = objeto("Disco", cilindro_y("Disco", 0.32, 0.06), m_metal, maq, (0.1, 0.25, 1.4))
-    objeto("Perno", cilindro_y("Perno", 0.04, 0.14), m_acento, disco, (R, 0.06, 0))
+    disco = objeto("Disco", cilindro_y("Disco", 0.32, 0.06), m_metal, maq, (0.1, -0.25, 1.4))
+    objeto("Perno", cilindro_y("Perno", 0.04, 0.14), m_acento, disco, (R, -0.06, 0))
 
     # Biela (origen en un extremo, eje local Z)
     biela = objeto("Biela", caja("Biela", (0.07, 0.05, L), (0, 0, L / 2)), m_metal, maq)
     suavizar(biela, 1)
 
     # Camisa y piston
-    objeto("Camisa", cilindro_z("Camisa", 0.17, 0.55, True), m_base, maq, (0.1, 0.32, 2.55))
-    objeto("Soporte", caja("Soporte", (0.1, 0.1, 2.6), (0.62, 0.32, 1.7)), m_base, maq)
-    objeto("Brazo", caja("BrazoSop", (0.36, 0.08, 0.08), (0.445, 0.32, 2.9)), m_base, maq)
+    objeto("Camisa", cilindro_z("Camisa", 0.17, 0.55, True), m_base, maq, (0.1, -0.32, 2.55))
+    objeto("Soporte", caja("Soporte", (0.1, 0.1, 2.6), (0.62, -0.32, 1.7)), m_base, maq)
+    objeto("Brazo", caja("BrazoSop", (0.36, 0.08, 0.08), (0.445, -0.32, 2.9)), m_base, maq)
     piston = objeto("Piston", cilindro_z("Piston", 0.14, 0.3), m_engA, maq)
 
     # ---- Muneco liso
@@ -264,7 +264,7 @@ def construir(args):
     # ---- Poly Haven: barril y caja de herramientas (CC0, bajados en el render)
     a = args.assets
     importar_gltf(os.path.join(a, "barrel_03", "barrel_03.gltf"), "Barril", (2.9, 1.1, 0), 0.4)
-    importar_gltf(os.path.join(a, "metal_toolbox", "metal_toolbox.gltf"), "CajaHerr", (-2.2, 0.9, 0), -0.3)
+    importar_gltf(os.path.join(a, "metal_toolbox", "metal_toolbox.gltf"), "CajaHerr", (-2.2, 0.9, 0), -0.3, 2.0)
     mundo_hdri(os.path.join(a, "studio_small_09", "studio_small_09.hdr"), 0.7)
 
     # ---- Luz
@@ -330,8 +330,8 @@ def animar(o, inicio, fin, T):
         px, pz = cx + R * math.cos(ang), cz + R * math.sin(ang)
         dz = math.sqrt(L * L - (px - cx) ** 2)
         piston_z = pz + dz
-        poner(o["piston"], f, loc=(cx, 0.32, piston_z))
-        poner(o["biela"], f, loc=(px, 0.36, pz),
+        poner(o["piston"], f, loc=(cx, -0.32, piston_z))
+        poner(o["biela"], f, loc=(px, -0.36, pz),
               rot=(0, math.atan2(cx - px, piston_z - pz), 0))
 
         # Muneco: camina 0-8 s, gira, senala 10-15 s, camina otra vez 28-34 s

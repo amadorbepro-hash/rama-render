@@ -69,6 +69,29 @@ jobs:
           EOF
           cat "$GITHUB_OUTPUT"
 
+      # Blender se baja UNA vez aqui y los trabajos lo toman de la cache.
+      # [corrida 1] Con 4 trabajos bajando a la vez, blender.org le contesto
+      # 403 a uno; con 20 seria peor.
+      - name: Cachear Blender
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Descargar Blender ${{ env.BLENDER_VERSION }} de blender.org
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          ARCH=blender-${BLENDER_VERSION}-linux-x64.tar.xz
+          for i in 1 2 3 4 5; do
+            curl -fL -A "Mozilla/5.0 (rama-render CI)" -o /tmp/$ARCH               https://download.blender.org/release/Blender${BLENDER_SERIE}/$ARCH && break
+            echo "intento $i fallo; espero"; sleep $((i * 20))
+          done
+          echo "${BLENDER_SHA256}  /tmp/$ARCH" | sha256sum -c -
+          mkdir -p ~/blender
+          tar -xf /tmp/$ARCH -C ~/blender --strip-components=1
+
   render:
     needs: plan
     runs-on: ubuntu-24.04
@@ -91,23 +114,12 @@ jobs:
             libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 \
             libx11-6 libxext6 libxrandr2 libxinerama1 libxcursor1 ffmpeg
 
-      - name: Cachear Blender
-        id: cache-blender
-        uses: actions/cache@v4
+      - name: Tomar Blender de la cache (lo bajo el trabajo plan)
+        uses: actions/cache/restore@v4
         with:
           path: ~/blender
           key: blender-${{ env.BLENDER_VERSION }}-linux-x64
-
-      - name: Descargar Blender ${{ env.BLENDER_VERSION }} de blender.org
-        if: steps.cache-blender.outputs.cache-hit != 'true'
-        run: |
-          set -e
-          ARCH=blender-${BLENDER_VERSION}-linux-x64.tar.xz
-          curl -fL --retry 4 -o /tmp/$ARCH \
-            https://download.blender.org/release/Blender${BLENDER_SERIE}/$ARCH
-          echo "${BLENDER_SHA256}  /tmp/$ARCH" | sha256sum -c -
-          mkdir -p ~/blender
-          tar -xf /tmp/$ARCH -C ~/blender --strip-components=1
+          fail-on-cache-miss: true
 
       - name: Bajar recursos de Poly Haven (CC0, no se guardan en el repo)
         run: |
