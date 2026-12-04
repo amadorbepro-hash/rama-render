@@ -7,15 +7,15 @@ name: Prueba de render
 #
 # Solo se dispara a mano (pestana Actions > Prueba de render > Run workflow),
 # o desde la terminal:
-#   gh workflow run render.yml -f motores=ambos -f segundos=45 -f trozos=10
+#   gh workflow run render.yml -f motores=eevee -f segundos=45 -f trozos=10
 
 on:
   workflow_dispatch:
     inputs:
       motores:
-        description: 'Motor: ambos, eevee o cycles'
+        description: 'Motor: eevee (el del canal), cycles o ambos'
         required: false
-        default: 'ambos'
+        default: 'eevee'
       segundos:
         description: 'Duracion de la prueba en segundos (30 cuadros por segundo)'
         required: false
@@ -49,7 +49,7 @@ jobs:
       # comando, para que un input no pueda inyectar shell.
       - id: p
         env:
-          MOTORES: ${{ inputs.motores || 'ambos' }}
+          MOTORES: ${{ inputs.motores || 'eevee' }}
           SEGUNDOS: ${{ inputs.segundos || '45' }}
           TROZOS: ${{ inputs.trozos || '10' }}
         run: |
