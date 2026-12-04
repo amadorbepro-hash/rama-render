@@ -1,0 +1,7 @@
+assets/
+out/
+final/
+piezas/
+*.blend1
+__pycache__/
+.env

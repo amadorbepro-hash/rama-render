@@ -1,0 +1,207 @@
+name: Prueba de render
+
+# Pieza 1 del Proyecto Rama: comprobar que Blender renderiza sin pantalla en
+# las maquinas gratis de GitHub (repo publico: 4 CPU, 16 GB, sin GPU), medir
+# segundos por cuadro con EEVEE y con Cycles, y probar el render repartido en
+# varios trabajos a la vez, unido despues con ffmpeg.
+#
+# Solo se dispara a mano (pestana Actions > Prueba de render > Run workflow),
+# o desde la terminal:
+#   gh workflow run render.yml -f motores=ambos -f segundos=45 -f trozos=10
+
+on:
+  workflow_dispatch:
+    inputs:
+      motores:
+        description: 'Motor: ambos, eevee o cycles'
+        required: false
+        default: 'ambos'
+      segundos:
+        description: 'Duracion de la prueba en segundos (30 cuadros por segundo)'
+        required: false
+        default: '45'
+      trozos:
+        description: 'En cuantos trabajos paralelos se reparte cada motor (maximo 20 en total al mismo tiempo)'
+        required: false
+        default: '10'
+      muestras_cycles:
+        description: 'Muestras de Cycles (pocas + quitar ruido)'
+        required: false
+        default: '24'
+
+env:
+  BLENDER_VERSION: '5.2.5'
+  BLENDER_SERIE: '5.2'
+  # sha256 publicado en download.blender.org/release/Blender5.2/blender-5.2.5.sha256
+  BLENDER_SHA256: '6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204'
+  FPS: '30'
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      trozos: ${{ steps.p.outputs.trozos }}
+      motores: ${{ steps.p.outputs.motores }}
+    steps:
+      # Los inputs entran por variables de entorno, no interpolados dentro del
+      # comando, para que un input no pueda inyectar shell.
+      - id: p
+        env:
+          MOTORES: ${{ inputs.motores || 'ambos' }}
+          SEGUNDOS: ${{ inputs.segundos || '45' }}
+          TROZOS: ${{ inputs.trozos || '10' }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, math, os
+          m = os.environ["MOTORES"].strip().lower()
+          motores = {"ambos": ["eevee", "cycles"], "eevee": ["eevee"], "cycles": ["cycles"]}[m]
+          total = int(float(os.environ["SEGUNDOS"]) * int(os.environ["FPS"]))
+          n = max(1, min(int(os.environ["TROZOS"]), total))
+          por = math.ceil(total / n)
+          inc = []
+          for mo in motores:
+              for i in range(n):
+                  a, b = i * por + 1, min((i + 1) * por, total)
+                  if a <= b:
+                      inc.append({"motor": mo, "trozo": f"{i:02d}", "inicio": a, "fin": b})
+          print("trozos=" + json.dumps({"include": inc}))
+          print("motores=" + json.dumps(motores))
+          EOF
+          cat "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.trozos) }}
+    name: render ${{ matrix.motor }} ${{ matrix.trozo }} (${{ matrix.inicio }}-${{ matrix.fin }})
+    steps:
+      - uses: actions/checkout@v4
+
+      # Blender necesita estas librerias de X/GL aunque corra sin pantalla.
+      # xvfb + Mesa (llvmpipe) dan un OpenGL por software para EEVEE, que no
+      # puede correr sin OpenGL. ffmpeg no viene en la imagen ubuntu-24.04.
+      - name: Instalar dependencias de sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            xvfb xauth mesa-utils libgl1 libegl1 libglx-mesa0 libgl1-mesa-dri \
+            libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 \
+            libx11-6 libxext6 libxrandr2 libxinerama1 libxcursor1 ffmpeg
+
+      - name: Cachear Blender
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Descargar Blender ${{ env.BLENDER_VERSION }} de blender.org
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          ARCH=blender-${BLENDER_VERSION}-linux-x64.tar.xz
+          curl -fL --retry 4 -o /tmp/$ARCH \
+            https://download.blender.org/release/Blender${BLENDER_SERIE}/$ARCH
+          echo "${BLENDER_SHA256}  /tmp/$ARCH" | sha256sum -c -
+          mkdir -p ~/blender
+          tar -xf /tmp/$ARCH -C ~/blender --strip-components=1
+
+      - name: Bajar recursos de Poly Haven (CC0, no se guardan en el repo)
+        run: |
+          python3 scripts/descargar_polyhaven.py assets \
+            hdri:studio_small_09:1k model:barrel_03:1k model:metal_toolbox:1k
+
+      - name: Datos de la maquina
+        run: |
+          nproc; free -h; df -h /
+          ~/blender/blender --version | head -1
+
+      - name: Renderizar cuadros ${{ matrix.inicio }}-${{ matrix.fin }} con ${{ matrix.motor }}
+        env:
+          MOTOR: ${{ matrix.motor }}
+          INICIO: ${{ matrix.inicio }}
+          FIN: ${{ matrix.fin }}
+          SEGUNDOS: ${{ inputs.segundos || '45' }}
+          MUESTRAS: ${{ inputs.muestras_cycles || '24' }}
+        run: |
+          set -o pipefail
+          mkdir -p out
+          ARGS=(-b --factory-startup --python-exit-code 1)
+          PREFIJO=()
+          if [ "$MOTOR" = "eevee" ]; then
+            # EEVEE pide OpenGL: pantalla virtual + Mesa por software.
+            export LIBGL_ALWAYS_SOFTWARE=1
+            PREFIJO=(xvfb-run -a -s "-screen 0 1920x1080x24")
+            ARGS+=(--gpu-backend opengl)
+            "${PREFIJO[@]}" glxinfo -B | head -20 || true
+          fi
+          "${PREFIJO[@]}" ~/blender/blender "${ARGS[@]}" -P escenas/prueba.py -- \
+            --motor "$MOTOR" --inicio "$INICIO" --fin "$FIN" --segundos "$SEGUNDOS" \
+            --muestras-cycles "$MUESTRAS" \
+            --salida out/frames --assets assets --tiempos out/tiempos.json \
+            2>&1 | tee out/render.log
+
+      - name: Codificar el pedazo a mp4
+        env:
+          INICIO: ${{ matrix.inicio }}
+          FIN: ${{ matrix.fin }}
+        run: |
+          set -e
+          N=$((FIN - INICIO + 1))
+          ffmpeg -hide_banner -y -framerate "$FPS" -start_number "$INICIO" \
+            -i out/frames/f_%04d.png -frames:v "$N" \
+            -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 \
+            -video_track_timescale 15360 out/trozo.mp4
+          ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=nb_read_frames -of csv=p=0 out/trozo.mp4
+
+      - name: Subir el pedazo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trozo-${{ matrix.motor }}-${{ matrix.trozo }}
+          path: |
+            out/trozo.mp4
+            out/tiempos.json
+            out/render.log
+          retention-days: 7
+          if-no-files-found: warn
+
+  unir:
+    needs: [plan, render]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: ${{ fromJSON(needs.plan.outputs.motores) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: trozo-${{ matrix.motor }}-*
+          path: piezas
+
+      - name: Unir con ffmpeg y revisar cortes
+        env:
+          MOTOR: ${{ matrix.motor }}
+          SEGUNDOS: ${{ inputs.segundos || '45' }}
+        run: |
+          python3 scripts/unir_y_revisar.py piezas "$MOTOR" "$SEGUNDOS" final \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar el video de prueba
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.motor }}-${{ github.run_number }}
+          path: final/
+          retention-days: 14
+          if-no-files-found: error
