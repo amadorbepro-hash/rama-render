@@ -30,10 +30,12 @@ on:
         default: '24'
 
 env:
-  BLENDER_VERSION: '5.2.5'
-  BLENDER_SERIE: '5.2'
-  # sha256 publicado en download.blender.org/release/Blender5.2/blender-5.2.5.sha256
-  BLENDER_SHA256: '6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204'
+  BLENDER_VERSION: '5.3.0'
+  BLENDER_SERIE: '5.3'
+  # sha256 publicado en download.blender.org/release/Blender5.3/blender-5.3.0.sha256
+  # [5.3.0] Misma version que la PC del usuario (Microsoft Store; la 5.2.5 la
+  # bloquea Smart App Control). La 5.2.5 se midio en las corridas 1 y 2.
+  BLENDER_SHA256: 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05'
   FPS: '30'
 
 jobs:
