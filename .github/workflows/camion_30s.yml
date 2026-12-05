@@ -1,0 +1,196 @@
+name: Video 01 - prueba de 30 s
+
+# Prueba de 30 s del video "How Long Would You Last Inside a Garbage Truck?".
+# El trabajo "preparar" baja una sola vez Blender, MPFB (+ paquetes CC0 de
+# MakeHuman), los modelos de Sketchfab (CC-BY, con el secreto) y el HDRI de
+# Poly Haven, y los deja en la cache. Nada de eso se guarda en el repositorio.
+#   gh workflow run camion_30s.yml -f trozos=15
+
+on:
+  workflow_dispatch:
+    inputs:
+      trozos:
+        description: 'Trabajos en paralelo (maximo 20)'
+        required: false
+        default: '15'
+      muestras:
+        description: 'Muestras de EEVEE'
+        required: false
+        default: '16'
+      porcentaje:
+        description: 'Resolucion en % de 1920x1080'
+        required: false
+        default: '100'
+
+permissions:
+  contents: read
+
+env:
+  BLENDER_VERSION: '5.3.0'
+  BLENDER_SERIE: '5.3'
+  BLENDER_SHA256: 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05'
+  MPFB_URL: 'https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip'
+  MPFB_SHA256: 'c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad'
+  SKETCHFAB: '9aee01b569f043b290cd7dc1abf38b71 cd134204748b4e28a9e3494638cc595f'
+  POLYHAVEN: 'hdri:stuttgart_suburbs:4k'
+  CLAVE_ASSETS: 'video01-assets-v1'
+  CLAVE_MPFB: 'mpfb-2.0.18-system-skins02-v1'
+  FPS: '30'
+  CUADROS: '900'
+
+jobs:
+  preparar:
+    runs-on: ubuntu-24.04
+    outputs:
+      trozos: ${{ steps.p.outputs.trozos }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          TROZOS: ${{ inputs.trozos || '15' }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, math, os
+          total = int(os.environ["CUADROS"])
+          n = max(1, min(int(os.environ["TROZOS"]), 20))
+          por = math.ceil(total / n)
+          inc = [{"trozo": f"{i:02d}", "inicio": i * por + 1, "fin": min((i + 1) * por, total)}
+                 for i in range(n) if i * por + 1 <= total]
+          print("trozos=" + json.dumps({"include": inc}))
+          EOF
+
+      - name: Cache de Blender
+        id: cb
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+      - name: Descargar Blender
+        if: steps.cb.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          ARCH=blender-${BLENDER_VERSION}-linux-x64.tar.xz
+          for i in 1 2 3 4 5; do
+            curl -fL -A "Mozilla/5.0 (rama-render CI)" -o /tmp/$ARCH \
+              https://download.blender.org/release/Blender${BLENDER_SERIE}/$ARCH && break
+            sleep $((i * 20))
+          done
+          echo "${BLENDER_SHA256}  /tmp/$ARCH" | sha256sum -c -
+          mkdir -p ~/blender && tar -xf /tmp/$ARCH -C ~/blender --strip-components=1
+
+      - name: Cache de MPFB y paquetes CC0
+        id: cm
+        uses: actions/cache@v4
+        with:
+          path: ~/.config/blender
+          key: ${{ env.CLAVE_MPFB }}
+      - name: Instalar MPFB y paquetes CC0 de MakeHuman
+        if: steps.cm.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends \
+            libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1
+          curl -fL -o /tmp/mpfb.zip "$MPFB_URL"
+          echo "${MPFB_SHA256}  /tmp/mpfb.zip" | sha256sum -c -
+          ~/blender/blender -b --command extension install-file -r user_default -e /tmp/mpfb.zip
+          curl -fL -o /tmp/system.zip https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+          curl -fL -o /tmp/skins02.zip https://files.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip
+          ~/blender/blender -b --python-exit-code 1 -P scripts/instalar_mpfb.py -- /tmp/system.zip /tmp/skins02.zip
+          ls ~/.config/blender/${BLENDER_SERIE}/extensions/.user/user_default/mpfb/data
+
+      - name: Cache de modelos y HDRI
+        id: ca
+        uses: actions/cache@v4
+        with:
+          path: assets
+          key: ${{ env.CLAVE_ASSETS }}
+      - name: Descargar modelos (Sketchfab CC-BY) y HDRI (Poly Haven CC0)
+        if: steps.ca.outputs.cache-hit != 'true'
+        env:
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+        run: |
+          set -e
+          python3 scripts/descargar_sketchfab.py assets/sketchfab $SKETCHFAB
+          python3 scripts/descargar_polyhaven.py assets/polyhaven $POLYHAVEN
+
+  render:
+    needs: preparar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.preparar.outputs.trozos) }}
+    name: render ${{ matrix.trozo }} (${{ matrix.inicio }}-${{ matrix.fin }})
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias de sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            xvfb xauth mesa-utils libgl1 libegl1 libglx-mesa0 libgl1-mesa-dri \
+            libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 \
+            libx11-6 libxext6 libxrandr2 libxinerama1 libxcursor1 ffmpeg
+      - uses: actions/cache/restore@v4
+        with: { path: ~/blender, key: 'blender-${{ env.BLENDER_VERSION }}-linux-x64', fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: ~/.config/blender, key: '${{ env.CLAVE_MPFB }}', fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: assets, key: '${{ env.CLAVE_ASSETS }}', fail-on-cache-miss: true }
+      - name: Renderizar cuadros ${{ matrix.inicio }}-${{ matrix.fin }}
+        env:
+          INICIO: ${{ matrix.inicio }}
+          FIN: ${{ matrix.fin }}
+          MUESTRAS: ${{ inputs.muestras || '16' }}
+          PORCENTAJE: ${{ inputs.porcentaje || '100' }}
+        run: |
+          set -o pipefail
+          mkdir -p out
+          export LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a -s "-screen 0 1920x1080x24" ~/blender/blender -b --gpu-backend opengl \
+            --python-exit-code 1 -P escenas/render_camion_30s.py -- \
+            --assets assets --inicio "$INICIO" --fin "$FIN" --muestras "$MUESTRAS" \
+            --porcentaje "$PORCENTAJE" --salida out/frames --tiempos out/tiempos.json \
+            2>&1 | tee out/render.log
+      - name: Codificar el pedazo
+        env:
+          INICIO: ${{ matrix.inicio }}
+          FIN: ${{ matrix.fin }}
+        run: |
+          set -e
+          N=$((FIN - INICIO + 1))
+          ffmpeg -hide_banner -y -framerate "$FPS" -start_number "$INICIO" \
+            -i out/frames/f_%04d.png -frames:v "$N" -vf "scale=1920:1080:flags=lanczos" \
+            -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 \
+            -video_track_timescale 15360 out/trozo.mp4
+      - name: Subir el pedazo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trozo-eevee-${{ matrix.trozo }}
+          path: |
+            out/trozo.mp4
+            out/tiempos.json
+            out/render.log
+          retention-days: 7
+          if-no-files-found: warn
+
+  unir:
+    needs: render
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: trozo-eevee-*
+          path: piezas
+      - name: Unir y revisar cortes
+        run: python3 scripts/unir_y_revisar.py piezas eevee 30 final | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video01-prueba30s-${{ github.run_number }}
+          path: final/
+          retention-days: 14
+          if-no-files-found: error
