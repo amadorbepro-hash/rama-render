@@ -1,0 +1,32 @@
+name: Descargar modelos de Sketchfab
+
+# Se lanza a mano. Baja modelos CC0 / CC-BY / CC-BY-SA con el secreto
+# SKETCHFAB_API_TOKEN y los entrega como archivo descargable por 3 dias,
+# para armar las vistas previas en la PC. Nunca se guardan en el repositorio.
+
+on:
+  workflow_dispatch:
+    inputs:
+      uids:
+        description: "IDs de Sketchfab separados por espacio"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        env:
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+          UIDS: ${{ inputs.uids }}
+        run: python3 scripts/descargar_sketchfab.py modelos $UIDS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modelos-sketchfab
+          path: modelos
+          retention-days: 3
