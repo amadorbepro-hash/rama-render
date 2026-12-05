@@ -1,0 +1,86 @@
+name: Prueba de velocidad en Modal (GPU)
+
+# Renderiza la escena del video 01 en una GPU de Modal para medir segundos por cuadro.
+# Necesita dos secretos que pone el usuario (nunca en el repositorio):
+#   gh secret set MODAL_TOKEN_ID      gh secret set MODAL_TOKEN_SECRET
+# Usa las caches que deja el flujo camion_30s.yml (MPFB + paquetes CC0, modelos y HDRI);
+# las sube a un Volume privado de Modal ("rama-datos").
+#   gh workflow run modal_prueba.yml -f modo=muestra -f motor=eevee
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'muestra (60 cuadros) o completo (900)'
+        required: false
+        default: 'muestra'
+      motor:
+        description: 'eevee o cycles'
+        required: false
+        default: 'eevee'
+      gpu:
+        description: 'T4, L4 o A10'
+        required: false
+        default: 'T4'
+      muestras:
+        description: 'Muestras'
+        required: false
+        default: '16'
+
+permissions:
+  contents: read
+
+env:
+  CLAVE_ASSETS: 'video01-assets-v1'
+  CLAVE_MPFB: 'mpfb-2.0.18-system-skins02-v1'
+
+jobs:
+  modal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar secretos
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+            echo "Faltan los secretos MODAL_TOKEN_ID y MODAL_TOKEN_SECRET"; exit 1
+          fi
+      - uses: actions/cache/restore@v4
+        with: { path: ~/.config/blender, key: '${{ env.CLAVE_MPFB }}', fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: assets, key: '${{ env.CLAVE_ASSETS }}', fail-on-cache-miss: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Instalar Modal
+        run: pip install modal
+      - name: Subir datos al Volume privado
+        run: |
+          set -e
+          tar -cf datos.tar -C ~ .config/blender -C "$GITHUB_WORKSPACE" assets
+          ls -lh datos.tar
+          modal volume create rama-datos || true
+          modal volume put --force rama-datos datos.tar /datos.tar
+      - name: Renderizar en Modal
+        env:
+          MODO: ${{ inputs.modo }}
+          MOTOR: ${{ inputs.motor }}
+          GPU: ${{ inputs.gpu }}
+          MUESTRAS: ${{ inputs.muestras }}
+        run: |
+          modal run modal/prueba_t4.py --modo "$MODO" --motor "$MOTOR" --gpu "$GPU" \
+            --muestras "$MUESTRAS" --salida modal_out | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Unir el video (modo completo)
+        if: ${{ inputs.modo == 'completo' }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          python3 scripts/unir_y_revisar.py modal_out/piezas ${{ inputs.motor }} 30 modal_out/final
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modal-${{ inputs.modo }}-${{ inputs.motor }}-${{ inputs.gpu }}-${{ github.run_number }}
+          path: modal_out/
+          retention-days: 7
+          if-no-files-found: warn

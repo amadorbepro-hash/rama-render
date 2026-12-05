@@ -28,7 +28,38 @@ def args():
     p.add_argument("--tiempos", default="out/tiempos.json")
     p.add_argument("--muestras", type=int, default=16)
     p.add_argument("--porcentaje", type=int, default=100)
+    p.add_argument("--motor", choices=["eevee", "cycles"], default="eevee")
     return p.parse_args(argv)
+
+
+def _motor(sc, a):
+    """Deja el motor pedido y devuelve en qué hardware corre de verdad."""
+    if a.motor == "eevee":
+        try:
+            import gpu
+            return f"{gpu.platform.vendor_get()} | {gpu.platform.renderer_get()}"
+        except Exception as e:  # sin contexto de GPU
+            return f"desconocido ({e})"
+    sc.render.engine = "CYCLES"
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for tipo in ("OPTIX", "CUDA"):
+        try:
+            prefs.compute_device_type = tipo
+            prefs.get_devices()
+        except TypeError:
+            continue
+        gpus = [d for d in prefs.devices if d.type == tipo]
+        if gpus:
+            for d in prefs.devices:
+                d.use = d.type == tipo
+            sc.cycles.device = "GPU"
+            sc.cycles.samples = a.muestras
+            sc.cycles.use_denoising = True
+            sc.cycles.denoiser = "OPTIX" if tipo == "OPTIX" else "OPENIMAGEDENOISE"
+            return f"{tipo} | " + ", ".join(d.name for d in gpus)
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = a.muestras
+    return "CPU (no se encontró GPU)"
 
 
 def main():
@@ -43,6 +74,7 @@ def main():
     sc = camion_30s.armar(os.path.abspath(a.assets))
     r = sc.render
     sc.eevee.taa_render_samples = a.muestras
+    dispositivo = _motor(sc, a)
     r.resolution_percentage = a.porcentaje
     r.image_settings.file_format = "PNG"
     r.image_settings.color_mode = "RGB"
@@ -55,7 +87,7 @@ def main():
     if previas:
         sc.camera = previas[-1].camera
     preparacion = time.perf_counter() - t0
-    print(f"Escena lista en {preparacion:.1f} s; motor {r.engine}", flush=True)
+    print(f"Escena lista en {preparacion:.1f} s; motor {r.engine}; dispositivo {dispositivo}", flush=True)
 
     tiempos, marca = [], {}
     bpy.app.handlers.render_pre.append(lambda *_: marca.__setitem__("t", time.perf_counter()))
@@ -69,9 +101,12 @@ def main():
     t1 = time.perf_counter()
     bpy.ops.render.render(animation=True)
     total = time.perf_counter() - t1
+    if a.motor == "eevee":  # el contexto de GPU ya existe después del primer cuadro
+        dispositivo = _motor(sc, a)
+        print(f"EEVEE corrió en: {dispositivo}", flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(a.tiempos)), exist_ok=True)
     with open(a.tiempos, "w") as fh:
-        json.dump(dict(motor="eevee", inicio=a.inicio, fin=a.fin, cuadros=len(tiempos),
+        json.dump(dict(motor=a.motor, dispositivo=dispositivo, inicio=a.inicio, fin=a.fin, cuadros=len(tiempos),
                        preparacion_s=preparacion, render_total_s=total, por_cuadro_s=tiempos,
                        version_blender=bpy.app.version_string), fh, indent=1)
     print(f"Render: {len(tiempos)} cuadros en {total:.1f} s", flush=True)

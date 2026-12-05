@@ -1,0 +1,143 @@
+"""Prueba de velocidad en Modal: la misma escena del video 01, renderizada en GPU NVIDIA.
+
+Lo lanza el flujo .github/workflows/modal_prueba.yml (no hace falta Modal en la PC).
+Antes, ese flujo sube a un Volume privado de Modal ("rama-datos") el archivo datos.tar
+con MPFB + paquetes CC0 (~/.config/blender) y los modelos/HDRI (assets/). El Volume es
+privado de la cuenta: no se publica nada (misma regla que la cache de GitHub).
+
+Modos:
+  muestra   3 tramos de 20 cuadros (6 s, 14 s y 27.5 s del video) -> mide s/cuadro
+  completo  los 900 cuadros en 15 trozos (como en GitHub), máximo 10 GPUs a la vez
+
+    modal run modal/prueba_t4.py --modo muestra --motor eevee --gpu T4
+"""
+import json
+import os
+import statistics
+import subprocess
+import tarfile
+import time
+from pathlib import Path
+
+import modal
+
+BLENDER_VERSION = "5.3.0"
+BLENDER_SHA256 = "dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05"
+BLENDER_URL = (f"https://download.blender.org/release/Blender{BLENDER_VERSION.rsplit('.', 1)[0]}/"
+               f"blender-{BLENDER_VERSION}-linux-x64.tar.xz")
+# Precios de modal.com/pricing (leídos el 2026-12-05), en dólares por segundo.
+PRECIO_GPU = {"T4": 0.000150, "L4": 0.000206, "A10": 0.000275}
+PRECIO_CPU_NUCLEO = 0.0000131
+PRECIO_GIB = 0.00000222
+
+AQUI = Path(__file__).resolve().parent
+app = modal.App("rama-prueba-gpu")
+datos = modal.Volume.from_name("rama-datos", create_if_missing=True)
+
+imagen = (
+    modal.Image.debian_slim(python_version="3.11")
+    .apt_install("curl", "xz-utils", "ffmpeg",
+                 "libxi6", "libxxf86vm1", "libxfixes3", "libxrender1", "libxkbcommon0",
+                 "libsm6", "libice6", "libx11-6", "libxext6", "libgl1", "libegl1",
+                 "libglvnd0", "libglx0", "libopengl0")
+    .run_commands(
+        f"curl -fL -A 'Mozilla/5.0 (rama-render)' -o /tmp/b.tar.xz {BLENDER_URL}",
+        f"echo '{BLENDER_SHA256}  /tmp/b.tar.xz' | sha256sum -c -",
+        "mkdir -p /opt/blender && tar -xf /tmp/b.tar.xz -C /opt/blender --strip-components=1"
+        " && rm /tmp/b.tar.xz",
+    )
+    # Pide al runtime de NVIDIA también las librerías gráficas (EGL), no solo CUDA.
+    .env({"NVIDIA_DRIVER_CAPABILITIES": "all"})
+    .add_local_dir(AQUI.parent / "escenas", "/root/escenas")
+)
+
+
+def _preparar():
+    if not Path("/root/.config/blender").exists():
+        with tarfile.open("/datos/datos.tar") as t:
+            t.extractall("/root")
+
+
+@app.function(image=imagen, gpu="T4", volumes={"/datos": datos}, timeout=4 * 3600,
+              max_containers=10, cpu=4, memory=16384)
+def renderizar(inicio: int, fin: int, motor: str, muestras: int):
+    t0 = time.time()
+    _preparar()
+    smi = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total",
+                          "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
+    out = Path("/tmp/out")
+    cmd = ["/opt/blender/blender", "-b", "--python-exit-code", "1",
+           "-P", "/root/escenas/render_camion_30s.py", "--",
+           "--assets", "/root/assets", "--inicio", str(inicio), "--fin", str(fin),
+           "--muestras", str(muestras), "--motor", motor,
+           "--salida", str(out / "frames"), "--tiempos", str(out / "tiempos.json")]
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    log = (p.stdout + p.stderr)[-6000:]
+    if p.returncode != 0:
+        return dict(ok=False, inicio=inicio, fin=fin, gpu=smi, log=log,
+                    segundos_contenedor=time.time() - t0)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", "30",
+                    "-start_number", str(inicio), "-i", str(out / "frames" / "f_%04d.png"),
+                    "-frames:v", str(fin - inicio + 1), "-c:v", "libx264", "-preset", "medium",
+                    "-crf", "18", "-pix_fmt", "yuv420p", "-g", "60",
+                    "-video_track_timescale", "15360", str(out / "trozo.mp4")], check=True)
+    return dict(ok=True, inicio=inicio, fin=fin, gpu=smi, log=log,
+                tiempos=json.loads((out / "tiempos.json").read_text()),
+                mp4=(out / "trozo.mp4").read_bytes(),
+                segundos_contenedor=time.time() - t0)
+
+
+@app.local_entrypoint()
+def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: str = "T4",
+         salida: str = "modal_out"):
+    if modo == "muestra":
+        tramos = [(181, 200), (421, 440), (826, 845)]
+    else:
+        tramos = [(i * 60 + 1, (i + 1) * 60) for i in range(15)]
+    f = renderizar.with_options(gpu=gpu)
+    t0 = time.time()
+    resultados = list(f.starmap([(a, b, motor, muestras) for a, b in tramos],
+                                return_exceptions=True))
+    pared = time.time() - t0
+
+    base = Path(salida)
+    base.mkdir(parents=True, exist_ok=True)
+    por_cuadro, contenedor, fallas, dispositivos = [], 0.0, [], set()
+    for i, r in enumerate(resultados):
+        if isinstance(r, Exception):
+            fallas.append(f"tramo {tramos[i]}: {r!r}")
+            continue
+        contenedor += r["segundos_contenedor"]
+        d = base / "piezas" / f"trozo-{motor}-{i:02d}"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "render.log").write_text(r["log"])
+        if not r["ok"]:
+            fallas.append(f"tramo {tramos[i]} falló (ver {d}/render.log)")
+            continue
+        (d / "trozo.mp4").write_bytes(r["mp4"])
+        (d / "tiempos.json").write_text(json.dumps(r["tiempos"], indent=1))
+        por_cuadro += r["tiempos"]["por_cuadro_s"]
+        dispositivos.add(f"{r['gpu']} -> {r['tiempos'].get('dispositivo')}")
+
+    costo_s = PRECIO_GPU.get(gpu, 0) + 4 * PRECIO_CPU_NUCLEO + 16 * PRECIO_GIB
+    med = statistics.median(por_cuadro) if por_cuadro else None
+    cuadros_mes = 8 * 7 * 60 * 30  # 8 videos de 7 min a 30 cuadros por segundo
+    resumen = dict(
+        modo=modo, motor=motor, gpu=gpu, muestras=muestras,
+        dispositivos=sorted(dispositivos), fallas=fallas,
+        cuadros=len(por_cuadro),
+        s_por_cuadro_mediana=med,
+        s_por_cuadro_max=max(por_cuadro) if por_cuadro else None,
+        segundos_de_contenedor=round(contenedor),
+        minutos_de_reloj=round(pared / 60, 1),
+        costo_de_esta_prueba_usd=round(contenedor * costo_s, 3),
+        estimado_mes_8_videos_7min=dict(
+            horas_gpu=round(cuadros_mes * med / 3600, 1) if med else None,
+            usd=round(cuadros_mes * med * costo_s, 2) if med else None,
+            nota="solo render; sin contar la preparación de cada contenedor ni re-renders",
+        ),
+    )
+    (base / "resumen.json").write_text(json.dumps(resumen, indent=1, ensure_ascii=False))
+    print(json.dumps(resumen, indent=1, ensure_ascii=False))
+    if not por_cuadro:
+        raise SystemExit("Ningún tramo salió bien")
