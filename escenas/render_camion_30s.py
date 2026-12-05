@@ -29,6 +29,7 @@ def args():
     p.add_argument("--muestras", type=int, default=16)
     p.add_argument("--porcentaje", type=int, default=100)
     p.add_argument("--motor", choices=["eevee", "cycles"], default="eevee")
+    p.add_argument("--fps", type=int, default=30)
     return p.parse_args(argv)
 
 
@@ -71,6 +72,7 @@ def main():
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o, do_unlink=True)
     import camion_30s
+    camion_30s.FPS = a.fps  # todas las llaves y cortes se calculan en segundos con s()
     sc = camion_30s.armar(os.path.abspath(a.assets))
     r = sc.render
     sc.eevee.taa_render_samples = a.muestras
@@ -106,7 +108,7 @@ def main():
         print(f"EEVEE corrió en: {dispositivo}", flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(a.tiempos)), exist_ok=True)
     with open(a.tiempos, "w") as fh:
-        json.dump(dict(motor=a.motor, dispositivo=dispositivo, inicio=a.inicio, fin=a.fin, cuadros=len(tiempos),
+        json.dump(dict(motor=a.motor, fps=a.fps, dispositivo=dispositivo, inicio=a.inicio, fin=a.fin, cuadros=len(tiempos),
                        preparacion_s=preparacion, render_total_s=total, por_cuadro_s=tiempos,
                        version_blender=bpy.app.version_string), fh, indent=1)
     print(f"Render: {len(tiempos)} cuadros en {total:.1f} s", flush=True)

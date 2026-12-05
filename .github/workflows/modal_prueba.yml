@@ -26,6 +26,10 @@ on:
         description: 'Muestras'
         required: false
         default: '16'
+      fps:
+        description: 'Cuadros por segundo'
+        required: false
+        default: '24'
 
 permissions:
   contents: read
@@ -69,10 +73,11 @@ jobs:
           MOTOR: ${{ inputs.motor }}
           GPU: ${{ inputs.gpu }}
           MUESTRAS: ${{ inputs.muestras }}
+          FPS: ${{ inputs.fps }}
         run: |
           set -o pipefail
           modal run modal/prueba_t4.py --modo "$MODO" --motor "$MOTOR" --gpu "$GPU" \
-            --muestras "$MUESTRAS" --salida modal_out | tee -a "$GITHUB_STEP_SUMMARY"
+            --muestras "$MUESTRAS" --fps "$FPS" --salida modal_out | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Unir el video (modo completo)
         if: ${{ inputs.modo == 'completo' }}
         run: |

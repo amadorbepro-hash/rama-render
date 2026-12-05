@@ -60,7 +60,7 @@ def _preparar():
 
 @app.function(image=imagen, gpu="T4", volumes={"/datos": datos}, timeout=4 * 3600,
               max_containers=10, cpu=4, memory=16384)
-def renderizar(inicio: int, fin: int, motor: str, muestras: int):
+def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30):
     t0 = time.time()
     _preparar()
     smi = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total",
@@ -69,14 +69,14 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int):
     cmd = ["/opt/blender/blender", "-b", "--python-exit-code", "1",
            "-P", "/root/escenas/render_camion_30s.py", "--",
            "--assets", "/root/assets", "--inicio", str(inicio), "--fin", str(fin),
-           "--muestras", str(muestras), "--motor", motor,
+           "--muestras", str(muestras), "--motor", motor, "--fps", str(fps),
            "--salida", str(out / "frames"), "--tiempos", str(out / "tiempos.json")]
     p = subprocess.run(cmd, capture_output=True, text=True)
     log = (p.stdout + p.stderr)[-6000:]
     if p.returncode != 0:
         return dict(ok=False, inicio=inicio, fin=fin, gpu=smi, log=log,
                     segundos_contenedor=time.time() - t0)
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", "30",
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(fps),
                     "-start_number", str(inicio), "-i", str(out / "frames" / "f_%04d.png"),
                     "-frames:v", str(fin - inicio + 1), "-c:v", "libx264", "-preset", "medium",
                     "-crf", "18", "-pix_fmt", "yuv420p", "-g", "60",
@@ -89,14 +89,16 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int):
 
 @app.local_entrypoint()
 def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: str = "T4",
-         salida: str = "modal_out"):
-    if modo == "muestra":
-        tramos = [(181, 200), (421, 440), (826, 845)]
+         salida: str = "modal_out", fps: int = 30):
+    total = 30 * fps
+    if modo == "muestra":  # 20 cuadros desde los 6 s, 14 s y 27.5 s
+        tramos = [(round(t * fps) + 1, round(t * fps) + 20) for t in (6.0, 14.0, 27.5)]
     else:
-        tramos = [(i * 60 + 1, (i + 1) * 60) for i in range(15)]
+        por = -(-total // 15)
+        tramos = [(i * por + 1, min((i + 1) * por, total)) for i in range(15) if i * por < total]
     f = renderizar.with_options(gpu=gpu)
     t0 = time.time()
-    resultados = list(f.starmap([(a, b, motor, muestras) for a, b in tramos],
+    resultados = list(f.starmap([(a, b, motor, muestras, fps) for a, b in tramos],
                                 return_exceptions=True))
     pared = time.time() - t0
 
@@ -121,9 +123,9 @@ def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: s
 
     costo_s = PRECIO_GPU.get(gpu, 0) + 4 * PRECIO_CPU_NUCLEO + 16 * PRECIO_GIB
     med = statistics.median(por_cuadro) if por_cuadro else None
-    cuadros_mes = 8 * 7 * 60 * 30  # 8 videos de 7 min a 30 cuadros por segundo
+    cuadros_mes = 8 * 7 * 60 * fps  # 8 videos de 7 min
     resumen = dict(
-        modo=modo, motor=motor, gpu=gpu, muestras=muestras,
+        modo=modo, motor=motor, gpu=gpu, muestras=muestras, fps=fps,
         dispositivos=sorted(dispositivos), fallas=fallas,
         cuadros=len(por_cuadro),
         s_por_cuadro_mediana=med,
