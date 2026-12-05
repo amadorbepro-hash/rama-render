@@ -70,6 +70,7 @@ jobs:
           GPU: ${{ inputs.gpu }}
           MUESTRAS: ${{ inputs.muestras }}
         run: |
+          set -o pipefail
           modal run modal/prueba_t4.py --modo "$MODO" --motor "$MOTOR" --gpu "$GPU" \
             --muestras "$MUESTRAS" --salida modal_out | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Unir el video (modo completo)
