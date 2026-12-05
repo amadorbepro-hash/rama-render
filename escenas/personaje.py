@@ -102,6 +102,26 @@ def _pintar_playera(obj):
         nt.links.new(tinte.outputs["Result"], bsdf.inputs["Base Color"])
 
 
+def _ojos_y_piel(rig, humano):
+    """Ojos café claro con brillo (los de fábrica se ven rojos) y piel más cálida."""
+    imagen = _archivo("eyes", "materials", ext="brownlight_eye.png")  # del paquete de sistema CC0
+    ojos = next(o for o in rig.children_recursive if "high-poly" in o.name)
+    for mat in ojos.data.materials:
+        nt = mat.node_tree
+        tex = next((n for n in nt.nodes if n.type == "TEX_IMAGE"), None)
+        if tex:
+            tex.image = bpy.data.images.load(imagen, check_existing=True)
+        bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        bsdf.inputs["Roughness"].default_value = 0.15
+        bsdf.inputs["Coat Weight"].default_value = 1.0
+    for mat in humano.data.materials:
+        g = next((n for n in mat.node_tree.nodes if n.type == "GROUP"), None)
+        if g and "colorMixIn" in g.inputs:
+            g.inputs["colorMixIn"].default_value = (1.0, 0.55, 0.4, 1)
+            g.inputs["colorMixInStrength"].default_value = 0.18
+            g.inputs["Contrast"].default_value = 0.1
+
+
 def construir(nombre="Tipo"):
     humano = H.create_human(macro_detail_dict={**T.get_default_macro_info_dict(), **MACRO})
     humano.name = nombre
@@ -119,6 +139,7 @@ def construir(nombre="Tipo"):
         T.load_target(humano, os.path.join(unidades, objetivo + ".target.gz"), weight=0.0, name="x_" + objetivo)
         humano.data.shape_keys.key_blocks["x_" + objetivo].slider_max = 3.0
     H.refit(humano)
+    _ojos_y_piel(rig, humano)
 
     # Estilo: cabeza un poco más grande; brazos abajo (de pose en T a relajado).
     pb = rig.pose.bones
