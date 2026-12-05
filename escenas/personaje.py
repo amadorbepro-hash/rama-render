@@ -75,7 +75,7 @@ def _archivo(*partes, ext=".mhclo"):
 
 
 def _pintar_playera(obj):
-    """Tiñe de naranja solo lo blanco (la playera); los jeans quedan igual."""
+    """Pinta de naranja liso la playera (sin el logo de fábrica); los jeans quedan igual."""
     for mat in obj.data.materials:
         nt = mat.node_tree
         bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
@@ -86,19 +86,30 @@ def _pintar_playera(obj):
         hsv = nt.nodes.new("ShaderNodeSeparateColor")
         hsv.mode = "HSV"
         nt.links.new(origen, hsv.inputs[0])
-        # máscara = (1 - saturación) * valor, apretada para quedarse con lo blanco
-        inv = nt.nodes.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1
-        nt.links.new(hsv.outputs[1], inv.inputs[1])
-        mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
-        nt.links.new(inv.outputs[0], mul.inputs[0]); nt.links.new(hsv.outputs[2], mul.inputs[1])
+        # máscara por zona de la textura: la playera (con su logo naranja) ocupa la parte
+        # de arriba (v > 0.6); los jeans, la de abajo.
+        uv = nt.nodes.new("ShaderNodeTexCoord")
+        xyz = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(uv.outputs["UV"], xyz.inputs[0])
         rampa = nt.nodes.new("ShaderNodeMapRange")
-        rampa.inputs["From Min"].default_value = 0.3
-        rampa.inputs["From Max"].default_value = 0.45
-        nt.links.new(mul.outputs[0], rampa.inputs["Value"])
-        tinte = nt.nodes.new("ShaderNodeMix"); tinte.data_type = "RGBA"; tinte.blend_type = "MULTIPLY"
-        tinte.inputs["B"].default_value = NARANJA
+        rampa.inputs["From Min"].default_value = 0.585
+        rampa.inputs["From Max"].default_value = 0.6
+        nt.links.new(xyz.outputs["Y"], rampa.inputs["Value"])
+        # naranja casi liso: solo conserva un poco de la sombra de los pliegues (borra el logo)
+        luz = nt.nodes.new("ShaderNodeMapRange")
+        luz.inputs["From Min"].default_value = 0.0
+        luz.inputs["From Max"].default_value = 1.0
+        luz.inputs["To Min"].default_value = 0.8
+        luz.inputs["To Max"].default_value = 1.0
+        nt.links.new(hsv.outputs[2], luz.inputs["Value"])
+        liso = nt.nodes.new("ShaderNodeMix"); liso.data_type = "RGBA"; liso.blend_type = "MULTIPLY"
+        liso.inputs["Factor"].default_value = 1.0
+        liso.inputs["A"].default_value = NARANJA
+        nt.links.new(luz.outputs[0], liso.inputs["B"])
+        tinte = nt.nodes.new("ShaderNodeMix"); tinte.data_type = "RGBA"
         nt.links.new(rampa.outputs[0], tinte.inputs["Factor"])
         nt.links.new(origen, tinte.inputs["A"])
+        nt.links.new(liso.outputs["Result"], tinte.inputs["B"])
         nt.links.new(tinte.outputs["Result"], bsdf.inputs["Base Color"])
 
 

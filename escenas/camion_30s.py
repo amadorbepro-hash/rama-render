@@ -36,6 +36,18 @@ COLORES = {
 }
 
 
+# El camión se agranda para que el personaje (cabeza x1.22) se vea atrapado de verdad.
+# Todas las posiciones de la escena se escriben en medidas del camión original y pasan por E().
+K = 1.3
+
+
+def E(*v):
+    """Coordenada del camión original -> escena agrandada."""
+    if len(v) == 1:
+        v = v[0]
+    return Vector(v) * K
+
+
 def s(seg):
     """Segundos a cuadro."""
     return int(round(seg * FPS)) + 1
@@ -82,6 +94,11 @@ def _mugre(mat, color, metal, rugosidad):
 
 def camion(assets):
     col, nuevos = _importar(os.path.join(assets, "sketchfab", CAMION, "scene.gltf"), "camion")
+    for o in nuevos:
+        if o.parent is None:
+            o.location = o.location * K
+            o.scale = o.scale * K
+    bpy.context.view_layer.update()
     # Objetos que no deben salir nunca en imagen (banderas/carteles tirados en el piso).
     for o in [o for o in nuevos if o.name.startswith("PlaneShape")]:
         for c in o.children_recursive:
@@ -93,7 +110,7 @@ def camion(assets):
             bm = bmesh.new()
             bm.from_mesh(o.data)
             mw = o.matrix_world
-            borrar = [f for f in bm.faces if max((mw @ v.co).z for v in f.verts) < 0.3]
+            borrar = [f for f in bm.faces if max((mw @ v.co).z for v in f.verts) < 0.3 * K]
             bmesh.ops.delete(bm, geom=borrar, context="FACES")
             bm.to_mesh(o.data)
             bm.free()
@@ -129,7 +146,10 @@ def bolsas(assets, semilla=3, cuantas=12):
         b = modelos[i % len(modelos)].copy()
         col.objects.link(b)
         b.hide_render = False
-        b.location = (random.uniform(-0.85, 0.85), random.uniform(1.5, 2.6), 0)
+        while True:  # fuera del camino del personaje (si no, tapan la cara en los planos cerrados)
+            b.location = E(random.uniform(-0.85, 0.85), random.uniform(1.8, 2.6), 0)  # dentro de la tolva, no sobre el panel
+            if abs(b.location.x - TIPO_SENTADO.x) > 0.5:
+                break
         b.rotation_euler = (random.uniform(-0.4, 0.4), random.uniform(-0.4, 0.4), random.uniform(0, 6.28))
         copias.append(b)
     for b in copias:
@@ -137,8 +157,8 @@ def bolsas(assets, semilla=3, cuantas=12):
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     for b in copias:
-        hit = sc.ray_cast(dg, Vector((b.location.x, b.location.y, 2.5)), Vector((0, 0, -1)))
-        piso = hit[1].z if hit[0] else 0.8
+        hit = sc.ray_cast(dg, Vector((b.location.x, b.location.y, 2.5 * K)), Vector((0, 0, -1)))
+        piso = hit[1].z if hit[0] else 0.8 * K
         bpy.context.view_layer.update()
         abajo = min((b.matrix_world @ Vector(c)).z for c in b.bound_box)
         b.location.z += piso - abajo - 0.08
@@ -188,34 +208,16 @@ def pala():
     """Pala barredora hecha por script: placa curva de acero + brazos, con pivote arriba."""
     pivote = bpy.data.objects.new("pala_pivote", None)
     bpy.context.scene.collection.objects.link(pivote)
-    pivote.location = (0, 1.9, 2.55)
-    pivote.scale = (1, 0.8, 0.8)
-    acero = bpy.data.materials.new("pala_acero")
-    b = next(n for n in acero.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    b.inputs["Base Color"].default_value = (0.22, 0.22, 0.23, 1)
-    b.inputs["Metallic"].default_value = 0.85
-    b.inputs["Roughness"].default_value = 0.4
-
-    # Placa: un cilindro parcial (curva) de 1.9 m de ancho.
-    bm = bmesh.new()
-    radio, ancho, pasos = 0.55, 1.9, 10
-    filas = []
-    for i in range(pasos + 1):
-        a = math.radians(-70 + 140 * i / pasos)
-        y, z = math.sin(a) * radio, -1.25 + math.cos(a) * radio * 0.6
-        filas.append((bm.verts.new((-ancho / 2, y, z)), bm.verts.new((ancho / 2, y, z))))
-    for (a1, b1), (a2, b2) in zip(filas, filas[1:]):
-        bm.faces.new((a1, b1, b2, a2))
-    me = bpy.data.meshes.new("pala")
-    bm.to_mesh(me)
-    bm.free()
-    placa = bpy.data.objects.new("pala", me)
-    bpy.context.scene.collection.objects.link(placa)
-    placa.parent = pivote
-    m = placa.modifiers.new("grosor", "SOLIDIFY")
-    m.thickness = 0.04
-    placa.modifiers.new("bisel", "BEVEL").width = 0.008
-    me.materials.append(acero)
+    pivote.location = E(0, 1.9, 2.55)
+    pivote.scale = E(1, 0.8, 0.8)
+    # Placa curva gruesa + costillas de refuerzo atrás + franja de peligro en el filo.
+    franja = _material_franjas()
+    gastado = bpy.data.materials.new("pala_gastada")
+    _mugre(gastado, (0.2, 0.2, 0.21, 1), 0.85, 0.45)
+    _placa("pala", -0.95, 0.95, -62, 70, 0.55, 0.09, gastado, pivote)
+    _placa("pala_filo", -0.95, 0.95, -70, -62, 0.55, 0.1, franja, pivote)
+    for x in (-0.9, -0.45, 0.0, 0.45, 0.9):
+        _placa("pala_costilla", x - 0.04, x + 0.04, -70, 70, 0.64, 0.12, gastado, pivote)
     # Brazos (dos barras del pivote a la placa).
     for x in (-0.85, 0.85):
         bpy.ops.mesh.primitive_cylinder_add(radius=0.06, depth=1.0, location=(0, 0, 0))
@@ -223,8 +225,56 @@ def pala():
         brazo.name = "pala_brazo"
         brazo.parent = pivote
         brazo.location = (x, 0, -0.5)
-        brazo.data.materials.append(acero)
+        brazo.data.materials.append(gastado)
     return pivote
+
+
+def _placa(nombre, x0, x1, a0, a1, radio, grosor, mat, padre, pasos=12):
+    """Tira curva (parte de un cilindro aplastado) entre los ángulos a0 y a1."""
+    bm = bmesh.new()
+    filas = []
+    for i in range(pasos + 1):
+        a = math.radians(a0 + (a1 - a0) * i / pasos)
+        y, z = math.sin(a) * radio, -1.25 + math.cos(a) * radio * 0.6
+        filas.append((bm.verts.new((x0, y, z)), bm.verts.new((x1, y, z))))
+    for (p1, q1), (p2, q2) in zip(filas, filas[1:]):
+        bm.faces.new((p1, q1, q2, p2))
+    me = bpy.data.meshes.new(nombre)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(nombre, me)
+    bpy.context.scene.collection.objects.link(o)
+    o.parent = padre
+    o.modifiers.new("grosor", "SOLIDIFY").thickness = grosor
+    bis = o.modifiers.new("bisel", "BEVEL")
+    bis.width = 0.012
+    bis.segments = 2
+    me.materials.append(mat)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    return o
+
+
+def _material_franjas():
+    """Rayas amarillas y negras de peligro (en diagonal)."""
+    m = bpy.data.materials.new("pala_peligro")
+    nt = m.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    onda = nt.nodes.new("ShaderNodeTexWave")
+    onda.wave_type = "BANDS"
+    onda.bands_direction = "DIAGONAL"
+    onda.inputs["Scale"].default_value = 2.2
+    nt.links.new(coord.outputs["Object"], onda.inputs["Vector"])
+    rampa = nt.nodes.new("ShaderNodeValToRGB")
+    rampa.color_ramp.interpolation = "CONSTANT"
+    rampa.color_ramp.elements[0].color = (0.02, 0.02, 0.02, 1)
+    rampa.color_ramp.elements[1].position = 0.5
+    rampa.color_ramp.elements[1].color = (0.9, 0.6, 0.02, 1)
+    nt.links.new(onda.outputs["Fac"], rampa.inputs["Fac"])
+    nt.links.new(rampa.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.55
+    return m
 
 
 # ---------------------------------------------------------------- animación
@@ -251,7 +301,7 @@ def animar_pala(pivote):
 RAYOS = [  # (segundo de inicio, segundo de fin)
     (4.6, 6.0),
     (8.4, 11.2),
-    (25.0, 30.0),
+    (25.0, 27.5),
 ]
 HIDRAULICO = ("cilindro h", "barra c")
 
@@ -327,13 +377,22 @@ def _curvas(accion):
     return curvas
 
 
+# Posiciones de la cadera, medidas con rayos sobre el piso de la tolva agrandada
+# (piso ~1.0-1.2 m entre y=2.5 y y=3.4; borde trasero 1.56 m en y=3.7).
+TIPO_ACOSTADO = Vector((0.13, 2.95, 1.2))  # la cabeza queda en y~2.3, libre de la viga azul
+TIPO_SENTADO = Vector((0.13, 2.6, 1.15))
+TIPO_PARADO = Vector((0.13, 2.95, 1.98))
+TIPO_TREPA = Vector((0.13, 3.3, 2.3))
+TIPO_RESBALA = Vector((0.13, 3.1, 2.0))
+
+
 def animar_personaje(rig):
     pb = rig.pose.bones
     for b in pb:
         b.rotation_mode = "XYZ"
     raiz = bpy.data.objects.new("tipo_cadera", None)
     bpy.context.scene.collection.objects.link(raiz)
-    raiz.location = (0.1, 2.25, 0.95)
+    raiz.location = TIPO_ACOSTADO
     rig.parent = raiz
     rig.location = (0, 0, -0.9)
     rig.rotation_euler = (0, 0, math.pi)
@@ -342,18 +401,20 @@ def animar_personaje(rig):
     _llave(raiz, "rotation_euler", s(0), (math.radians(80), 0, 0))
     _llave(raiz, "rotation_euler", s(1.2), (math.radians(80), 0, 0))
     _llave(raiz, "rotation_euler", s(2.2), (0, 0, 0))
-    _llave(raiz, "location", s(2.2), raiz.location.copy())
+    _llave(raiz, "location", s(1.2), TIPO_ACOSTADO)
+    _llave(raiz, "location", s(2.2), TIPO_SENTADO)
     for lado in "LR":
         _llave(pb["upperleg01." + lado], "rotation_euler", s(0), (math.radians(-80), 0, 0))
         _llave(pb["upperleg01." + lado], "rotation_euler", s(13.5), (math.radians(-80), 0, 0))
         _llave(pb["upperleg01." + lado], "rotation_euler", s(14.5), (0, 0, 0))
     # De pie y trepando al borde (14-17.5 s), resbala (17.5-19 s).
-    _llave(raiz, "location", s(14.5), Vector((0.1, 2.35, 1.0)))
-    _llave(raiz, "location", s(17.0), Vector((0.1, 2.6, 1.25)))
-    _llave(raiz, "location", s(17.6), Vector((0.1, 2.5, 1.0)))
+    _llave(raiz, "location", s(13.5), TIPO_SENTADO)  # se queda sentado hasta pararse
+    _llave(raiz, "location", s(14.5), TIPO_PARADO)
+    _llave(raiz, "location", s(17.0), TIPO_TREPA)
+    _llave(raiz, "location", s(17.6), TIPO_RESBALA)
     _llave(raiz, "rotation_euler", s(17.6), (0, 0, 0))
     _llave(raiz, "rotation_euler", s(18.3), (math.radians(60), 0, 0))
-    _llave(raiz, "location", s(18.3), Vector((0.1, 2.3, 0.95)))
+    _llave(raiz, "location", s(18.3), TIPO_SENTADO)
     for lado, signo in (("L", 1), ("R", -1)):
         brazo = pb["upperarm01." + lado]
         _llave(brazo, "rotation_euler", s(14.5), (0, signo * math.radians(70), 0))
@@ -365,8 +426,8 @@ def animar_personaje(rig):
     personaje.cara(rig, "dormido", 1.0, cuadro=s(0.55))
     personaje.cara(rig, "sorpresa", 1.0, cuadro=s(0.7))
     personaje.cara(rig, "panico", 1.0, cuadro=s(6.2))
-    personaje.cara(rig, "seco", 1.0, cuadro=s(11.4))
-    personaje.cara(rig, "seco", 1.0, cuadro=s(13.8))
+    personaje.cara(rig, "panico", 0.7, cuadro=s(11.4))  # mira a cámara: "How long would you last?"
+    personaje.cara(rig, "panico", 0.9, cuadro=s(13.8))
     personaje.cara(rig, "panico", 0.8, cuadro=s(14.2))
     personaje.cara(rig, "sorpresa", 1.2, cuadro=s(17.6))
     personaje.cara(rig, "panico", 1.1, cuadro=s(20.0))
@@ -385,33 +446,46 @@ def _camara(nombre, pos, mira, lente):
 
 
 def camaras():
-    """Planos del mapa de retención; cada uno entra con un marcador (corte)."""
+    """Planos del mapa de retención; cada uno entra con un marcador (corte).
+    Planos del camión: medidas del camión original (pasan por E). Planos de cara:
+    medidas de la escena, apuntando a la cabeza medida en cada momento."""
     sc = bpy.context.scene
-    planos = [
-        (0.0, "cara", (0.3, 2.15, 2.25), (0.08, 1.6, 1.2), 50),
-        (1.6, "tolva", (1.6, 5.2, 2.2), (0.1, 2.2, 1.2), 35),
-        (3.0, "grua", (2.5, 9.5, 4.2), (0, 0.5, 1.5), 28),
-        (4.6, "grua", None, None, None),
-        (6.0, "abajo", (0.5, 4.6, 1.3), (0.1, 2.3, 1.9), 30),
-        (8.4, "lado", (5.5, 1.2, 2.2), (0, 1.0, 1.9), 30),
-        (11.2, "frente", (0.15, 4.2, 1.6), (0.1, 2.3, 1.5), 50),
-        (14.0, "tolva", None, None, None),
-        (17.0, "cara2", (0.8, 3.6, 1.7), (0.1, 2.5, 1.4), 60),
-        (19.5, "contrapicado", (0.8, 4.6, 1.45), (0.1, 2.0, 2.4), 22),
-        (25.0, "lado", None, None, None),
-    ]
+    camion = {  # nombre: (posición, mira, lente)
+        "tolva": ((1.6, 5.2, 2.2), (0.1, 2.2, 1.2), 35),
+        "grua": ((2.5, 9.5, 4.2), (0, 0.5, 1.5), 28),
+        "abajo": ((0.5, 4.6, 1.3), (0.1, 2.3, 1.9), 30),
+        "lado": ((5.5, 1.2, 2.2), (0, 1.0, 1.9), 30),
+        "lado2": ((5.5, 1.2, 2.2), (0, 1.0, 1.9), 30),
+        "contra": ((0.8, 4.6, 1.45), (0.1, 2.0, 2.4), 22),  # de abajo: la pala pasa por arriba
+    }
+    cara = {
+        "cara": ((0.4, 2.6, 2.05), (0.13, 2.31, 1.31), 50),     # acostado, de arriba
+        "frente": ((0.2, 3.85, 1.95), (0.13, 2.65, 1.75), 50),  # sentado, de frente
+        "cara2": ((1.1, 5.2, 2.9), (0.13, 3.0, 2.3), 26),       # trepa y resbala
+        "final": ((0.3, 2.65, 2.25), (0.13, 2.06, 1.52), 40),   # tirado, mira la pala
+    }
+    planos = [(0.0, "cara"), (1.6, "tolva"), (3.0, "grua"), (6.0, "abajo"), (8.4, "lado"),
+              (11.2, "frente"), (14.0, "tolva"), (17.0, "cara2"), (19.5, "contra"),
+              (25.0, "lado2"), (27.5, "final")]
     cams = {}
-    for t, nombre, pos, mira, lente in planos:
-        if nombre not in cams:
-            cams[nombre] = _camara("cam_" + nombre, pos, mira, lente)
+    for nombre, (pos, mira, lente) in camion.items():
+        cams[nombre] = _camara("cam_" + nombre, E(pos), E(mira), lente)
+    for nombre, (pos, mira, lente) in cara.items():
+        cams[nombre] = _camara("cam_" + nombre, pos, mira, lente)
+    for t, nombre in planos:
         m = sc.timeline_markers.new(nombre + f"_{t}", frame=s(t))
         m.camera = cams[nombre]
-    # Movimiento de grúa: sube de la tolva a ver el camión completo.
+    # Grúa: sube de la tolva a ver el camión completo.
     g = cams["grua"]
-    g.location = (1.2, 5.0, 1.8)
+    g.location = E(1.2, 5.0, 1.8)
     g.keyframe_insert("location", frame=s(3.0))
-    g.location = (2.5, 9.5, 4.2)
+    g.location = E(2.5, 9.5, 4.2)
     g.keyframe_insert("location", frame=s(4.6))
+    # Rayos X final: la cámara se acerca (no queda quieta).
+    g = cams["lado2"]
+    g.keyframe_insert("location", frame=s(25.0))
+    g.location = E(3.4, 1.7, 2.1)
+    g.keyframe_insert("location", frame=s(27.5))
     sc.camera = cams["cara"]
     return cams
 
