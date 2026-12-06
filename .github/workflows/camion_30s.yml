@@ -10,9 +10,13 @@ on:
   workflow_dispatch:
     inputs:
       trozos:
-        description: 'Trabajos en paralelo (maximo 20)'
+        description: 'Trabajos (maximo 60; GitHub corre 20 a la vez)'
         required: false
         default: '15'
+      cuadros:
+        description: 'Solo estos rangos de cuadros, ej. 46-630 676-900 (vacio = los 900)'
+        required: false
+        default: ''
       muestras:
         description: 'Muestras de EEVEE'
         required: false
@@ -48,14 +52,24 @@ jobs:
       - id: p
         env:
           TROZOS: ${{ inputs.trozos || '15' }}
+          RANGOS: ${{ inputs.cuadros }}
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json, math, os
           total = int(os.environ["CUADROS"])
-          n = max(1, min(int(os.environ["TROZOS"]), 20))
-          por = math.ceil(total / n)
-          inc = [{"trozo": f"{i:02d}", "inicio": i * por + 1, "fin": min((i + 1) * por, total)}
-                 for i in range(n) if i * por + 1 <= total]
+          rangos = [tuple(int(x) for x in r.split("-")) for r in os.environ.get("RANGOS", "").split()]
+          rangos = [(max(1, a), min(b, total)) for a, b in rangos] or [(1, total)]
+          cuantos = sum(b - a + 1 for a, b in rangos)
+          n = max(1, min(int(os.environ["TROZOS"]), 60))
+          por = math.ceil(cuantos / n)
+          inc = []
+          for a, b in rangos:  # cada rango se parte en pedazos seguidos de ~por cuadros
+              k = math.ceil((b - a + 1) / por)
+              paso = math.ceil((b - a + 1) / k)
+              for j in range(k):
+                  ini = a + j * paso
+                  if ini <= b:
+                      inc.append({"trozo": f"{len(inc):02d}", "inicio": ini, "fin": min(ini + paso - 1, b)})
           print("trozos=" + json.dumps({"include": inc}))
           EOF
 
@@ -116,7 +130,7 @@ jobs:
   render:
     needs: preparar
     runs-on: ubuntu-24.04
-    timeout-minutes: 340
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.preparar.outputs.trozos) }}
@@ -137,6 +151,7 @@ jobs:
       - uses: actions/cache/restore@v4
         with: { path: assets, key: '${{ env.CLAVE_ASSETS }}', fail-on-cache-miss: true }
       - name: Renderizar cuadros ${{ matrix.inicio }}-${{ matrix.fin }}
+        timeout-minutes: 320  # antes del limite del trabajo, para que los pasos de abajo si corran
         env:
           INICIO: ${{ matrix.inicio }}
           FIN: ${{ matrix.fin }}
@@ -162,6 +177,14 @@ jobs:
             -i out/frames/f_%04d.png -frames:v "$N" -vf "scale=1920:1080:flags=lanczos" \
             -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 \
             -video_track_timescale 15360 out/trozo.mp4
+      - name: Guardar los cuadros sueltos si el render no termino
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cuadros-sueltos-${{ matrix.trozo }}
+          path: out/frames/
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Subir el pedazo
         if: always()
         uses: actions/upload-artifact@v4
