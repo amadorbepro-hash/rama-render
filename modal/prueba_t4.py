@@ -51,7 +51,9 @@ imagen = (
     )
     # Pide al runtime de NVIDIA también las librerías gráficas (EGL), no solo CUDA.
     .env({"NVIDIA_DRIVER_CAPABILITIES": "all"})
+    .pip_install("numpy")
     .add_local_dir(AQUI.parent / "escenas", "/root/escenas")
+    .add_local_dir(AQUI.parent / "scripts", "/root/scripts")
 )
 
 
@@ -79,12 +81,32 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
     if p.returncode != 0:
         return dict(ok=False, inicio=inicio, fin=fin, gpu=smi, log=log,
                     segundos_contenedor=time.time() - t0)
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(fps),
-                    "-start_number", str(inicio), "-i", str(out / "frames" / "f_%04d.png"),
-                    "-frames:v", str(fin - inicio + 1), "-c:v", "libx264", "-preset", "medium",
-                    "-crf", "18", "-pix_fmt", "yuv420p", "-g", "60",
-                    "-video_track_timescale", "15360", str(out / "trozo.mp4")], check=True)
-    return dict(ok=True, inicio=inicio, fin=fin, gpu=smi, log=log,
+
+    def codificar():
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(fps),
+                        "-start_number", str(inicio), "-i", str(out / "frames" / "f_%04d.png"),
+                        "-frames:v", str(fin - inicio + 1), "-c:v", "libx264", "-preset", "medium",
+                        "-crf", "18", "-pix_fmt", "yuv420p", "-g", "60",
+                        "-video_track_timescale", "15360", str(out / "trozo.mp4")], check=True)
+
+    codificar()
+    # Cuadros fallados al azar en la GPU (fondo en vez del camión): detectarlos y rehacerlos.
+    rehechos = []
+    for _ in range(2):
+        malos = subprocess.run(["python3", "/root/scripts/detectar_fallas.py", str(out / "trozo.mp4"),
+                                str(inicio)], capture_output=True, text=True, check=True).stdout.split()
+        malos = [int(m) for m in malos]
+        if not malos:
+            break
+        for m in malos:
+            otra = list(cmd)
+            otra[otra.index("--inicio") + 1] = otra[otra.index("--fin") + 1] = str(m)
+            otra[otra.index("--tiempos") + 1] = "/tmp/tiempos_rehecho.json"
+            subprocess.run(otra, capture_output=True, text=True)
+        rehechos += malos
+        codificar()
+    log += f" | Cuadros rehechos: {rehechos}"
+    return dict(ok=True, inicio=inicio, fin=fin, gpu=smi, log=log, rehechos=rehechos,
                 tiempos=json.loads((out / "tiempos.json").read_text()),
                 mp4=(out / "trozo.mp4").read_bytes(),
                 segundos_contenedor=time.time() - t0)
