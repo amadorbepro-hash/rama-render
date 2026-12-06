@@ -7,6 +7,7 @@ Escribe tiempos.json con el mismo formato que escenas/prueba.py, para que
 scripts/unir_y_revisar.py una los pedazos.
 """
 import argparse
+import math
 import json
 import os
 import sys
@@ -49,6 +50,48 @@ def _estudio(sc):
     mezcla = nt.nodes.new("ShaderNodeMixShader")
     nt.links.new(camino.outputs["Is Camera Ray"], mezcla.inputs[0])
     nt.links.new(original, mezcla.inputs[1])
+    nt.links.new(liso.outputs[0], mezcla.inputs[2])
+    nt.links.new(mezcla.outputs[0], salida.inputs["Surface"])
+    _piso_estudio(liso.inputs["Color"].default_value[:])
+    # Sombra suave, como en los videos de estudio de Jared Owen (en la calle sigue nítida).
+    sol = bpy.data.objects.get("sol")
+    if sol:
+        sol.data.angle = math.radians(7)
+    # La bruma del compositor aclara el fondo pero no el piso cercano: dejaría un horizonte marcado.
+    arbol = getattr(sc, "compositing_node_group", None)
+    if arbol:
+        for n in arbol.nodes:
+            if n.type == "MAP_RANGE" and any(l.from_socket.name == "Mist" for l in n.inputs["Value"].links):
+                n.inputs["To Max"].default_value = 0.0
+
+
+def _piso_estudio(color_fondo, cerca=6.0, lejos=22.0):
+    """Piso mate que recibe las sombras y se funde con el color del fondo a lo lejos."""
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))  # no depende del cursor 3D
+    piso = bpy.context.object
+    piso.name = "piso_estudio"
+    m = bpy.data.materials.new("piso_estudio")
+    piso.data.materials.append(m)
+    nt = m.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (0.09, 0.13, 0.21, 1)
+    bsdf.inputs["Roughness"].default_value = 0.9
+    bsdf.inputs["Specular IOR Level"].default_value = 0.1
+    salida = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    posicion = nt.nodes.new("ShaderNodeNewGeometry")
+    distancia = nt.nodes.new("ShaderNodeVectorMath")
+    distancia.operation = "LENGTH"
+    nt.links.new(posicion.outputs["Position"], distancia.inputs[0])
+    fundido = nt.nodes.new("ShaderNodeMapRange")
+    fundido.interpolation_type = "SMOOTHSTEP"
+    fundido.inputs["From Min"].default_value = cerca
+    fundido.inputs["From Max"].default_value = lejos
+    nt.links.new(distancia.outputs["Value"], fundido.inputs["Value"])
+    liso = nt.nodes.new("ShaderNodeEmission")
+    liso.inputs["Color"].default_value = color_fondo
+    mezcla = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(fundido.outputs["Result"], mezcla.inputs[0])
+    nt.links.new(bsdf.outputs[0], mezcla.inputs[1])
     nt.links.new(liso.outputs[0], mezcla.inputs[2])
     nt.links.new(mezcla.outputs[0], salida.inputs["Surface"])
 

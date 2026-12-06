@@ -117,6 +117,15 @@ def camion(assets):
             bmesh.ops.delete(bm, geom=borrar, context="FACES")
             bm.to_mesh(o.data)
             bm.free()
+    # Los libros de esa basura traen portadas reales (Rand, Hayek, Mises, Camus...): se cambian por
+    # portadas genéricas sin texto, con el mismo acomodo en la textura (texturas/libros_genericos.png).
+    basura = bpy.data.materials.get("garbage")
+    if basura and basura.use_nodes:
+        libros = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                   "texturas", "libros_genericos.png"))
+        for n in basura.node_tree.nodes:
+            if n.type == "TEX_IMAGE" and n.image and "garbage" in n.image.name.lower():
+                n.image = libros
     hechos = set()
     for o in col.objects:
         if o.type != "MESH":

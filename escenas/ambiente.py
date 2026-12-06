@@ -306,9 +306,11 @@ def lamparas_tolva(K=1.3):
     cabeza = Vector((0.13, 2.7, 1.8))
     luces = []
     for nombre, pos, energia, color, tam in (
-            ("lampara_principal", (1.15, 2.75, 2.55), 90, (1.0, 0.84, 0.64), 0.35),
+            # 2026-12-06: principal 90→45 y más grande (0.35→0.7 m), contorno 80→35: el personaje
+            # salía quemado (naranja brillante sin cara) en las tomas cercanas a la lámpara (0:20).
+            ("lampara_principal", (1.15, 2.75, 2.55), 45, (1.0, 0.84, 0.64), 0.7),
             ("lampara_relleno", (-1.2, 3.9, 2.2), 6, (0.95, 0.9, 0.85), 0.8),
-            ("lampara_contorno", (-0.5, 1.6, 2.9), 80, (0.72, 0.84, 1.0), 0.3)):
+            ("lampara_contorno", (-0.5, 1.6, 2.9), 35, (0.72, 0.84, 1.0), 0.3)):
         d = bpy.data.lights.new(nombre, "AREA")
         d.shape = "DISK"
         d.size = tam
