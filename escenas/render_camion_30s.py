@@ -142,9 +142,6 @@ def args():
     p.add_argument("--motor", choices=["eevee", "cycles"], default="eevee")
     p.add_argument("--fps", type=int, default=30)
     p.add_argument("--perfil", default="base", help="ajustes de calidad: " + ", ".join(PERFILES))
-    p.add_argument("--animacion", action="store_true",
-                   help="render de animación de Blender (antes). Por defecto se hace cuadro por cuadro: "
-                        "en Modal, con animación, después del primer cuadro a veces desaparecía la geometría")
     return p.parse_args(argv)
 
 
@@ -217,14 +214,7 @@ def main():
 
     bpy.app.handlers.render_write.append(escrito)
     t1 = time.perf_counter()
-    if a.animacion:
-        bpy.ops.render.render(animation=True)
-    else:
-        carpeta = os.path.abspath(a.salida)
-        for f in range(a.inicio, a.fin + 1):
-            sc.frame_set(f)
-            r.filepath = os.path.join(carpeta, f"f_{f:04d}.png")
-            bpy.ops.render.render(write_still=True)
+    bpy.ops.render.render(animation=True)
     total = time.perf_counter() - t1
     if a.motor == "eevee":  # el contexto de GPU ya existe después del primer cuadro
         dispositivo = _motor(sc, a)
