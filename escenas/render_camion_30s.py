@@ -29,14 +29,37 @@ PERFILES = {
     # + aún menos neblina y sin rebote global rápido
     "minimo": {"volumetric_tile_size": "16", "volumetric_samples": 16, "volumetric_shadow_samples": 4,
                "shadow_ray_count": 1, "shadow_step_count": 4, "rt_escala": "2", "use_fast_gi": False},
+    # 3D ligero estilo explicación: sin calle ni neblina, fondo liso; el HDRI sigue iluminando
+    "estudio": {"estudio": True},
 }
+
+
+def _estudio(sc):
+    calle = bpy.data.collections.get("calle")
+    if calle:
+        calle.hide_render = True
+    nt = sc.world.node_tree
+    salida = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")
+    for enlace in list(salida.inputs["Volume"].links):  # sin neblina
+        nt.links.remove(enlace)
+    original = salida.inputs["Surface"].links[0].from_socket
+    camino = nt.nodes.new("ShaderNodeLightPath")
+    liso = nt.nodes.new("ShaderNodeBackground")
+    liso.inputs["Color"].default_value = (0.03, 0.05, 0.09, 1)  # azul muy oscuro, como de estudio
+    mezcla = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(camino.outputs["Is Camera Ray"], mezcla.inputs[0])
+    nt.links.new(original, mezcla.inputs[1])
+    nt.links.new(liso.outputs[0], mezcla.inputs[2])
+    nt.links.new(mezcla.outputs[0], salida.inputs["Surface"])
 
 
 def aplicar_perfil(sc, nombre):
     e = sc.eevee
     for prop, valor in PERFILES[nombre].items():
         try:
-            if prop == "rt_escala":
+            if prop == "estudio":
+                _estudio(sc)
+            elif prop == "rt_escala":
                 e.ray_tracing_options.resolution_scale = valor
             else:
                 setattr(e, prop, valor)
