@@ -71,10 +71,15 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
     smi = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total",
                           "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
     out = Path("/tmp/out")
-    cmd = ["/opt/blender/blender", "-b", "--python-exit-code", "1",
+    # "perfil@opcion@opcion": opengl = motor gráfico OpenGL en vez de Vulkan (el de Blender 5.3);
+    # hilo1 = compilar shaders en un solo hilo. Para buscar los cuadros que salen sin geometría.
+    perfil, *opciones = perfil.split("@")
+    backend = ["--gpu-backend", "opengl"] if "opengl" in opciones else []
+    extra = ["--hilos-shader", "1"] if "hilo1" in opciones else []
+    cmd = ["/opt/blender/blender", "-b", *backend, "--python-exit-code", "1",
            "-P", "/root/escenas/render_camion_30s.py", "--",
            "--assets", "/root/assets", "--inicio", str(inicio), "--fin", str(fin),
-           "--muestras", str(muestras), "--motor", motor, "--fps", str(fps), "--perfil", perfil,
+           "--muestras", str(muestras), "--motor", motor, "--fps", str(fps), "--perfil", perfil, *extra,
            "--salida", str(out / "frames"), "--tiempos", str(out / "tiempos.json")]
     p = subprocess.run(cmd, capture_output=True, text=True)
     log = (p.stdout + p.stderr)[-6000:]

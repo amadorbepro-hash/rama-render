@@ -142,6 +142,7 @@ def args():
     p.add_argument("--motor", choices=["eevee", "cycles"], default="eevee")
     p.add_argument("--fps", type=int, default=30)
     p.add_argument("--perfil", default="base", help="ajustes de calidad: " + ", ".join(PERFILES))
+    p.add_argument("--hilos-shader", type=int, default=0, help="hilos para compilar shaders (0 = automático)")
     return p.parse_args(argv)
 
 
@@ -150,7 +151,7 @@ def _motor(sc, a):
     if a.motor == "eevee":
         try:
             import gpu
-            return f"{gpu.platform.vendor_get()} | {gpu.platform.renderer_get()}"
+            return f"{gpu.platform.vendor_get()} | {gpu.platform.renderer_get()} | {gpu.platform.backend_type_get()}"
         except Exception as e:  # sin contexto de GPU
             return f"desconocido ({e})"
     sc.render.engine = "CYCLES"
@@ -178,6 +179,10 @@ def _motor(sc, a):
 def main():
     a = args()
     t0 = time.perf_counter()
+    sistema = bpy.context.preferences.system
+    if a.hilos_shader:
+        sistema.gpu_shader_workers = a.hilos_shader
+    print(f"GPU: backend {sistema.gpu_backend}, hilos de shaders {sistema.gpu_shader_workers}", flush=True)
     import addon_utils
     addon_utils.enable("bl_ext.user_default.mpfb", default_set=True)
     # Escena vacía.
