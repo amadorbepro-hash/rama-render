@@ -21,6 +21,9 @@ from mathutils import Vector
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import personaje  # noqa: E402
+import ambiente  # noqa: E402
+import actuacion  # noqa: E402
+import planos  # noqa: E402
 
 FPS = 30
 CAMION = "9aee01b569f043b290cd7dc1abf38b71"
@@ -146,11 +149,16 @@ def bolsas(assets, semilla=3, cuantas=12):
         b = modelos[i % len(modelos)].copy()
         col.objects.link(b)
         b.hide_render = False
-        while True:  # fuera del camino del personaje (si no, tapan la cara en los planos cerrados)
-            b.location = E(random.uniform(-0.85, 0.85), random.uniform(1.8, 2.6), 0)  # dentro de la tolva, no sobre el panel
-            if abs(b.location.x - TIPO_SENTADO.x) > 0.5:
+        # fuera del camino del personaje: se mide la caja real de la bolsa (su origen no está en el
+        # centro), que no toque la franja donde se mueve el cuerpo y que no se salga de las paredes
+        for _ in range(300):
+            b.location = E(random.uniform(-1.1, 1.1), random.uniform(1.8, 2.6), 0)
+            b.rotation_euler = (random.uniform(-0.4, 0.4), random.uniform(-0.4, 0.4), random.uniform(0, 6.28))
+            bpy.context.view_layer.update()
+            xs = [(b.matrix_world @ Vector(c)).x for c in b.bound_box]
+            libre = min(xs) > TIPO_SENTADO.x + 0.5 or max(xs) < TIPO_SENTADO.x - 0.5
+            if libre and min(xs) > -1.32 and max(xs) < 1.32:
                 break
-        b.rotation_euler = (random.uniform(-0.4, 0.4), random.uniform(-0.4, 0.4), random.uniform(0, 6.28))
         copias.append(b)
     for b in copias:
         b.hide_set(True)
@@ -298,9 +306,8 @@ def animar_pala(pivote):
 
 
 # ---------------------------------------------------------------- rayos X
-RAYOS = [  # (segundo de inicio, segundo de fin)
-    (4.6, 6.0),
-    (8.4, 11.2),
+RAYOS = [  # (segundo de inicio, segundo de fin) — planos 6, 8 y 17 de planos_v3.md
+    (6.2, 11.95),  # 6-8: la pala, el cilindro y el camión entero, todo en rayos X
     (25.0, 27.5),
 ]
 HIDRAULICO = ("cilindro h", "barra c")
@@ -386,108 +393,7 @@ TIPO_TREPA = Vector((0.13, 3.3, 2.3))
 TIPO_RESBALA = Vector((0.13, 3.1, 2.0))
 
 
-def animar_personaje(rig):
-    pb = rig.pose.bones
-    for b in pb:
-        b.rotation_mode = "XYZ"
-    raiz = bpy.data.objects.new("tipo_cadera", None)
-    bpy.context.scene.collection.objects.link(raiz)
-    raiz.location = TIPO_ACOSTADO
-    rig.parent = raiz
-    rig.location = (0, 0, -0.9)
-    rig.rotation_euler = (0, 0, math.pi)
-
-    # Acostado sobre las bolsas -> se sienta de golpe -> de pie -> trepa -> resbala.
-    _llave(raiz, "rotation_euler", s(0), (math.radians(80), 0, 0))
-    _llave(raiz, "rotation_euler", s(1.2), (math.radians(80), 0, 0))
-    _llave(raiz, "rotation_euler", s(2.2), (0, 0, 0))
-    _llave(raiz, "location", s(1.2), TIPO_ACOSTADO)
-    _llave(raiz, "location", s(2.2), TIPO_SENTADO)
-    for lado in "LR":
-        _llave(pb["upperleg01." + lado], "rotation_euler", s(0), (math.radians(-80), 0, 0))
-        _llave(pb["upperleg01." + lado], "rotation_euler", s(13.5), (math.radians(-80), 0, 0))
-        _llave(pb["upperleg01." + lado], "rotation_euler", s(14.5), (0, 0, 0))
-    # De pie y trepando al borde (14-17.5 s), resbala (17.5-19 s).
-    _llave(raiz, "location", s(13.5), TIPO_SENTADO)  # se queda sentado hasta pararse
-    _llave(raiz, "location", s(14.5), TIPO_PARADO)
-    _llave(raiz, "location", s(17.0), TIPO_TREPA)
-    _llave(raiz, "location", s(17.6), TIPO_RESBALA)
-    _llave(raiz, "rotation_euler", s(17.6), (0, 0, 0))
-    _llave(raiz, "rotation_euler", s(18.3), (math.radians(60), 0, 0))
-    _llave(raiz, "location", s(18.3), TIPO_SENTADO)
-    for lado, signo in (("L", 1), ("R", -1)):
-        brazo = pb["upperarm01." + lado]
-        _llave(brazo, "rotation_euler", s(14.5), (0, signo * math.radians(70), 0))
-        _llave(brazo, "rotation_euler", s(15.5), (0, signo * math.radians(-30), 0))  # brazos arriba
-        _llave(brazo, "rotation_euler", s(18.3), (0, signo * math.radians(-30), 0))
-
-    # Caras
-    personaje.cara(rig, "dormido", 1.0, cuadro=s(0))
-    personaje.cara(rig, "dormido", 1.0, cuadro=s(0.55))
-    personaje.cara(rig, "sorpresa", 1.0, cuadro=s(0.7))
-    personaje.cara(rig, "panico", 1.0, cuadro=s(6.2))
-    personaje.cara(rig, "panico", 0.7, cuadro=s(11.4))  # mira a cámara: "How long would you last?"
-    personaje.cara(rig, "panico", 0.9, cuadro=s(13.8))
-    personaje.cara(rig, "panico", 0.8, cuadro=s(14.2))
-    personaje.cara(rig, "sorpresa", 1.2, cuadro=s(17.6))
-    personaje.cara(rig, "panico", 1.1, cuadro=s(20.0))
-    return raiz
-
-
-# ---------------------------------------------------------------- cámaras
-def _camara(nombre, pos, mira, lente):
-    cam = bpy.data.cameras.new(nombre)
-    cam.lens = lente
-    o = bpy.data.objects.new(nombre, cam)
-    bpy.context.scene.collection.objects.link(o)
-    o.location = pos
-    o.rotation_euler = (Vector(mira) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
-    return o
-
-
-def camaras():
-    """Planos del mapa de retención; cada uno entra con un marcador (corte).
-    Planos del camión: medidas del camión original (pasan por E). Planos de cara:
-    medidas de la escena, apuntando a la cabeza medida en cada momento."""
-    sc = bpy.context.scene
-    camion = {  # nombre: (posición, mira, lente)
-        "tolva": ((1.6, 5.2, 2.2), (0.1, 2.2, 1.2), 35),
-        "grua": ((2.5, 9.5, 4.2), (0, 0.5, 1.5), 28),
-        "abajo": ((0.5, 4.6, 1.3), (0.1, 2.3, 1.9), 30),
-        "lado": ((5.5, 1.2, 2.2), (0, 1.0, 1.9), 30),
-        "lado2": ((5.5, 1.2, 2.2), (0, 1.0, 1.9), 30),
-        "contra": ((0.8, 4.6, 1.45), (0.1, 2.0, 2.4), 22),  # de abajo: la pala pasa por arriba
-    }
-    cara = {
-        "cara": ((0.4, 2.6, 2.05), (0.13, 2.31, 1.31), 50),     # acostado, de arriba
-        "frente": ((0.2, 3.85, 1.95), (0.13, 2.65, 1.75), 50),  # sentado, de frente
-        "cara2": ((1.1, 5.2, 2.9), (0.13, 3.0, 2.3), 26),       # trepa y resbala
-        "final": ((0.3, 2.65, 2.25), (0.13, 2.06, 1.52), 40),   # tirado, mira la pala
-    }
-    planos = [(0.0, "cara"), (1.6, "tolva"), (3.0, "grua"), (6.0, "abajo"), (8.4, "lado"),
-              (11.2, "frente"), (14.0, "tolva"), (17.0, "cara2"), (19.5, "contra"),
-              (25.0, "lado2"), (27.5, "final")]
-    cams = {}
-    for nombre, (pos, mira, lente) in camion.items():
-        cams[nombre] = _camara("cam_" + nombre, E(pos), E(mira), lente)
-    for nombre, (pos, mira, lente) in cara.items():
-        cams[nombre] = _camara("cam_" + nombre, pos, mira, lente)
-    for t, nombre in planos:
-        m = sc.timeline_markers.new(nombre + f"_{t}", frame=s(t))
-        m.camera = cams[nombre]
-    # Grúa: sube de la tolva a ver el camión completo.
-    g = cams["grua"]
-    g.location = E(1.2, 5.0, 1.8)
-    g.keyframe_insert("location", frame=s(3.0))
-    g.location = E(2.5, 9.5, 4.2)
-    g.keyframe_insert("location", frame=s(4.6))
-    # Rayos X final: la cámara se acerca (no queda quieta).
-    g = cams["lado2"]
-    g.keyframe_insert("location", frame=s(25.0))
-    g.location = E(3.4, 1.7, 2.1)
-    g.keyframe_insert("location", frame=s(27.5))
-    sc.camera = cams["cara"]
-    return cams
+# animar_personaje y camaras de la v2 se reemplazaron por actuacion.py y planos.py (v3).
 
 
 # ---------------------------------------------------------------- todo
@@ -504,8 +410,11 @@ def armar(assets):
     animar_pala(piv)
     rayos_x(col)
     rig = personaje.construir()
-    animar_personaje(rig)
-    camaras()
+    actuacion.FPS = planos.FPS = FPS
+    actuacion.actuar(rig)  # v3: manos que agarran, caras del arco, parpadeo, respiración
+    planos.planos(rig)     # v3: 18 planos con movimiento, enfoque y sacudidas
+    # v3: calle 3D, luz de tres partes, lámparas en la tolva, sombras y color final
+    ambiente.armar(assets, bpy.data.objects["sol"], K)
     return sc
 
 

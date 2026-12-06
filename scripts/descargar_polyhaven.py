@@ -6,7 +6,8 @@ Uso:
     python3 scripts/descargar_polyhaven.py DESTINO hdri:studio_small_09:1k model:barrel_03:1k ...
 
 Cada recurso queda en DESTINO/<id>/. Para un HDRI, el archivo es <id>.hdr;
-para un modelo, <id>.gltf con su .bin y texturas al lado.
+para un modelo, <id>.gltf con su .bin y texturas al lado;
+para una textura (tex:<id>:2k), color/normal/rugosidad/ao/altura.jpg.
 """
 import hashlib
 import json
@@ -57,6 +58,13 @@ def main():
             bajar(g["url"], os.path.join(carpeta, asset_id + ".gltf"), g.get("md5"))
             for rel, f in g.get("include", {}).items():
                 bajar(f["url"], os.path.join(carpeta, rel), f.get("md5"))
+        elif tipo == "tex":  # textura PBR: <id>/<mapa>.jpg (color, normal GL, rugosidad, AO, altura)
+            for mapa, nombre in (("Diffuse", "color"), ("nor_gl", "normal"), ("Rough", "rugosidad"),
+                                 ("AO", "ao"), ("Displacement", "altura")):
+                if mapa in d and res in d[mapa]:
+                    f = d[mapa][res].get("jpg") or d[mapa][res].get("png")
+                    ext = os.path.splitext(f["url"])[1]
+                    bajar(f["url"], os.path.join(carpeta, nombre + ext), f.get("md5"))
         else:
             raise SystemExit("tipo desconocido: " + tipo)
         print(f"ok {tipo} {asset_id} ({res})", flush=True)

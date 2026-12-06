@@ -35,7 +35,7 @@ permissions:
   contents: read
 
 env:
-  CLAVE_ASSETS: 'video01-assets-v1'
+  CLAVE_ASSETS: 'video01-assets-v2'
   CLAVE_MPFB: 'mpfb-2.0.18-system-skins02-v1'
 
 jobs:

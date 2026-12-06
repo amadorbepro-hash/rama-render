@@ -53,16 +53,76 @@ CARAS = {
         "eye-left-opened-up": 1.4, "eye-right-opened-up": 1.4,
         "eyebrows-left-up": 1.5, "eyebrows-right-up": 1.5, "mouth-open": 0.8,
     },
-    "seco": {  # mirada a cámara, cara de "ni modo"
-        "eye-left-slit": 0.6, "eye-right-slit": 0.6,
-        "mouth-compression": 0.8, "eyebrows-left-down": 0.5, "eyebrows-right-down": 0.5,
+    "seco": {  # "So.": resignado, "ni modo": párpados caídos, boca apretada hacia abajo
+        "eye-left-slit": 0.9, "eye-right-slit": 0.9,
+        "eyebrows-left-inner-up": 0.6, "eyebrows-right-inner-up": 0.6,
+        "mouth-compression": 0.9, "mouth-depression": 0.7,
     },
-    "asco": {
+    "asco": {  # dientes a la vista pero con las comisuras hacia abajo (no sonrisa)
         "nose-left-elevation": 1.2, "nose-right-elevation": 1.2, "nose-compression": 0.8,
-        "mouth-upward-retraction": 0.8, "eye-left-slit": 0.7, "eye-right-slit": 0.7,
+        "mouth-upward-retraction": 0.6, "mouth-depression": 1.0, "mouth-depression-retraction": 0.5,
+        "eye-left-slit": 0.7, "eye-right-slit": 0.7,
         "eyebrows-left-down": 0.8, "eyebrows-right-down": 0.8,
     },
+    # --- v3: arco de caras (ver videos/01_camion_basura/planos_v3.md) ---
+    "confundido": {  # una ceja arriba y la otra abajo: "¿dónde estoy?"
+        "eyebrows-left-up": 2.0, "eyebrows-left-extern-up": 1.0, "eyebrows-right-down": 1.1,
+        "eye-right-slit": 0.7, "eye-left-opened-up": 0.4, "mouth-pursing": 0.6, "mouth-depression": 0.4,
+    },
+    "alerta": {
+        "eye-left-opened-up": 1.3, "eye-right-opened-up": 1.3,
+        "eyebrows-left-up": 1.4, "eyebrows-right-up": 1.4, "mouth-open": 0.12,
+        "nose-left-dilatation": 0.6, "nose-right-dilatation": 0.6,
+    },
+    "miedo": {  # preocupado que va creciendo
+        "eyebrows-left-inner-up": 1.3, "eyebrows-right-inner-up": 1.3,
+        "eye-left-opened-up": 0.6, "eye-right-opened-up": 0.6,
+        "mouth-depression-retraction": 0.5, "mouth-open": 0.15, "neck-platysma": 0.3,
+    },
+    "miedo_contenido": {  # labios apretados, mirando a cámara
+        "eyebrows-left-inner-up": 1.1, "eyebrows-right-inner-up": 1.1,
+        "eye-left-opened-up": 0.4, "eye-right-opened-up": 0.4,
+        "eyebrows-left-down": 0.6, "eyebrows-right-down": 0.6,  # cejas caídas hacia afuera
+        "mouth-compression": 0.5, "mouth-depression": 0.6, "neck-platysma": 0.7,
+    },
+    "esperanza": {  # sonrisa con dientes y ojos normales: ve la salida
+        "mouth-corner-puller": 1.3, "mouth-upward-retraction": 0.45, "mouth-elevation": 0.2,
+        "eyebrows-left-up": 0.4, "eyebrows-right-up": 0.4,
+    },
+    "confianza": {  # media sonrisa de lado: "Easy."
+        "mouth-corner-puller": 1.1, "mouth-elevation": 0.3,
+        "eyebrows-left-up": 0.5, "eyebrows-right-up": 0.5, "eye-left-slit": 0.25, "eye-right-slit": 0.25,
+    },
+    "esfuerzo": {  # muerde: dientes a la vista, ceño muy fruncido, mira hacia arriba
+        "eye-left-slit": 0.8, "eye-right-slit": 0.8, "mouth-retraction": 0.8,
+        "mouth-upward-retraction": 0.4, "mouth-depression-retraction": 0.35,
+        "nose-compression": 1.0, "eyebrows-left-down": 1.6, "eyebrows-right-down": 1.6,
+        "neck-platysma": 1.2,
+    },
+    "terror": {
+        "eye-left-opened-up": 1.8, "eye-right-opened-up": 1.8,
+        "eyebrows-left-inner-up": 1.8, "eyebrows-right-inner-up": 1.8,
+        "eyebrows-left-down": 0.8, "eyebrows-right-down": 0.8,  # cejas que caen hacia afuera
+        "mouth-open": 0.45, "mouth-depression-retraction": 0.75, "neck-platysma": 0.9,
+        "nose-left-dilatation": 1.0, "nose-right-dilatation": 1.0,
+    },
+    "pavor": {  # miedo quieto: cejas tristes, boca estirada hacia los lados, cuello tenso
+        "eye-left-opened-up": 0.8, "eye-right-opened-up": 0.8,
+        "eyebrows-left-inner-up": 1.7, "eyebrows-right-inner-up": 1.7,
+        "eyebrows-left-down": 0.7, "eyebrows-right-down": 0.7,
+        "mouth-retraction": 0.8, "mouth-depression-retraction": 0.6, "mouth-open": 0.1,
+        "neck-platysma": 1.3,
+    },
 }
+
+# Orden del arco de caras de la prueba de 30 s (para la hoja de aprobación).
+ARCO = ["dormido", "confundido", "asco", "alerta", "miedo", "seco", "miedo_contenido",
+        "esperanza", "confianza", "esfuerzo", "sorpresa", "terror", "pavor"]
+
+SIGNO_OJO_ARRIBA = 1  # se comprueba en la hoja de caras
+
+# Hacia dónde miran los ojos en cada cara (grados: arriba, a su izquierda). Sin entrada = al frente.
+MIRADA = {"esfuerzo": (10, 0), "confundido": (0, 12), "pavor": (-6, 0)}
 
 
 def _archivo(*partes, ext=".mhclo"):
@@ -164,7 +224,7 @@ def construir(nombre="Tipo"):
     return rig
 
 
-def cara(rig, nombre, fuerza=1.0, cuadro=None):
+def cara(rig, nombre, fuerza=1.0, cuadro=None, ojos=True):
     """Pone una cara (0 = neutra). Con `cuadro`, deja una clave de animación."""
     humano = next(o for o in rig.children if o.type == "MESH" and o.data.shape_keys)
     claves = humano.data.shape_keys.key_blocks
@@ -174,3 +234,19 @@ def cara(rig, nombre, fuerza=1.0, cuadro=None):
             k.value = pesos.get(k.name[2:], 0.0) * fuerza
             if cuadro is not None:
                 k.keyframe_insert("value", frame=cuadro)
+    if ojos:  # en la actuación la mirada se anima aparte (actuacion.Actor.mirada)
+        arriba, lado = MIRADA.get(nombre, (0, 0))
+        mirar(rig, arriba, lado, cuadro)
+
+
+def mirar(rig, arriba=0.0, lado=0.0, cuadro=None):
+    """Gira los dos ojos (grados). Los huesos eye.L/eye.R apuntan hacia adelante; el eje X
+    local inclina arriba/abajo y el Z local gira a los lados."""
+    for n in ("eye.L", "eye.R"):
+        b = rig.pose.bones.get(n)
+        if b is None:
+            continue
+        b.rotation_mode = "XYZ"
+        b.rotation_euler = (math.radians(arriba) * SIGNO_OJO_ARRIBA, 0, math.radians(lado))
+        if cuadro is not None:
+            b.keyframe_insert("rotation_euler", frame=cuadro)
