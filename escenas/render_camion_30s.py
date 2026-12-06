@@ -43,16 +43,12 @@ def _estudio(sc):
     salida = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")
     for enlace in list(salida.inputs["Volume"].links):  # sin neblina
         nt.links.remove(enlace)
-    original = salida.inputs["Surface"].links[0].from_socket
-    camino = nt.nodes.new("ShaderNodeLightPath")
-    liso = nt.nodes.new("ShaderNodeBackground")
-    liso.inputs["Color"].default_value = (0.03, 0.05, 0.09, 1)  # azul muy oscuro, como de estudio
-    mezcla = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(camino.outputs["Is Camera Ray"], mezcla.inputs[0])
-    nt.links.new(original, mezcla.inputs[1])
-    nt.links.new(liso.outputs[0], mezcla.inputs[2])
-    nt.links.new(mezcla.outputs[0], salida.inputs["Surface"])
-    _piso_estudio(liso.inputs["Color"].default_value[:])
+    # Fondo liso: un domo que solo ve la cámara. Antes era un nodo "Is Camera Ray" en el mundo, pero en
+    # las GPU de Modal ese mundo a veces se dibujaba encima de todo (cuadros tapados con el color del fondo).
+    # El mundo queda con la foto 360° para la luz y los reflejos.
+    color = (0.03, 0.05, 0.09, 1)  # azul muy oscuro, como de estudio
+    _domo_estudio(color)
+    _piso_estudio(color)
     # Sombra suave, como en los videos de estudio de Jared Owen (en la calle sigue nítida).
     sol = bpy.data.objects.get("sol")
     if sol:
@@ -63,6 +59,29 @@ def _estudio(sc):
         for n in arbol.nodes:
             if n.type == "MAP_RANGE" and any(l.from_socket.name == "Mist" for l in n.inputs["Value"].links):
                 n.inputs["To Max"].default_value = 0.0
+
+
+def _domo_estudio(color, radio=80.0):
+    """Esfera grande con el color del fondo, visible solo para la cámara (no da luz ni sombra)."""
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=radio, segments=48, ring_count=24, location=(0, 0, 0))
+    domo = bpy.context.object
+    domo.name = "domo_estudio"
+    m = bpy.data.materials.new("domo_estudio")
+    domo.data.materials.append(m)
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type != "OUTPUT_MATERIAL":
+            nt.nodes.remove(n)
+    luz = nt.nodes.new("ShaderNodeEmission")
+    luz.inputs["Color"].default_value = color
+    nt.links.new(luz.outputs[0], next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL").inputs["Surface"])
+    for prop in ("visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter",
+                 "visible_shadow"):
+        if hasattr(domo, prop):
+            setattr(domo, prop, False)
+    # que ninguna cámara lo recorte
+    for cam in bpy.data.cameras:
+        cam.clip_end = max(cam.clip_end, radio * 1.5)
 
 
 def _piso_estudio(color_fondo, cerca=6.0, lejos=22.0):
