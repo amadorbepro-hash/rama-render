@@ -38,6 +38,10 @@ on:
         description: 'Modo rangos: pedazos (maximo 10 GPUs a la vez)'
         required: false
         default: '10'
+      perfiles:
+        description: 'Modo perfiles: perfil:muestras separados por coma'
+        required: false
+        default: 'base:16'
 
 permissions:
   contents: read
@@ -84,10 +88,11 @@ jobs:
           FPS: ${{ inputs.fps }}
           CUADROS: ${{ inputs.cuadros }}
           TROZOS: ${{ inputs.trozos }}
+          PERFILES: ${{ inputs.perfiles }}
         run: |
           set -o pipefail
           modal run modal/prueba_t4.py --modo "$MODO" --motor "$MOTOR" --gpu "$GPU" \
-            --muestras "$MUESTRAS" --fps "$FPS" --cuadros "$CUADROS" --trozos "$TROZOS" --salida modal_out | tee -a "$GITHUB_STEP_SUMMARY"
+            --muestras "$MUESTRAS" --fps "$FPS" --cuadros "$CUADROS" --trozos "$TROZOS" --perfiles "$PERFILES" --salida modal_out | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Unir el video (modo completo)
         if: ${{ inputs.modo == 'completo' || inputs.modo == 'rangos' }}
         run: |

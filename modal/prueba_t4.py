@@ -9,6 +9,8 @@ Modos:
   muestra   3 tramos de 20 cuadros (6 s, 14 s y 27.5 s del video) -> mide s/cuadro
   completo  los 900 cuadros en 15 trozos (como en GitHub), máximo 10 GPUs a la vez
   rangos    solo los cuadros de --cuadros ("46-63 100-180"), partidos en --trozos pedazos
+  perfiles  los mismos 3 tramos de 10 cuadros con cada perfil de --perfiles ("base:16,ligero:8")
+            (perfil de calidad de render_camion_30s.py : muestras) -> costo contra calidad
 
     modal run modal/prueba_t4.py --modo muestra --motor eevee --gpu T4
 """
@@ -61,7 +63,7 @@ def _preparar():
 
 @app.function(image=imagen, gpu="T4", volumes={"/datos": datos}, timeout=4 * 3600,
               max_containers=10, cpu=4, memory=16384)
-def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30):
+def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, perfil: str = "base"):
     t0 = time.time()
     _preparar()
     smi = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total",
@@ -70,7 +72,7 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30):
     cmd = ["/opt/blender/blender", "-b", "--python-exit-code", "1",
            "-P", "/root/escenas/render_camion_30s.py", "--",
            "--assets", "/root/assets", "--inicio", str(inicio), "--fin", str(fin),
-           "--muestras", str(muestras), "--motor", motor, "--fps", str(fps),
+           "--muestras", str(muestras), "--motor", motor, "--fps", str(fps), "--perfil", perfil,
            "--salida", str(out / "frames"), "--tiempos", str(out / "tiempos.json")]
     p = subprocess.run(cmd, capture_output=True, text=True)
     log = (p.stdout + p.stderr)[-6000:]
@@ -90,8 +92,11 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30):
 
 @app.local_entrypoint()
 def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: str = "T4",
-         salida: str = "modal_out", fps: int = 30, cuadros: str = "", trozos: int = 10):
+         salida: str = "modal_out", fps: int = 30, cuadros: str = "", trozos: int = 10,
+         perfiles: str = "base:16"):
     total = 30 * fps
+    if modo == "perfiles":
+        return _perfiles(perfiles, motor, gpu, salida, fps)
     if modo == "rangos":  # cada rango se parte en pedazos seguidos de tamaño parecido
         rangos = [tuple(int(x) for x in r.split("-")) for r in cuadros.split()]
         cuantos = sum(b - a + 1 for a, b in rangos)
@@ -153,3 +158,40 @@ def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: s
     print(json.dumps(resumen, indent=1, ensure_ascii=False))
     if not por_cuadro:
         raise SystemExit("Ningún tramo salió bien")
+
+
+def _perfiles(perfiles, motor, gpu, salida, fps):
+    """Mismos tramos con cada perfil: exterior con neblina, rayos X (con los cuadros que fallaron) e interior."""
+    tramos = [(round(t * fps) + 1, round(t * fps) + 10) for t in (3.5, 6.5, 14.5)]
+    pedidos = []
+    for p in perfiles.split(","):
+        nombre, muestras = p.split(":")
+        pedidos += [(a, b, motor, int(muestras), fps, nombre) for a, b in tramos]
+    f = renderizar.with_options(gpu=gpu)
+    resultados = list(f.starmap(pedidos, return_exceptions=True))
+    costo_s = PRECIO_GPU.get(gpu, 0) + 4 * PRECIO_CPU_NUCLEO + 16 * PRECIO_GIB
+    base = Path(salida)
+    tabla = {}
+    for (a, b, _, muestras, _, nombre), r in zip(pedidos, resultados):
+        clave = f"{nombre}-{muestras}"
+        fila = tabla.setdefault(clave, dict(por_cuadro=[], contenedor=0.0, fallas=[]))
+        if isinstance(r, Exception) or not r["ok"]:
+            fila["fallas"].append(f"{a}-{b}: {r!r}"[:300] if isinstance(r, Exception) else f"{a}-{b}: {r['log'][-300:]}")
+            continue
+        d = base / "piezas" / f"trozo-{clave}-{a:04d}"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "trozo.mp4").write_bytes(r["mp4"])
+        (d / "tiempos.json").write_text(json.dumps(r["tiempos"], indent=1))
+        (d / "render.log").write_text(r["log"])
+        fila["por_cuadro"] += r["tiempos"]["por_cuadro_s"][1:]  # sin el 1er cuadro (compila shaders)
+        fila["contenedor"] += r["segundos_contenedor"]
+    resumen = dict(gpu=gpu, fps=fps, perfiles={})
+    for clave, fila in tabla.items():
+        med = statistics.median(fila["por_cuadro"]) if fila["por_cuadro"] else None
+        resumen["perfiles"][clave] = dict(
+            s_por_cuadro_mediana=round(med, 2) if med else None,
+            usd_video_7min_30fps=round(7 * 60 * 30 * med * costo_s, 2) if med else None,
+            usd_video_7min_24fps=round(7 * 60 * 24 * med * costo_s, 2) if med else None,
+            segundos_de_contenedor=round(fila["contenedor"]), fallas=fila["fallas"])
+    (base / "resumen.json").write_text(json.dumps(resumen, indent=1, ensure_ascii=False))
+    print(json.dumps(resumen, indent=1, ensure_ascii=False))

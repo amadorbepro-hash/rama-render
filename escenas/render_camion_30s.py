@@ -18,6 +18,32 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(AQUI)
 
 
+# Perfiles de calidad para medir costo contra calidad (se aplican encima de ambiente.eevee_calidad).
+PERFILES = {
+    "base": {},
+    # neblina más gruesa y con menos pasos (lo que más pesa en GPU)
+    "neblina": {"volumetric_tile_size": "16", "volumetric_samples": 24, "volumetric_shadow_samples": 6},
+    # + sombras suaves con menos rayos y reflejos a media resolución
+    "ligero": {"volumetric_tile_size": "16", "volumetric_samples": 24, "volumetric_shadow_samples": 6,
+               "shadow_ray_count": 1, "shadow_step_count": 6, "rt_escala": "2"},
+    # + aún menos neblina y sin rebote global rápido
+    "minimo": {"volumetric_tile_size": "16", "volumetric_samples": 16, "volumetric_shadow_samples": 4,
+               "shadow_ray_count": 1, "shadow_step_count": 4, "rt_escala": "2", "use_fast_gi": False},
+}
+
+
+def aplicar_perfil(sc, nombre):
+    e = sc.eevee
+    for prop, valor in PERFILES[nombre].items():
+        try:
+            if prop == "rt_escala":
+                e.ray_tracing_options.resolution_scale = valor
+            else:
+                setattr(e, prop, valor)
+        except (AttributeError, TypeError) as err:
+            print("perfil: no se pudo", prop, err, flush=True)
+
+
 def args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser()
@@ -30,6 +56,7 @@ def args():
     p.add_argument("--porcentaje", type=int, default=100)
     p.add_argument("--motor", choices=["eevee", "cycles"], default="eevee")
     p.add_argument("--fps", type=int, default=30)
+    p.add_argument("--perfil", default="base", help="ajustes de calidad: " + ", ".join(PERFILES))
     return p.parse_args(argv)
 
 
@@ -76,6 +103,7 @@ def main():
     sc = camion_30s.armar(os.path.abspath(a.assets))
     r = sc.render
     sc.eevee.taa_render_samples = a.muestras
+    aplicar_perfil(sc, a.perfil)
     dispositivo = _motor(sc, a)
     r.resolution_percentage = a.porcentaje
     r.image_settings.file_format = "PNG"
@@ -108,7 +136,7 @@ def main():
         print(f"EEVEE corrió en: {dispositivo}", flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(a.tiempos)), exist_ok=True)
     with open(a.tiempos, "w") as fh:
-        json.dump(dict(motor=a.motor, fps=a.fps, dispositivo=dispositivo, inicio=a.inicio, fin=a.fin, cuadros=len(tiempos),
+        json.dump(dict(motor=a.motor, perfil=a.perfil, muestras=a.muestras, fps=a.fps, dispositivo=dispositivo, inicio=a.inicio, fin=a.fin, cuadros=len(tiempos),
                        preparacion_s=preparacion, render_total_s=total, por_cuadro_s=tiempos,
                        version_blender=bpy.app.version_string), fh, indent=1)
     print(f"Render: {len(tiempos)} cuadros en {total:.1f} s", flush=True)
