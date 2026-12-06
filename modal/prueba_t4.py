@@ -71,10 +71,11 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
     smi = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total",
                           "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
     out = Path("/tmp/out")
-    # "perfil@opcion@opcion": opengl = motor gráfico OpenGL en vez de Vulkan (el de Blender 5.3);
-    # hilo1 = compilar shaders en un solo hilo. Para buscar los cuadros que salen sin geometría.
+    # OpenGL siempre (2026-12-06): con Vulkan (el de Blender 5.3) en las GPU de Modal salían muchos
+    # cuadros sin geometría; con OpenGL salieron todos bien (corrida 47712212043).
+    # "perfil@vulkan" vuelve a Vulkan; "perfil@hilo1" compila shaders en un solo hilo.
     perfil, *opciones = perfil.split("@")
-    backend = ["--gpu-backend", "opengl"] if "opengl" in opciones else []
+    backend = [] if "vulkan" in opciones else ["--gpu-backend", "opengl"]
     extra = ["--hilos-shader", "1"] if "hilo1" in opciones else []
     cmd = ["/opt/blender/blender", "-b", *backend, "--python-exit-code", "1",
            "-P", "/root/escenas/render_camion_30s.py", "--",
