@@ -307,7 +307,7 @@ def animar_pala(pivote):
 
 # ---------------------------------------------------------------- rayos X
 RAYOS = [  # (segundo de inicio, segundo de fin) — planos 6, 8 y 17 de planos_v3.md
-    (6.2, 11.95),  # 6-8: la pala, el cilindro y el camión entero, todo en rayos X
+    (6.2, 12.0),  # 6-8: la pala, el cilindro y el camión entero, todo en rayos X (hasta el corte)
     (25.0, 27.5),
 ]
 HIDRAULICO = ("cilindro h", "barra c")
