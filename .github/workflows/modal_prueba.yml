@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'muestra (60 cuadros) o completo (900)'
+        description: 'muestra (60 cuadros), completo (900) o rangos'
         required: false
         default: 'muestra'
       motor:
@@ -30,6 +30,14 @@ on:
         description: 'Cuadros por segundo'
         required: false
         default: '24'
+      cuadros:
+        description: 'Modo rangos: cuadros a renderizar, ej. 46-63 100-180'
+        required: false
+        default: ''
+      trozos:
+        description: 'Modo rangos: pedazos (maximo 10 GPUs a la vez)'
+        required: false
+        default: '10'
 
 permissions:
   contents: read
@@ -74,12 +82,14 @@ jobs:
           GPU: ${{ inputs.gpu }}
           MUESTRAS: ${{ inputs.muestras }}
           FPS: ${{ inputs.fps }}
+          CUADROS: ${{ inputs.cuadros }}
+          TROZOS: ${{ inputs.trozos }}
         run: |
           set -o pipefail
           modal run modal/prueba_t4.py --modo "$MODO" --motor "$MOTOR" --gpu "$GPU" \
-            --muestras "$MUESTRAS" --fps "$FPS" --salida modal_out | tee -a "$GITHUB_STEP_SUMMARY"
+            --muestras "$MUESTRAS" --fps "$FPS" --cuadros "$CUADROS" --trozos "$TROZOS" --salida modal_out | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Unir el video (modo completo)
-        if: ${{ inputs.modo == 'completo' }}
+        if: ${{ inputs.modo == 'completo' || inputs.modo == 'rangos' }}
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
           python3 scripts/unir_y_revisar.py modal_out/piezas ${{ inputs.motor }} 30 modal_out/final

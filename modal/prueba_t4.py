@@ -8,6 +8,7 @@ privado de la cuenta: no se publica nada (misma regla que la cache de GitHub).
 Modos:
   muestra   3 tramos de 20 cuadros (6 s, 14 s y 27.5 s del video) -> mide s/cuadro
   completo  los 900 cuadros en 15 trozos (como en GitHub), máximo 10 GPUs a la vez
+  rangos    solo los cuadros de --cuadros ("46-63 100-180"), partidos en --trozos pedazos
 
     modal run modal/prueba_t4.py --modo muestra --motor eevee --gpu T4
 """
@@ -89,9 +90,18 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30):
 
 @app.local_entrypoint()
 def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: str = "T4",
-         salida: str = "modal_out", fps: int = 30):
+         salida: str = "modal_out", fps: int = 30, cuadros: str = "", trozos: int = 10):
     total = 30 * fps
-    if modo == "muestra":  # 20 cuadros desde los 6 s, 14 s y 27.5 s
+    if modo == "rangos":  # cada rango se parte en pedazos seguidos de tamaño parecido
+        rangos = [tuple(int(x) for x in r.split("-")) for r in cuadros.split()]
+        cuantos = sum(b - a + 1 for a, b in rangos)
+        por = -(-cuantos // max(1, trozos))
+        tramos = []
+        for a, b in rangos:
+            k = -(-(b - a + 1) // por)
+            paso = -(-(b - a + 1) // k)
+            tramos += [(a + j * paso, min(a + (j + 1) * paso - 1, b)) for j in range(k)]
+    elif modo == "muestra":  # 20 cuadros desde los 6 s, 14 s y 27.5 s
         tramos = [(round(t * fps) + 1, round(t * fps) + 20) for t in (6.0, 14.0, 27.5)]
     else:
         por = -(-total // 15)
