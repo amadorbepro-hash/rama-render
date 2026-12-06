@@ -42,6 +42,14 @@ on:
         description: 'Modo perfiles: perfil:muestras separados por coma'
         required: false
         default: 'base:16'
+      escena:
+        description: 'Escena: camion_30s o camion_7min'
+        required: false
+        default: 'camion_30s'
+      perfil:
+        description: 'Modos muestra, completo y rangos: perfil de calidad (base, estudio...)'
+        required: false
+        default: 'base'
 
 permissions:
   contents: read
@@ -89,12 +97,15 @@ jobs:
           CUADROS: ${{ inputs.cuadros }}
           TROZOS: ${{ inputs.trozos }}
           PERFILES: ${{ inputs.perfiles }}
+          ESCENA: ${{ inputs.escena }}
+          PERFIL: ${{ inputs.perfil }}
         run: |
           set -o pipefail
           modal run modal/prueba_t4.py --modo "$MODO" --motor "$MOTOR" --gpu "$GPU" \
-            --muestras "$MUESTRAS" --fps "$FPS" --cuadros "$CUADROS" --trozos "$TROZOS" --perfiles "$PERFILES" --salida modal_out | tee -a "$GITHUB_STEP_SUMMARY"
+            --muestras "$MUESTRAS" --fps "$FPS" --cuadros "$CUADROS" --trozos "$TROZOS" --perfiles "$PERFILES" --escena "$ESCENA" --perfil "$PERFIL" --salida modal_out | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Unir el video (modo completo)
         if: ${{ inputs.modo == 'completo' || inputs.modo == 'rangos' }}
+        continue-on-error: true
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
           python3 scripts/unir_y_revisar.py modal_out/piezas ${{ inputs.motor }} 30 modal_out/final

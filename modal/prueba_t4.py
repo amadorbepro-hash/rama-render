@@ -65,7 +65,8 @@ def _preparar():
 
 @app.function(image=imagen, gpu="T4", volumes={"/datos": datos}, timeout=4 * 3600,
               max_containers=10, cpu=4, memory=16384)
-def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, perfil: str = "base"):
+def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, perfil: str = "base",
+               escena: str = "camion_30s"):
     t0 = time.time()
     _preparar()
     smi = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total",
@@ -81,6 +82,7 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
            "-P", "/root/escenas/render_camion_30s.py", "--",
            "--assets", "/root/assets", "--inicio", str(inicio), "--fin", str(fin),
            "--muestras", str(muestras), "--motor", motor, "--fps", str(fps), "--perfil", perfil, *extra,
+           "--escena", escena,
            "--salida", str(out / "frames"), "--tiempos", str(out / "tiempos.json")]
     p = subprocess.run(cmd, capture_output=True, text=True)
     log = (p.stdout + p.stderr)[-6000:]
@@ -121,7 +123,7 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
 @app.local_entrypoint()
 def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: str = "T4",
          salida: str = "modal_out", fps: int = 30, cuadros: str = "", trozos: int = 10,
-         perfiles: str = "base:16"):
+         perfiles: str = "base:16", escena: str = "camion_30s", perfil: str = "base"):
     total = 30 * fps
     if modo == "perfiles":
         return _perfiles(perfiles, motor, gpu, salida, fps)
@@ -141,7 +143,7 @@ def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: s
         tramos = [(i * por + 1, min((i + 1) * por, total)) for i in range(15) if i * por < total]
     f = renderizar.with_options(gpu=gpu)
     t0 = time.time()
-    resultados = list(f.starmap([(a, b, motor, muestras, fps) for a, b in tramos],
+    resultados = list(f.starmap([(a, b, motor, muestras, fps, perfil, escena) for a, b in tramos],
                                 return_exceptions=True))
     pared = time.time() - t0
 
@@ -168,7 +170,7 @@ def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: s
     med = statistics.median(por_cuadro) if por_cuadro else None
     cuadros_mes = 8 * 7 * 60 * fps  # 8 videos de 7 min
     resumen = dict(
-        modo=modo, motor=motor, gpu=gpu, muestras=muestras, fps=fps,
+        modo=modo, motor=motor, gpu=gpu, muestras=muestras, fps=fps, escena=escena, perfil=perfil,
         dispositivos=sorted(dispositivos), fallas=fallas,
         cuadros=len(por_cuadro),
         s_por_cuadro_mediana=med,

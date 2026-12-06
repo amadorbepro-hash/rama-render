@@ -142,6 +142,7 @@ def args():
     p.add_argument("--motor", choices=["eevee", "cycles"], default="eevee")
     p.add_argument("--fps", type=int, default=30)
     p.add_argument("--perfil", default="base", help="ajustes de calidad: " + ", ".join(PERFILES))
+    p.add_argument("--escena", default="camion_30s", help="módulo de escena: camion_30s o camion_7min")
     p.add_argument("--hilos-shader", type=int, default=0, help="hilos para compilar shaders (0 = automático)")
     return p.parse_args(argv)
 
@@ -188,9 +189,10 @@ def main():
     # Escena vacía.
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o, do_unlink=True)
-    import camion_30s
-    camion_30s.FPS = a.fps  # todas las llaves y cortes se calculan en segundos con s()
-    sc = camion_30s.armar(os.path.abspath(a.assets))
+    import importlib
+    escena = importlib.import_module(a.escena)
+    escena.FPS = a.fps  # todas las llaves y cortes se calculan en segundos con s()
+    sc = escena.armar(os.path.abspath(a.assets))
     r = sc.render
     sc.eevee.taa_render_samples = a.muestras
     aplicar_perfil(sc, a.perfil)
@@ -234,4 +236,5 @@ def main():
         raise RuntimeError("Faltan cuadros")
 
 
-main()
+if __name__ == "__main__":
+    main()
