@@ -47,6 +47,14 @@ TOMAS = {
     "C3": dict(t=87.0, rayos=0, perfil="base", transparente=False, sujeto="cabeza",
                desde=(0.05, 1.05, 0.0), mira=(0.0, 0.0, 0.12), lente=32, cara=("miedo", 1.0),
                mirada=(12, 0)),
+    # C nueva (2026-12-07): el camión desde atrás, en la calle, con el personaje en la tolva y la pala encima.
+    # El usuario descartó la cara sola: "no muestra nada del camión y muestra un personaje que nadie conoce".
+    "C4": dict(t=87.0, rayos=0, perfil="base", transparente=False, sujeto="cabeza",
+               desde=(1.6, 4.6, -0.9), mira=(-0.9, -0.8, 0.35), lente=28, cara=("terror", 0.85),
+               mirada=(16, 0)),
+    "C5": dict(t=87.0, rayos=0, perfil="base", transparente=False, sujeto="cabeza",
+               desde=(3.2, 3.6, -0.6), mira=(-1.0, -1.2, 0.4), lente=26, cara=("terror", 0.85),
+               mirada=(16, 0)),
 }
 
 
