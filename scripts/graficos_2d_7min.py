@@ -429,7 +429,7 @@ def vertedero(t):
         nivel = suave(tramo(t, p2 + 0.6, p2 + 2.6))
         d.rectangle((e(585), e(740 - 400 * nivel), e(615), e(800)), fill=A(NARANJA, k))
         d.ellipse((e(555), e(755), e(645), e(845)), fill=A(NARANJA, k))
-        v0, v1 = cuenta(0, 77, t, p2 + 0.6, p2 + 1.8), cuenta(0, 113, t, p2 + 1.2, p2 + 2.6)
+        v0, v1 = cuenta(0, 77, t, p2 + 0.6, p2 + 1.8), cuenta(77, 113, t, p2 + 1.8, p2 + 2.6)
         texto(d, (760, 440), f"{v0:.0f} – {v1:.0f} °F", F_NUM, A(BLANCO, k), "lm")
         texto(d, (760, 600), "kept warm by bacteria", F_DATO, A(GRIS, suave(tramo(t, p2 + 1.5, p2 + 2.0))), "lm")
         fuente_dato(d, t, p2, "ATSDR, Landfill Gas Primer, ch. 2")
