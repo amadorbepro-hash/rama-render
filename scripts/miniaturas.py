@@ -5,13 +5,16 @@ una va con la plantilla A y las otras dos con plantillas distintas):
 
   A  ficha técnica (tipo The Efficient Engineer): fondo oscuro con manchas de color, rótulo chico de
      la serie arriba, tema enorme en dos o tres renglones, el objeto a la derecha, una flecha.
-  B  corte gigante: degradado de color fuerte, el objeto enorme en rayos X, una frase corta sobre una
-     barra naranja y un círculo que señala al personaje.
-  C  humano contra máquina: la foto ocupa todo, cara grande, texto enorme de dos o tres palabras.
+  B  corte gigante: degradado de color, el objeto grande en rayos X a la derecha; a la izquierda, en lo
+     oscuro, la frase en escalera con la letra de A, y un círculo que señala al personaje.
+  C  la máquina en su lugar: foto de la calle con el camión y el personaje adentro; frase en escalera.
+  (2026-12-07, el usuario: la letra de A es la buena; la barra naranja y la letra de C "se sienten baratas";
+   la C anterior, solo la cara, no mostraba el camión.)
 
 Uso: python miniaturas.py FOTOS_DIR SALIDA_DIR VIDEO.json
      VIDEO.json = {"serie": "HOW LONG WOULD YOU LAST", "tema": ["INSIDE A", "GARBAGE TRUCK?"],
-                   "frase_b": "NO WAY OUT", "frase_c": ["15", "SECONDS"],
+                   "etiqueta_b": "INSIDE A GARBAGE TRUCK", "frase_b": ["NO", "WAY", "OUT?"],
+                   "etiqueta_c": "HOW LONG WOULD YOU LAST", "frase_c": ["15", "SECONDS?"],
                    "A": {"foto": "A1.png", "flecha": [x0, y0, x1, y1]},
                    "B": {"foto": "B1.png", "circulo": [cx, cy, r]},
                    "C": {"foto": "C1.png"}}
@@ -143,38 +146,60 @@ def plantilla_a(fotos, v):
     return im.convert("RGB")
 
 
+def escalera(d, x, y, etiqueta, renglones, tam=150, paso=46, ancho_max=600, colores=None):
+    """Rótulo chico amarillo arriba y renglones grandes que bajan corriéndose a la derecha, como escalera.
+    Misma letra que la plantilla A (Roboto Black blanca con sombra), que es la que gustó."""
+    if etiqueta:
+        texto(d, (x, y), etiqueta, 38, AMARILLO, "Black")
+        y += 18
+    for i, renglon in enumerate(renglones):
+        t = ajustar(renglon, ancho_max - i * paso, tam)
+        y += int(t * 0.9)
+        color = (colores or {}).get(i, BLANCO)
+        texto(d, (x + i * paso, y), renglon, t, color, "Black")
+    return y
+
+
+def oscurecer_izquierda(im, hasta=0.55, fuerza=0.75):
+    """Sombra suave en el lado del texto, para que la letra siempre se lea."""
+    xx = np.linspace(0, 1, ANCHO)[None, :, None]
+    k = np.clip(1 - xx / hasta, 0, 1) ** 1.5 * fuerza
+    arr = np.asarray(im.convert("RGB"), np.float32) * (1 - k)
+    return Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
+
+
+def oscurecer_esquina(im, rx=0.72, ry=0.85, fuerza=0.82):
+    """Sombra en la esquina de arriba a la izquierda (donde va el texto cuando abajo está la máquina)."""
+    xx, yy = np.meshgrid(np.linspace(0, 1, ANCHO), np.linspace(0, 1, ALTO))
+    k = (np.clip(1 - np.sqrt((xx / rx) ** 2 + (yy / ry) ** 2), 0, 1) ** 0.8 * fuerza)[..., None]
+    arr = np.asarray(im.convert("RGB"), np.float32) * (1 - k)
+    return Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
+
+
 def plantilla_b(fotos, v):
-    im = fondo_degradado().convert("RGBA")
+    """El camión a la derecha; a la izquierda, en lo oscuro, la frase en escalera y un círculo al personaje."""
+    im = fondo_degradado(arriba=(0, 96, 120), abajo=(4, 12, 30), brillo=(0.78, 0.5)).convert("RGBA")
     capa = foto(fotos / v["B"]["foto"], v["B"])
     im.alpha_composite(sombra_suave(capa, (0, 24), 30, 170))
     im.alpha_composite(capa)
+    im = oscurecer_izquierda(im, 0.5, 0.6)
     d = ImageDraw.Draw(im)
     if v["B"].get("circulo"):
         cx, cy, r = v["B"]["circulo"]
-        d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=NARANJA, width=10)
-    frase = v["frase_b"]
-    tam = ajustar(frase, 760, 120)
-    f = fuente(tam, "Black")
-    ancho = f.getlength(frase)
-    x, y = 48, 44
-    d.rectangle((x, y, x + ancho + 48, y + tam * 1.12), fill=NARANJA)
-    d.text((x + 24, y + tam * 0.98), frase, font=f, fill=TINTA, anchor="ls")
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=NARANJA, width=9)
+    escalera(d, 56, 150, v.get("etiqueta_b", ""), v["frase_b"], tam=165, paso=52, ancho_max=520,
+             colores={len(v["frase_b"]) - 1: NARANJA})
     return im.convert("RGB")
 
 
 def plantilla_c(fotos, v):
+    """La foto de la calle ocupa todo; la frase en escalera sobre el lado oscuro."""
     fondo = Image.new("RGBA", (ANCHO, ALTO), (0, 0, 0, 255))
     fondo.alpha_composite(foto(fotos / v["C"]["foto"], v["C"]))
-    im = fondo.convert("RGB")
-    # viñeta a la izquierda, donde va el texto
-    xx = np.linspace(0, 1, ANCHO)[None, :, None]
-    oscuro = np.clip(0.75 - xx * 1.4, 0, 0.75)
-    arr = np.asarray(im, np.float32) * (1 - oscuro)
-    im = Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
+    im = oscurecer_esquina(fondo)
     d = ImageDraw.Draw(im)
-    grande, chico = v["frase_c"]
-    texto(d, (52, 360), grande, 300, AMARILLO, "Black", borde=8)
-    texto(d, (60, 470), chico, 112, BLANCO, "Black", borde=6)
+    escalera(d, 56, 92, v.get("etiqueta_c", ""), v["frase_c"], tam=150, paso=52, ancho_max=560,
+             colores={0: AMARILLO})
     return im.convert("RGB")
 
 
