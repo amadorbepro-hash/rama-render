@@ -16,7 +16,8 @@ from pathlib import Path
 import numpy as np
 
 base, salida = Path(sys.argv[1]), sys.argv[2]
-T0, T1 = 30.4, 74.3
+EXTRA = 4.1  # pausas metidas en la voz: el 3D posterior al inserto se corre (aún sin re-render)
+T0, T1 = 30.4, 74.3 + EXTRA
 FPS, SR = 30, 48000
 DUR = T1 - T0
 tmp = Path(tempfile.mkdtemp())
@@ -48,11 +49,24 @@ for nombre, (a, b) in {"A": (731, 1273), "B": (1411, 1784)}.items():
     lista = tmp / f"{nombre}.txt"
     lista.write_text("".join(f"file '{v.resolve().as_posix()}'\n" for _, _, v in mios))
     ff("-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", tmp / f"{nombre}.mp4")
-    tramos[nombre] = (tmp / f"{nombre}.mp4", (a - 1) / 24)  # segundo del video donde empieza
+    tramos[nombre] = (tmp / f"{nombre}.mp4", (a - 1) / 24 + (EXTRA if nombre == "B" else 0))  # segundo donde empieza
 
 # piezas en orden: (archivo, segundo de inicio del archivo en el video, desde, hasta)
 ins0, ins1 = L("Stick around"), L("Above you is the packer")
-piezas = [(*tramos["A"], T0, ins0), (base / "graficos_v2" / "promesa.mp4", ins0, ins0, ins1),
+# inserto 2D (RGBA): debajo, el último cuadro del tramo A (se ve en el círculo de entrada) y el primero
+# del tramo B (se ve en el círculo de salida)
+g = base / "graficos_v2"
+ff("-sseof", "-0.2", "-i", tramos["A"][0], "-update", "1", "-q:v", "1", g / "fin_A.png")
+ff("-i", tramos["B"][0], "-frames:v", "1", "-q:v", "1", g / "ini_B.png")
+# el inserto transforma esos dos cuadros (entrada y salida), así que se dibuja después de sacarlos
+subprocess.run([sys.executable, Path(__file__).parent / "inserto_promesa.py", base, g / "promesa_v2.mov"], check=True)
+mitad = (ins1 - ins0) / 2
+ff("-loop", "1", "-t", f"{mitad:.3f}", "-i", g / "fin_A.png", "-loop", "1", "-t", f"{ins1 - ins0 - mitad + 0.1:.3f}",
+   "-i", g / "ini_B.png", "-i", base / "graficos_v2" / "promesa_v2.mov", "-filter_complex",
+   "[0:v]scale=1920:1080,fps=30,setsar=1[a];[1:v]scale=1920:1080,fps=30,setsar=1[b];[a][b]concat=n=2:v=1[f];"
+   "[f][2:v]overlay=0:0:shortest=1:format=auto,format=yuv420p[v]", "-map", "[v]", "-c:v", "libx264", "-crf", "14",
+   "-r", FPS, tmp / "inserto.mp4")
+piezas = [(*tramos["A"], T0, ins0), (tmp / "inserto.mp4", ins0, ins0, ins1),
           (*tramos["B"], ins1, T1)]
 lista = []
 for i, (arch, ini_arch, a, b) in enumerate(piezas):
@@ -64,9 +78,11 @@ for i, (arch, ini_arch, a, b) in enumerate(piezas):
     lista.append(out)
 (tmp / "lista.txt").write_text("".join(f"file '{p.as_posix()}'\n" for p in lista))
 ff("-f", "concat", "-safe", "0", "-i", tmp / "lista.txt", "-c", "copy", tmp / "video.mp4")
-# capa encima (rótulos, mapa, marca)
+# capa encima (rótulos, mapa, marca); se quita durante el inserto 2D, que trae su propio diseño
 ff("-i", tmp / "video.mp4", "-i", base / "graficos_v2" / "capa_prueba.mov", "-filter_complex",
-   "[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v]", "-map", "[v]", "-c:v", "libx264", "-preset", "medium",
+   f"[1:v]split[c1][c2];[c2]setpts=PTS+{EXTRA}/TB[c2d];"
+   f"[0:v][c1]overlay=0:0:format=auto:enable='lt(t,{ins0 - T0:.3f})'[m];"
+   f"[m][c2d]overlay=0:0:format=auto:enable='gte(t,{ins1 - T0:.3f})',format=yuv420p[v]", "-map", "[v]", "-c:v", "libx264", "-preset", "medium",
    "-crf", "16", "-r", FPS, tmp / "video_capa.mp4")
 
 # ---------------------------------------------------------------- efectos (sintetizados; se cambian por CC0)
@@ -137,9 +153,18 @@ poner(T0, motor(DUR), 0.25)
 for corte in (32.71, 36.44, 42.63, 48.09, ins1, L("Above you is the packer") + 2.36, L("The pump feeding"),
               L("Every number on this truck")):
     poner(corte - 0.35, whoosh(0.7), 0.35)
-poner(ins0 - 0.3, whoosh(0.8), 0.6)           # entra el inserto
-poner(ins1 - 0.4, whoosh(0.8, False), 0.6)    # sale
-poner(ins0 + 3.4, golpe(0.8, 60), 0.5)        # "Twice"
+# inserto de la promesa: cada sonido cae en su movimiento (ver inserto_promesa.py)
+poner(ins0 - 0.2, whoosh(1.8), 0.3)           # el 3D se vuelve plano (suave)
+poner(ins0 + 0.9, whoosh(1.2), 0.3)           # nace la ventana
+poner(ins0 + 2.95, golpe(0.6, 55), 0.5)       # cae el personaje
+poner(ins0 + 3.08, hidraulica(1.25), 0.5)     # primer barrido (lento)
+poner(ins0 + 4.2, metal(0.8), 0.3)
+poner(ins0 + 4.85, hidraulica(1.25), 0.55)    # segundo barrido
+poner(ins0 + 5.02, golpe(0.9, 45), 0.5)       # "2×"
+poner(ins0 + 6.45, whoosh(0.6), 0.35)         # sale volando
+poner(ins0 + 7.05, golpe(0.4, 90), 0.4)       # cae de pie
+poner(ins0 + 7.4, golpe(0.5, 50), 0.3)        # latido
+poner(ins1 - 1.5, whoosh(1.6, False), 0.3)    # el plano vuelve a ser 3D (suave)
 poner(51.1, metal(1.2), 0.45)                 # respingo: algo cruje arriba
 poner(L("The pump feeding"), hidraulica(L("Every number on this truck") - L("The pump feeding")), 0.6)
 poner(L("Every number on this truck") + 3.4, golpe(1.1, 38), 0.6)
