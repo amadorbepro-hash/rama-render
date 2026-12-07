@@ -29,7 +29,7 @@ Cada video tiene su archivo en render/miniaturas/<video>.json (no hay nada del v
     }
 
   encuadre "sujeto": la cámara se aleja en la dirección `vista` hasta que el sujeto ocupa `ancho` del
-                     cuadro, y se corre para que su centro caiga en (centro_x, centro_y). Sirve igual para
+                     cuadro sin pasar de `alto` (0.85 si no se dice), y se corre para que su centro caiga en (centro_x, centro_y). Sirve igual para
                      un camión que para una licuadora.
   encuadre "foco":   la cámara se pone a `desde` metros del foco y mira a foco + `mira`.
   perfil: "base" (la escena como está) o uno de render_camion_30s.PERFILES ("estudio": fondo liso).
@@ -148,12 +148,14 @@ def encuadrar_sujeto(cam, toma, cfg):
     cam.data.shift_x = cam.data.shift_y = 0.0
     tam = (hi - lo).length
     cerca, lejos = tam * 0.05, tam * 50
-    for _ in range(40):  # búsqueda binaria de la distancia que da el ancho pedido
+    # objetos anchos (camión) los limita `ancho`; objetos altos (licuadora) los limita `alto`
+    for _ in range(40):  # búsqueda binaria de la distancia que da el tamaño pedido
         dist = (cerca + lejos) / 2
         cam.location = centro + direccion * dist
         mirar(cam, centro)
-        xs = [p.x for p in _proyectar(cam, esquinas)]
-        if max(xs) - min(xs) > toma.get("ancho", 0.7):
+        pr = _proyectar(cam, esquinas)
+        xs, ys = [p.x for p in pr], [p.y for p in pr]
+        if max(xs) - min(xs) > toma.get("ancho", 0.7) or max(ys) - min(ys) > toma.get("alto", 0.85):
             cerca = dist
         else:
             lejos = dist

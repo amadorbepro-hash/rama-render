@@ -1,13 +1,55 @@
 {
-  "escena": "licuadora_prueba",
-  "fps": 24,
-  "foco": "cuchillas",
-  "tomas": {
-    "A1": {"t": 1.0, "perfil": "estudio", "transparente": true, "encuadre": "sujeto",
-           "vista": [1.0, -0.6, 0.45], "lente": 50, "ancho": 0.42, "centro_x": 0.68, "centro_y": 0.55},
-    "B1": {"t": 1.0, "perfil": "estudio", "transparente": true, "encuadre": "foco",
-           "desde": [0.55, -0.7, 0.55], "mira": [0.0, 0.0, 0.05], "lente": 30},
-    "C1": {"t": 1.0, "perfil": "base", "transparente": false, "encuadre": "sujeto",
-           "vista": [0.8, -1.0, 0.25], "lente": 35, "ancho": 0.38, "centro_x": 0.66, "centro_y": 0.62}
+ "escena": "licuadora_prueba",
+ "fps": 24,
+ "foco": "cuchillas",
+ "tomas": {
+  "A1": {
+   "t": 1.0,
+   "perfil": "estudio",
+   "transparente": true,
+   "encuadre": "sujeto",
+   "vista": [
+    1.0,
+    -0.6,
+    0.45
+   ],
+   "lente": 50,
+   "ancho": 0.5,
+   "centro_x": 0.72,
+   "centro_y": 0.52,
+   "alto": 0.86
+  },
+  "B1": {
+   "t": 1.0,
+   "perfil": "estudio",
+   "transparente": true,
+   "encuadre": "sujeto",
+   "vista": [
+    0.7,
+    -1.0,
+    0.9
+   ],
+   "lente": 35,
+   "ancho": 0.5,
+   "alto": 0.8,
+   "centro_x": 0.74,
+   "centro_y": 0.5
+  },
+  "C1": {
+   "t": 1.0,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "sujeto",
+   "vista": [
+    0.8,
+    -1.0,
+    0.25
+   ],
+   "lente": 35,
+   "ancho": 0.5,
+   "centro_x": 0.7,
+   "centro_y": 0.5,
+   "alto": 0.8
   }
+ }
 }
