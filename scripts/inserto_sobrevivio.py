@@ -36,8 +36,9 @@ class Sobrevivio(Inserto):
 
     def dibujar(self, c, acento, r):
         c.texto_mascara((960, 300), "2015", "Merriweather.ttf", 120, "Black", BLANCO, r, self.w_2015, dur=0.9,
-                        ancla="m")
-        c.texto_mascara((960, 360), "CALIFORNIA", "Roboto.ttf", 36, "Bold", CIAN, r, self.w_cal, dur=0.8, ancla="m")
+                        ancla="m", salida=self.w_surv + 0.3)
+        c.texto_mascara((960, 360), "CALIFORNIA", "Roboto.ttf", 36, "Bold", CIAN, r, self.w_cal, dur=0.8, ancla="m",
+                        salida=self.w_surv + 0.3)
         # dos ciclos, uno tras otro
         for i, cen in enumerate(ANILLOS):
             ka = sale_expo(tramo(r, self.w_two - 0.3 + i * 0.25, self.w_two + 0.5 + i * 0.25))
