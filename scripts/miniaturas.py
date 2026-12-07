@@ -18,12 +18,13 @@ Reglas del usuario (2026-12-07):
 
 Cómo se acomoda todo (sin coordenadas a mano):
   1. Cada foto trae su máscara exacta (NOMBRE_mascara.png: camión, pala, bolsas, personaje) y NOMBRE.json
-     (dónde caen la cabeza y el personaje). Sin máscara, se adivina por bordes (horizonte()).
+     (dónde caen el foco y, si hay, el personaje). Sin máscara, se adivina por bordes (horizonte()).
   2. Se prueban a la vez varias escalas y posiciones de la foto y, para cada una, el lugar, tamaño y
      acomodo de las letras. Gana la combinación con la letra más grande que cabe en el vacío, sin perder
      el sujeto (que quede entero y con buen tamaño).
   3. La esquina de abajo a la derecha (duración del video en YouTube) está prohibida.
-  4. La flecha (A) y el círculo (B) salen de la posición de la cabeza y del personaje.
+  4. La flecha (A) y el círculo (B) apuntan al foco del video (la cabeza del personaje, las cuchillas
+     de una licuadora...); con personaje, el círculo lo rodea entero.
   5. Si la letra más grande que cabe queda chica, avisa: hace falta otro ángulo de cámara.
 
 Uso: python miniaturas.py FOTOS_DIR SALIDA_DIR VIDEO.json
@@ -264,8 +265,8 @@ def acomodar(foto, hacer_bloques, cfg, area_minima, escalas, preferencia):
         area = np.asarray(masc).astype(bool).mean()
         if area < area_minima:
             continue
-        if foto.datos and foto.datos.get("cabeza_visible"):
-            cx, cy = punto(*foto.datos["cabeza"])
+        if foco_de(foto):
+            cx, cy = punto(*foco_de(foto))
             if not (MARGEN / s <= cx <= (ANCHO - MARGEN) / s and MARGEN / s <= cy <= (ALTO - MARGEN) / s):
                 continue
             if RELOJ[0] / s <= cx and RELOJ[1] / s <= cy:
@@ -344,6 +345,14 @@ def flecha(d, x0, y0, x1, y1, color=BLANCO, grosor=9, curva=0.25):
     d.polygon([tuple(punta), tuple(punta - v * 34 + n * 20), tuple(punta - v * 34 - n * 20)], fill=color)
 
 
+def foco_de(foto):
+    """(u, v) del punto al que apuntan flecha y círculo, o None. Sirve con o sin personaje."""
+    d = foto.datos or {}
+    if d.get("foco_visible", d.get("cabeza_visible")):
+        return d.get("foco") or d.get("cabeza")
+    return None
+
+
 def flecha_a_cabeza(d, cajas, cabeza):
     """De la esquina del texto más cercana a la cabeza, hasta un poco antes de la cabeza."""
     x0 = min(c[0] for c in cajas); x1 = max(c[2] for c in cajas)
@@ -377,8 +386,8 @@ def plantilla_a(fotos, v):
     im.alpha_composite(capa)
     d = ImageDraw.Draw(im)
     b.dibujar(d, x, y)
-    if foto.datos and foto.datos.get("cabeza_visible"):
-        flecha_a_cabeza(d, b.cajas(x, y), punto(*foto.datos["cabeza"]))
+    if foco_de(foto):
+        flecha_a_cabeza(d, b.cajas(x, y), punto(*foco_de(foto)))
     return im.convert("RGB")
 
 
@@ -393,11 +402,14 @@ def plantilla_b(fotos, v):
     im.alpha_composite(capa)
     im = sombra_detras_letras(im, b.cajas(x, y), 0.45)
     d = ImageDraw.Draw(im)
-    if foto.datos and foto.datos.get("cabeza_visible"):
-        u0, v0, u1, v1 = foto.datos["personaje"]
-        (ax, ay), (bx, by) = punto(u0, v0), punto(u1, v1)
-        cx, cy = (ax + bx) / 2, (ay + by) / 2
-        r = float(np.clip(max(bx - ax, by - ay) * 0.62 + 12, 60, 170))
+    if foco_de(foto):
+        if "personaje" in foto.datos:  # círculo alrededor del personaje entero
+            u0, v0, u1, v1 = foto.datos["personaje"]
+            (ax, ay), (bx, by) = punto(u0, v0), punto(u1, v1)
+            cx, cy = (ax + bx) / 2, (ay + by) / 2
+            r = float(np.clip(max(bx - ax, by - ay) * 0.62 + 12, 60, 170))
+        else:  # sin personaje: círculo al foco (la pieza que importa)
+            (cx, cy), r = punto(*foco_de(foto)), 95.0
         d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=NARANJA, width=9)
     b.dibujar(d, x, y)
     return im.convert("RGB")

@@ -1,0 +1,215 @@
+{
+ "escena": "camion_v2",
+ "fps": 24,
+ "sujeto": {
+  "colecciones": [
+   "camion",
+   "bolsas"
+  ],
+  "prefijos": [
+   "pala"
+  ]
+ },
+ "foco": "obj_cabeza",
+ "brillo_maximo": 1.8,
+ "tomas": {
+  "A1": {
+   "t": 171.5,
+   "rayos": 1,
+   "perfil": "estudio",
+   "transparente": true,
+   "encuadre": "sujeto",
+   "vista": [
+    1.0,
+    0.55,
+    0.32
+   ],
+   "lente": 50,
+   "ancho": 0.8,
+   "centro_x": 0.6,
+   "centro_y": 0.64
+  },
+  "A2": {
+   "t": 171.5,
+   "rayos": 1,
+   "perfil": "estudio",
+   "transparente": true,
+   "encuadre": "sujeto",
+   "vista": [
+    1.0,
+    0.12,
+    0.2
+   ],
+   "lente": 50,
+   "ancho": 0.82,
+   "centro_x": 0.59,
+   "centro_y": 0.66
+  },
+  "B1": {
+   "t": 171.5,
+   "rayos": 1,
+   "perfil": "estudio",
+   "transparente": true,
+   "encuadre": "foco",
+   "desde": [
+    3.0,
+    4.0,
+    2.4
+   ],
+   "mira": [
+    0.0,
+    -1.2,
+    -0.3
+   ],
+   "lente": 28
+  },
+  "B2": {
+   "t": 171.5,
+   "rayos": 1,
+   "perfil": "estudio",
+   "transparente": true,
+   "encuadre": "foco",
+   "desde": [
+    4.2,
+    1.6,
+    1.6
+   ],
+   "mira": [
+    0.0,
+    -0.9,
+    -0.2
+   ],
+   "lente": 26
+  },
+  "C1": {
+   "t": 87.0,
+   "rayos": 0,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "desde": [
+    0.15,
+    0.85,
+    -0.3
+   ],
+   "mira": [
+    0.0,
+    -0.1,
+    0.25
+   ],
+   "lente": 22,
+   "cara": [
+    "terror",
+    0.85
+   ],
+   "mirada": [
+    18,
+    0
+   ]
+  },
+  "C2": {
+   "t": 87.0,
+   "rayos": 0,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "desde": [
+    0.45,
+    0.7,
+    -0.4
+   ],
+   "mira": [
+    -0.05,
+    -0.2,
+    0.35
+   ],
+   "lente": 18,
+   "cara": [
+    "pavor",
+    1.0
+   ],
+   "mirada": [
+    22,
+    -6
+   ]
+  },
+  "C3": {
+   "t": 87.0,
+   "rayos": 0,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "desde": [
+    0.05,
+    1.05,
+    0.0
+   ],
+   "mira": [
+    0,
+    0,
+    0.12
+   ],
+   "lente": 32,
+   "cara": [
+    "miedo",
+    1.0
+   ],
+   "mirada": [
+    12,
+    0
+   ]
+  },
+  "C4": {
+   "t": 87.0,
+   "rayos": 0,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "desde": [
+    1.6,
+    4.6,
+    -0.9
+   ],
+   "mira": [
+    -0.9,
+    -0.8,
+    0.35
+   ],
+   "lente": 28,
+   "cara": [
+    "terror",
+    0.85
+   ],
+   "mirada": [
+    16,
+    0
+   ]
+  },
+  "C5": {
+   "t": 87.0,
+   "rayos": 0,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "desde": [
+    3.2,
+    3.6,
+    -0.6
+   ],
+   "mira": [
+    -1.0,
+    -1.2,
+    0.4
+   ],
+   "lente": 26,
+   "cara": [
+    "terror",
+    0.85
+   ],
+   "mirada": [
+    16,
+    0
+   ]
+  }
+ }
+}
