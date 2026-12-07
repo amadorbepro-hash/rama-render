@@ -1,0 +1,892 @@
+{
+"pares": [
+[
+0.0,
+0.0
+],
+[
+30.4,
+30.4
+],
+[
+32.11,
+32.11
+],
+[
+32.71,
+32.71
+],
+[
+35.99,
+35.99
+],
+[
+36.44,
+36.44
+],
+[
+42.18,
+42.18
+],
+[
+42.63,
+42.63
+],
+[
+47.64,
+47.64
+],
+[
+48.09,
+48.09
+],
+[
+52.55,
+52.55
+],
+[
+53.0,
+62.84
+],
+[
+57.27,
+67.11
+],
+[
+57.72,
+67.56
+],
+[
+63.52,
+73.36
+],
+[
+63.97,
+73.81
+],
+[
+68.45,
+78.29
+],
+[
+69.25,
+79.09
+],
+[
+73.35,
+83.19
+],
+[
+73.8,
+83.64
+],
+[
+75.87,
+85.71
+],
+[
+76.37,
+86.21
+],
+[
+78.78,
+88.62
+],
+[
+79.68,
+91.02
+],
+[
+84.88,
+97.42
+],
+[
+85.48,
+99.32
+],
+[
+88.88,
+102.72
+],
+[
+89.33,
+103.17
+],
+[
+93.42,
+107.26
+],
+[
+93.87,
+107.71
+],
+[
+98.69,
+112.53
+],
+[
+99.14,
+112.98
+],
+[
+103.43,
+117.27
+],
+[
+104.13,
+117.97
+],
+[
+108.38,
+122.22
+],
+[
+108.83,
+122.67
+],
+[
+114.78,
+128.62
+],
+[
+115.23,
+129.07
+],
+[
+117.85,
+131.69
+],
+[
+118.65,
+132.49
+],
+[
+126.42,
+140.26
+],
+[
+126.87,
+140.71
+],
+[
+130.56,
+144.4
+],
+[
+131.01,
+144.85
+],
+[
+138.11,
+151.95
+],
+[
+138.56,
+152.4
+],
+[
+143.55,
+157.39
+],
+[
+144.45,
+158.29
+],
+[
+149.6,
+163.44
+],
+[
+150.05,
+163.89
+],
+[
+154.06,
+167.9
+],
+[
+157.45,
+178.42
+],
+[
+162.25,
+183.22
+],
+[
+162.7,
+183.67
+],
+[
+167.44,
+188.41
+],
+[
+167.89,
+188.86
+],
+[
+171.62,
+192.59
+],
+[
+172.07,
+193.04
+],
+[
+174.29,
+195.26
+],
+[
+174.89,
+195.86
+],
+[
+180.8,
+201.77
+],
+[
+181.25,
+202.22
+],
+[
+185.8,
+206.76
+],
+[
+186.5,
+207.46
+],
+[
+189.57,
+210.54
+],
+[
+190.02,
+211.99
+],
+[
+191.15,
+213.12
+],
+[
+192.15,
+215.62
+],
+[
+194.88,
+218.35
+],
+[
+195.48,
+218.95
+],
+[
+199.83,
+223.3
+],
+[
+200.28,
+223.75
+],
+[
+205.44,
+228.91
+],
+[
+209.35,
+233.03
+],
+[
+214.39,
+239.07
+],
+[
+214.84,
+241.02
+],
+[
+218.36,
+244.54
+],
+[
+218.81,
+244.99
+],
+[
+223.05,
+249.23
+],
+[
+223.75,
+249.93
+],
+[
+229.3,
+255.48
+],
+[
+229.75,
+255.93
+],
+[
+231.78,
+257.96
+],
+[
+232.38,
+258.56
+],
+[
+238.14,
+264.32
+],
+[
+238.59,
+264.77
+],
+[
+241.93,
+268.12
+],
+[
+242.93,
+270.62
+],
+[
+247.56,
+276.05
+],
+[
+248.01,
+278.0
+],
+[
+250.02,
+280.0
+],
+[
+250.47,
+280.45
+],
+[
+255.87,
+285.85
+],
+[
+256.32,
+286.3
+],
+[
+258.98,
+288.97
+],
+[
+263.05,
+293.24
+],
+[
+267.91,
+298.11
+],
+[
+268.36,
+298.56
+],
+[
+275.89,
+306.09
+],
+[
+276.69,
+306.89
+],
+[
+278.61,
+308.81
+],
+[
+279.81,
+331.56
+],
+[
+281.43,
+333.18
+],
+[
+282.23,
+333.98
+],
+[
+288.12,
+339.87
+],
+[
+288.57,
+340.32
+],
+[
+294.01,
+345.76
+],
+[
+294.46,
+346.21
+],
+[
+298.15,
+349.9
+],
+[
+298.6,
+350.35
+],
+[
+306.5,
+358.24
+],
+[
+307.2,
+358.94
+],
+[
+310.38,
+362.12
+],
+[
+310.83,
+362.57
+],
+[
+319.47,
+371.21
+],
+[
+319.92,
+371.66
+],
+[
+324.4,
+376.14
+],
+[
+325.2,
+376.94
+],
+[
+330.91,
+382.66
+],
+[
+332.11,
+383.86
+],
+[
+333.82,
+385.56
+],
+[
+334.62,
+386.36
+],
+[
+339.57,
+391.31
+],
+[
+340.02,
+391.76
+],
+[
+342.13,
+393.87
+],
+[
+348.97,
+401.78
+],
+[
+352.08,
+404.9
+],
+[
+353.08,
+405.9
+],
+[
+356.48,
+410.29
+]
+],
+"lineas": [
+{
+"t": 30.4,
+"fin": 32.11,
+"texto": "Let's start with where you are."
+},
+{
+"t": 32.71,
+"fin": 35.99,
+"texto": "This is a rear loader: the garbage truck that eats from the "
+},
+{
+"t": 36.44,
+"fin": 42.18,
+"texto": "Up front, the cab. Behind it, the body: one big steel box th"
+},
+{
+"t": 42.63,
+"fin": 47.64,
+"texto": "Depending on the model, that body holds anywhere from thirte"
+},
+{
+"t": 48.09,
+"fin": 52.55,
+"texto": "And back here, where you're sitting, is the hopper. It holds"
+},
+{
+"t": 53.0,
+"fin": 60.29,
+"texto": "Stick around, because at the end I'll tell you about a man w"
+},
+{
+"t": 62.84,
+"fin": 67.11,
+"texto": "Above you is the packer: two steel panels, driven by hydraul"
+},
+{
+"t": 67.56,
+"fin": 73.36,
+"texto": "The pump feeding them moves forty-eight gallons of oil a min"
+},
+{
+"t": 73.81,
+"fin": 78.29,
+"texto": "Every number on this truck was chosen to crush things. You a"
+},
+{
+"t": 79.09,
+"fin": 83.19,
+"texto": "Behind you, the opening is eighty inches wide and sixty-seve"
+},
+{
+"t": 83.64,
+"fin": 85.71,
+"texto": "That's plenty of room to climb out."
+},
+{
+"t": 86.21,
+"fin": 88.62,
+"texto": "The problem isn't space. It's time."
+},
+{
+"t": 91.02,
+"fin": 97.42,
+"texto": "A full packing cycle takes about fifteen to seventeen second"
+},
+{
+"t": 99.32,
+"fin": 102.72,
+"texto": "Move one. The blade swings up, back, and over the trash. Ove"
+},
+{
+"t": 103.17,
+"fin": 107.26,
+"texto": "Move two. It comes down behind the pile and presses it into "
+},
+{
+"t": 107.71,
+"fin": 112.53,
+"texto": "Move three. The sweep. The cylinders extend, and the blade d"
+},
+{
+"t": 112.98,
+"fin": 117.27,
+"texto": "Move four. The pack. Everything is pushed up and into the bo"
+},
+{
+"t": 117.97,
+"fin": 122.22,
+"texto": "Then the panels reset for the next load. That takes another "
+},
+{
+"t": 122.67,
+"fin": 128.62,
+"texto": "The crew can stop, start, or reverse the panels at any point"
+},
+{
+"t": 129.07,
+"fin": 131.69,
+"texto": "Which would be great news. If anyone could see you."
+},
+{
+"t": 132.49,
+"fin": 140.26,
+"texto": "Some safety rules go further. If the controls are let go, th"
+},
+{
+"t": 140.71,
+"fin": 144.4,
+"texto": "Safety guidelines also say no one should ever ride in the ho"
+},
+{
+"t": 144.85,
+"fin": 151.95,
+"texto": "Even the workers' riding steps have rules: not while backing"
+},
+{
+"t": 152.4,
+"fin": 157.39,
+"texto": "You are not on the steps. You are in the hopper. There is no"
+},
+{
+"t": 158.29,
+"fin": 163.44,
+"texto": "And notice the floor. The hopper floor sits lower than the b"
+},
+{
+"t": 163.89,
+"fin": 167.9,
+"texto": "That's on purpose. Once trash goes in, it's not supposed to "
+},
+{
+"t": 168.7,
+"fin": 173.43,
+"texto": "Which is a problem. Because in a minute, you're going in too"
+},
+{
+"t": 175.83,
+"fin": 177.92,
+"texto": "But first. How hard does it squeeze?"
+},
+{
+"t": 178.42,
+"fin": 183.22,
+"texto": "Honest answer: the manufacturers don't publish a total force"
+},
+{
+"t": 183.67,
+"fin": 188.41,
+"texto": "A cubic yard of loose household trash weighs about two hundr"
+},
+{
+"t": 188.86,
+"fin": 192.59,
+"texto": "Inside the truck, that same cubic yard can weigh up to a tho"
+},
+{
+"t": 193.04,
+"fin": 195.26,
+"texto": "Same trash. About a third of the space."
+},
+{
+"t": 195.86,
+"fin": 201.77,
+"texto": "Take a twenty cubic yard body packed at eight hundred pounds"
+},
+{
+"t": 202.22,
+"fin": 206.76,
+"texto": "That's our math, not a spec sheet. But it gives you an idea "
+},
+{
+"t": 207.46,
+"fin": 210.54,
+"texto": "And the truck itself weighs forty to sixty thousand pounds."
+},
+{
+"t": 211.99,
+"fin": 213.12,
+"texto": "You do not."
+},
+{
+"t": 215.62,
+"fin": 218.35,
+"texto": "Let's say you missed your chance. You're in the body now."
+},
+{
+"t": 218.95,
+"fin": 223.3,
+"texto": "It's dark. It's a closed steel box, and nothing in it was de"
+},
+{
+"t": 223.75,
+"fin": 228.91,
+"texto": "Every time the crew empties another can, the blade runs agai"
+},
+{
+"t": 229.36,
+"fin": 232.58,
+"texto": "Remember the wall that moves? This is it. The ejector panel."
+},
+{
+"t": 233.03,
+"fin": 239.07,
+"texto": "It's pushed by a three-stage telescopic cylinder: a tube, in"
+},
+{
+"t": 241.02,
+"fin": 244.54,
+"texto": "As the body fills, it slowly gives way toward the front of t"
+},
+{
+"t": 244.99,
+"fin": 249.23,
+"texto": "So your space doesn't vanish all at once. It shrinks, one cy"
+},
+{
+"t": 249.93,
+"fin": 255.48,
+"texto": "How long would you last in here? Nobody has measured the air"
+},
+{
+"t": 255.93,
+"fin": 257.96,
+"texto": "So we're not going to make up a number."
+},
+{
+"t": 258.56,
+"fin": 264.32,
+"texto": "What we do know is what happens in real compactor cases: peo"
+},
+{
+"t": 264.77,
+"fin": 268.12,
+"texto": "The machine isn't angry. It's just doing its job. Very well."
+},
+{
+"t": 270.62,
+"fin": 276.05,
+"texto": "If you're still in there at the end of the route, the truck "
+},
+{
+"t": 278.0,
+"fin": 280.0,
+"texto": "The tailgate unlocks and lifts."
+},
+{
+"t": 280.45,
+"fin": 285.85,
+"texto": "Then the ejector panel, the wall that was giving way all day"
+},
+{
+"t": 286.3,
+"fin": 288.97,
+"texto": "The whole load comes out in one large mass."
+},
+{
+"t": 289.57,
+"fin": 292.74,
+"texto": "At the landfill, the whole load gets buried with everything "
+},
+{
+"t": 293.24,
+"fin": 298.11,
+"texto": "Down there, bacteria keep the trash at seventy-seven to a hu"
+},
+{
+"t": 298.56,
+"fin": 306.09,
+"texto": "And the gas it makes is roughly half methane and half carbon"
+},
+{
+"t": 306.89,
+"fin": 308.81,
+"texto": "And then the truck goes back for more."
+},
+{
+"t": 311.51,
+"fin": 315.37,
+"texto": "So, back to the hopper. If this ever happened to you, what w"
+},
+{
+"t": 315.82,
+"fin": 318.7,
+"texto": "Not strength. You can't out-push a hydraulic cylinder."
+},
+{
+"t": 319.15,
+"fin": 323.63,
+"texto": "What helps is being noticed. Yell. Bang on the steel. Wave a"
+},
+{
+"t": 324.08,
+"fin": 329.16,
+"texto": "Remember: there's a stop button on both sides of the truck. "
+},
+{
+"t": 331.56,
+"fin": 333.18,
+"texto": "Now, the serious part."
+},
+{
+"t": 333.98,
+"fin": 339.87,
+"texto": "People really do end up in garbage trucks. Not by waking up "
+},
+{
+"t": 340.32,
+"fin": 345.76,
+"texto": "In one year, a single British waste company found a hundred "
+},
+{
+"t": 346.21,
+"fin": 349.9,
+"texto": "In the U.K., at least eleven people died this way in five ye"
+},
+{
+"t": 350.35,
+"fin": 358.24,
+"texto": "And between 2012 and 2022, three hundred and ten workers in "
+},
+{
+"t": 358.94,
+"fin": 362.12,
+"texto": "Most of those deaths were traffic incidents. But not all."
+},
+{
+"t": 362.57,
+"fin": 371.21,
+"texto": "In California in 2004, a worker reached into a hopper while "
+},
+{
+"t": 371.66,
+"fin": 376.14,
+"texto": "The investigators' advice was simple: never reach into a hop"
+},
+{
+"t": 376.94,
+"fin": 382.66,
+"texto": "So, if you ever need somewhere to sleep, never choose a dump"
+},
+{
+"t": 383.86,
+"fin": 385.56,
+"texto": "So. How long would you last?"
+},
+{
+"t": 386.36,
+"fin": 391.31,
+"texto": "In the hopper, about fifteen seconds. That's how long you ha"
+},
+{
+"t": 391.76,
+"fin": 393.87,
+"texto": "After that, it's not up to you anymore."
+},
+{
+"t": 394.67,
+"fin": 401.33,
+"texto": "And the man I promised you? In 2015, in California, a man we"
+},
+{
+"t": 401.78,
+"fin": 404.9,
+"texto": "So it is possible. Unfortunately, it is not a plan."
+},
+{
+"t": 405.9,
+"fin": 410.29,
+"texto": "I'm going to go wash my hands. Pick your next nightmare on s"
+}
+]
+}
