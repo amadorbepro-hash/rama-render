@@ -6,12 +6,16 @@ diseñado, fondo transparente. Las letras y el fondo se ponen después (render/s
     blender -b --python-exit-code 1 -P escenas/render_miniaturas.py -- \
         --assets assets --salida out/fotos --tomas "A1 A2 B1 B2 C1 C2"
 
+Cada toma deja tres archivos: NOMBRE.png (la foto), NOMBRE_mascara.png (silueta exacta del camión, la pala,
+las bolsas y el personaje) y NOMBRE.json (dónde caen la cabeza y el personaje en la foto).
+
 Plantillas (decididas 2026-12-07; ver render/scripts/miniaturas.py):
   A  ficha técnica (tipo The Efficient Engineer): el camión entero en rayos X, a la derecha, sin fondo
   B  corte gigante: el camión enorme en rayos X con el personaje encerrado en la caja, sin fondo
   C  humano contra máquina: cara del personaje desde abajo con la pala encima, en la calle
 """
 import argparse
+import json
 import math
 import os
 import sys
@@ -140,6 +144,59 @@ def encuadrar_cabeza(cam, toma):
     cam.data.shift_x = cam.data.shift_y = 0.0
 
 
+def sujeto():
+    """Lo que la miniatura no debe tapar: el camión, la pala, las bolsas y el personaje."""
+    objs = set(bpy.data.collections["camion"].all_objects)
+    for nombre in ("bolsas",):
+        c = bpy.data.collections.get(nombre)
+        if c:
+            objs |= set(c.all_objects)
+    objs |= {o for o in bpy.data.objects if o.name.startswith("pala")}
+    for rig in (o for o in bpy.data.objects if o.type == "ARMATURE"):
+        objs |= {rig, *rig.children_recursive}
+    return objs
+
+
+def personaje_objs():
+    rig = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    return [o for o in rig.children_recursive if o.type == "MESH" and o.visible_get()]
+
+
+def mascara(sc, ruta):
+    """Silueta exacta del sujeto (blanco) en un render rápido de Workbench con fondo transparente.
+    Sirve para que las letras vayan solo en el espacio vacío (render/scripts/miniaturas.py)."""
+    r = sc.render
+    antes = dict(engine=r.engine, film=r.film_transparent, pct=r.resolution_percentage,
+                 modo=r.image_settings.color_mode, ruta=r.filepath)
+    mios = sujeto()
+    ocultos = [o for o in bpy.data.objects if o not in mios and not o.hide_render and o.type != "CAMERA"]
+    for o in ocultos:
+        o.hide_render = True
+    r.engine = "BLENDER_WORKBENCH"
+    r.film_transparent = True
+    r.resolution_percentage = 50
+    r.image_settings.color_mode = "RGBA"
+    r.filepath = ruta
+    bpy.ops.render.render(write_still=True)
+    for o in ocultos:
+        o.hide_render = False
+    r.engine, r.film_transparent, r.resolution_percentage = antes["engine"], antes["film"], antes["pct"]
+    r.image_settings.color_mode, r.filepath = antes["modo"], antes["ruta"]
+
+
+def datos_toma(cam, ruta):
+    """Dónde caen la cabeza y el personaje en la foto (0..1, desde arriba a la izquierda)."""
+    pts = [o.matrix_world @ Vector(c) for o in personaje_objs() for c in o.bound_box]
+    pr = _proyectar(cam, pts)
+    cab = _proyectar(cam, [bpy.data.objects["obj_cabeza"].matrix_world.translation])[0]
+    datos = dict(cabeza=[round(cab.x, 4), round(1 - cab.y, 4)],
+                 personaje=[round(min(p.x for p in pr), 4), round(1 - max(p.y for p in pr), 4),
+                            round(max(p.x for p in pr), 4), round(1 - min(p.y for p in pr), 4)],
+                 cabeza_visible=bool(0 <= cab.x <= 1 and 0 <= cab.y <= 1 and cab.z > 0))
+    with open(ruta, "w", encoding="utf-8") as fh:
+        json.dump(datos, fh)
+
+
 def hidraulico_naranja(fuerza=1.8):
     """En el video brilla con fuerza 6 sobre fondo oscuro; en una foto sin fondo eso sale casi blanco.
     Con menos fuerza queda el naranja de firma del canal."""
@@ -208,6 +265,8 @@ def main():
         r.filepath = os.path.join(os.path.abspath(a.salida), f"{nombre}.png")
         t1 = time.perf_counter()
         bpy.ops.render.render(write_still=True)
+        mascara(sc, os.path.join(os.path.abspath(a.salida), f"{nombre}_mascara.png"))
+        datos_toma(cam, os.path.join(os.path.abspath(a.salida), f"{nombre}.json"))
         print(f"Toma {nombre}: {time.perf_counter() - t1:.1f} s · cámara {tuple(round(v, 2) for v in cam.location)}",
               flush=True)
 

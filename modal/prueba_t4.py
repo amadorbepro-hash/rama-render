@@ -132,7 +132,7 @@ def fotos(tomas: str, muestras: int):
            "--salida", str(out), "--tomas", tomas, "--muestras", str(muestras)]
     p = subprocess.run(cmd, capture_output=True, text=True)
     return dict(ok=p.returncode == 0, log=(p.stdout + p.stderr)[-8000:],
-                png={f.name: f.read_bytes() for f in sorted(out.glob("*.png"))} if out.exists() else {},
+                png={f.name: f.read_bytes() for f in sorted(out.iterdir()) if f.suffix in (".png", ".json")} if out.exists() else {},
                 segundos_contenedor=time.time() - t0)
 
 
