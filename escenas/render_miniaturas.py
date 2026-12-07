@@ -24,24 +24,29 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(AQUI)
 
 # t = segundo del video v2 · rayos = forzar rayos X (None: lo que diga el video en ese segundo)
-# vista = dirección desde el sujeto hacia la cámara · margen < 1 recorta el sujeto (más grande)
-# corrimiento = shift de la cámara (negativo en x deja el sujeto a la derecha)
+# camion: vista = dirección hacia la cámara, ancho = fracción del cuadro, centro = dónde cae el camión (0..1)
+# cabeza: desde = cámara respecto a la cabeza (m), mira = punto respecto a la cabeza
 TOMAS = {
+    # A: el camión entero de lado, en rayos X, ocupando la parte derecha (ancho = fracción del cuadro)
     "A1": dict(t=171.5, rayos=1, perfil="estudio", transparente=True, sujeto="camion",
-               vista=(1.0, 0.75, 0.38), lente=50, margen=1.05, corrimiento=(-0.17, 0.0)),
+               vista=(1.0, 0.55, 0.32), lente=50, ancho=0.66, centro_x=0.66, centro_y=0.56),
     "A2": dict(t=171.5, rayos=1, perfil="estudio", transparente=True, sujeto="camion",
-               vista=(1.0, -0.25, 0.3), lente=50, margen=1.05, corrimiento=(-0.17, 0.0)),
-    "B1": dict(t=220.0, rayos=1, perfil="estudio", transparente=True, sujeto="camion",
-               vista=(0.85, 0.95, 0.5), lente=35, margen=0.78, corrimiento=(0.0, 0.04)),
-    "B2": dict(t=220.0, rayos=1, perfil="estudio", transparente=True, sujeto="camion",
-               vista=(1.0, 0.15, 0.22), lente=35, margen=0.72, corrimiento=(0.0, 0.03)),
-    # C: la cámara se pone respecto a la cabeza (metros) y mira entre la cabeza y la pala
-    "C1": dict(t=87.0, rayos=0, perfil="base", transparente=False, sujeto="cara",
-               desde=(0.12, 0.75, -0.12), mezcla_pala=0.45, lente=24, corrimiento=(0.12, 0.0)),
-    "C2": dict(t=87.0, rayos=0, perfil="base", transparente=False, sujeto="cara",
-               desde=(-0.35, 0.65, -0.18), mezcla_pala=0.4, lente=20, corrimiento=(0.12, 0.0)),
-    "C3": dict(t=87.0, rayos=0, perfil="base", transparente=False, sujeto="cara",
-               desde=(0.05, 1.3, 0.05), mezcla_pala=0.35, lente=35, corrimiento=(0.15, 0.0)),
+               vista=(1.0, 0.12, 0.2), lente=50, ancho=0.68, centro_x=0.65, centro_y=0.58),
+    # B: de cerca a la tolva, desde atrás y arriba: el personaje adentro, el camión se sale del cuadro
+    "B1": dict(t=171.5, rayos=1, perfil="estudio", transparente=True, sujeto="cabeza",
+               desde=(3.0, 4.0, 2.4), mira=(0.0, -1.2, -0.3), lente=28),
+    "B2": dict(t=171.5, rayos=1, perfil="estudio", transparente=True, sujeto="cabeza",
+               desde=(4.2, 1.6, 1.6), mira=(0.0, -0.9, -0.2), lente=26),
+    # C: la cara desde abajo y de frente, con la máquina encima; cara de miedo mirando hacia arriba
+    "C1": dict(t=87.0, rayos=0, perfil="base", transparente=False, sujeto="cabeza",
+               desde=(0.15, 0.85, -0.3), mira=(0.0, -0.1, 0.25), lente=22, cara=("terror", 0.85),
+               mirada=(18, 0)),
+    "C2": dict(t=87.0, rayos=0, perfil="base", transparente=False, sujeto="cabeza",
+               desde=(0.45, 0.7, -0.4), mira=(-0.05, -0.2, 0.35), lente=18, cara=("pavor", 1.0),
+               mirada=(22, -6)),
+    "C3": dict(t=87.0, rayos=0, perfil="base", transparente=False, sujeto="cabeza",
+               desde=(0.05, 1.05, 0.0), mira=(0.0, 0.0, 0.12), lente=32, cara=("miedo", 1.0),
+               mirada=(12, 0)),
 }
 
 
@@ -88,22 +93,52 @@ def forzar_rayos(valor, cuadro):
             o.keyframe_insert('["rayos"]', frame=cuadro)
 
 
+def _proyectar(cam, pts):
+    from bpy_extras.object_utils import world_to_camera_view
+    bpy.context.view_layer.update()
+    return [world_to_camera_view(bpy.context.scene, cam, p) for p in pts]
+
+
 def encuadrar_camion(cam, toma):
-    lo, hi = caja(bpy.data.collections["camion"].all_objects)
+    """Distancia y corrimiento medidos proyectando la caja del camión en la cámara."""
+    objs = [o for o in bpy.data.collections["camion"].all_objects if o.type == "MESH"]
+    lo, hi = caja(objs)
     centro = (lo + hi) / 2
-    radio = (hi - lo).length / 2
-    fov = 2 * math.atan(18 / toma["lente"])  # sensor 36 mm de ancho
-    dist = radio / math.sin(fov / 2) * toma["margen"] * 0.62
-    cam.location = centro + Vector(toma["vista"]).normalized() * dist
-    mirar(cam, centro)
+    esquinas = [Vector((x, y, z)) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
+    direccion = Vector(toma["vista"]).normalized()
+    cam.data.shift_x = cam.data.shift_y = 0.0
+    cerca, lejos = 2.0, 200.0
+    for _ in range(40):  # búsqueda binaria de la distancia que da el ancho pedido
+        dist = (cerca + lejos) / 2
+        cam.location = centro + direccion * dist
+        mirar(cam, centro)
+        xs = [p.x for p in _proyectar(cam, esquinas)]
+        if max(xs) - min(xs) > toma["ancho"]:
+            cerca = dist
+        else:
+            lejos = dist
+    pr = _proyectar(cam, esquinas)
+    cx = (max(p.x for p in pr) + min(p.x for p in pr)) / 2
+    cy = (max(p.y for p in pr) + min(p.y for p in pr)) / 2
+    # shift en unidades del ancho del cuadro; y en unidades del ancho también (cuadro 16:9)
+    cam.data.shift_x = cx - toma["centro_x"]
+    cam.data.shift_y = (cy - (1 - toma["centro_y"])) * 9 / 16
 
 
-def encuadrar_cara(cam, toma):
+def encuadrar_cabeza(cam, toma):
     cabeza = bpy.data.objects["obj_cabeza"].matrix_world.translation.copy()
-    pala_lo, pala_hi = caja([o for o in bpy.data.objects if o.name.startswith("pala") and o.type == "MESH"])
-    pala = (pala_lo + pala_hi) / 2
     cam.location = cabeza + Vector(toma["desde"])
-    mirar(cam, cabeza.lerp(pala, toma["mezcla_pala"]))
+    mirar(cam, cabeza + Vector(toma["mira"]))
+    cam.data.shift_x = cam.data.shift_y = 0.0
+
+
+def poner_cara(toma, cuadro):
+    if not toma.get("cara"):
+        return
+    import personaje
+    rig = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    personaje.cara(rig, toma["cara"][0], toma["cara"][1], cuadro=cuadro, ojos=False)
+    personaje.mirar(rig, *toma.get("mirada", (0, 0)), cuadro=cuadro)
 
 
 def main():
@@ -140,6 +175,7 @@ def main():
         cuadro = escena.s(toma["t"])
         if toma["rayos"] is not None:
             forzar_rayos(toma["rayos"], cuadro)
+        poner_cara(toma, cuadro)
         sc.frame_set(cuadro)
         trans = toma["transparente"]
         r.film_transparent = trans
@@ -149,8 +185,7 @@ def main():
             if o:
                 o.hide_render = trans
         cam.data.lens = toma["lente"]
-        cam.data.shift_x, cam.data.shift_y = toma["corrimiento"]
-        (encuadrar_camion if toma["sujeto"] == "camion" else encuadrar_cara)(cam, toma)
+        (encuadrar_camion if toma["sujeto"] == "camion" else encuadrar_cabeza)(cam, toma)
         r.filepath = os.path.join(os.path.abspath(a.salida), f"{nombre}.png")
         t1 = time.perf_counter()
         bpy.ops.render.render(write_still=True)
