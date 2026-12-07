@@ -170,7 +170,7 @@ def contador(capa, t, t0, t1, v0, v1, unidad, etiqueta, pieza=None, fmt="{:,.0f}
     d.text((bn[2] + 16, bn[3] - 52), unidad, font=fu, fill=con_alfa(BLANCO, k))
 
 
-def manometro(capa, t, t0, t1, cx=1500, cy=560, r=190):
+def manometro(capa, t, t0, t1, cx=1480, cy=650, r=190):
     """Manómetro que sube a 2,750 psi y caudal de 48 gal/min (datos Heil PT1000)."""
     k = suave(tramo(t, t0, t0 + 0.35)) * (1 - suave(tramo(t, t1 - 0.3, t1)))
     if k <= 0:
@@ -200,9 +200,10 @@ def manometro(capa, t, t0, t1, cx=1500, cy=560, r=190):
     kq = suave(tramo(t, L("The pump feeding") + 1.0, L("The pump feeding") + 1.6)) * k
     if kq > 0:
         q = 48 * suave(tramo(t, L("The pump feeding") + 1.0, L("The pump feeding") + 2.4))
-        d.text((cx, cy - r - 90), f"{q:.0f} gal/min", font=F("Merriweather.ttf", 50, "Black"),
+        d.rounded_rectangle((cx - 210, cy - r - 170, cx + 210, cy - r - 44), 10, fill=(10, 10, 12, int(170 * kq)))
+        d.text((cx, cy - r - 150), f"{q:.0f} gal/min", font=F("Merriweather.ttf", 50, "Black"),
                fill=con_alfa(BLANCO, kq), anchor="ma")
-        d.text((cx, cy - r - 40), "of oil", font=fe, fill=con_alfa(GRIS, kq), anchor="ma")
+        d.text((cx, cy - r - 92), "of oil", font=fe, fill=con_alfa(GRIS, kq), anchor="ma")
 
 
 # --- mapa chico: dónde estás dentro del camión
@@ -213,7 +214,7 @@ def mapa(capa, t, zona, k=1.0):
     if k <= 0:
         return
     d = ImageDraw.Draw(capa)
-    x0, y0, largo = W - 330, 70, 260
+    x0, y0, largo = W - 390, 70, 320
     h = largo * 0.36
     piso = y0 + h + 10
     d.rounded_rectangle((x0 - 20, y0 - 22, x0 + largo + 20, piso + 34), 10, fill=(10, 10, 12, int(140 * k)))
@@ -222,7 +223,7 @@ def mapa(capa, t, zona, k=1.0):
             ((.22, .3), (.22, 1)), ((.22, 1), (.8, 1)), ((.8, 1), (1, .82)), ((1, .82), (1, .3)),
             ((1, .3), (.8, .22)), ((0, .25), (1, .25))]
     for (ax, ah), (bx, bh) in segs:
-        d.line(((x0 + largo * ax, piso - h * ah), (x0 + largo * bx, piso - h * bh)), fill=col, width=2)
+        d.line(((x0 + largo * ax, piso - h * ah), (x0 + largo * bx, piso - h * bh)), fill=col, width=3)
     for rx in (0.12, 0.62, 0.74):
         cx, cy, r = x0 + largo * rx, piso - h * 0.13, h * 0.13
         d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=col, width=2)
@@ -236,7 +237,7 @@ def mapa(capa, t, zona, k=1.0):
     rr = 9 + 7 * pulso
     d.ellipse((px - rr, py - rr, px + rr, py + rr), outline=con_alfa(NARANJA, k * (1 - pulso) * 0.9), width=3)
     d.ellipse((px - 7, py - 7, px + 7, py + 7), fill=con_alfa(NARANJA, k))
-    d.text((px, py - 30), "YOU", font=F("Roboto.ttf", 20, "Bold"), fill=con_alfa(NARANJA, k), anchor="ms")
+    d.text((px, py - 30), "YOU", font=F("Roboto.ttf", 26, "Bold"), fill=con_alfa(NARANJA, k), anchor="ms")
 
 
 def marca(capa, k=1.0):
@@ -357,7 +358,7 @@ def promesa(t):
     r = t - t0
     # encabezado
     kh = suave(tramo(r, 0.1, 0.5))
-    texto2(d, (960, 110 + (1 - kh) * 14), "LATER IN THIS VIDEO", F("Roboto.ttf", 76, "Bold"), A(CIAN, kh), "ma")
+    texto2(d, (960, 90 + (1 - kh) * 14), "LATER IN THIS VIDEO", F("Roboto.ttf", 2 * 40, "Bold"), A(CIAN, kh), "ma")
     # silueta dentro de la tolva (trapecio)
     cx, piso = 820, 800
     trazo(d, [(560, 520), (600, 860), (1080, 860), (1120, 520)], suave(tramo(r, 0.4, 1.6)), A(GRIS, 0.9), 5)
@@ -370,18 +371,18 @@ def promesa(t):
     # "2×" con rebote
     kb = rebote(tramo(r, 3.3, 3.85))
     if kb > 0:
-        f = F("Merriweather.ttf", int(260 * max(kb, 0.05)), "Black")
-        texto2(d, (1430, 600), "2×", f, A(NARANJA, min(1, kb)), "mm")
-        texto2(d, (1430, 760), "compaction cycles", F("Roboto.ttf", 56, "Regular"),
+        f = F("Merriweather.ttf", int(2 * 200 * max(kb, 0.05)), "Black")
+        texto2(d, (1440, 560), "2×", f, A(NARANJA, min(1, kb)), "mm")
+        texto2(d, (1440, 720), "compaction cycles", F("Roboto.ttf", 2 * 46, "Regular"),
                A(BLANCO, tramo(r, 3.6, 4.0)), "mm")
     # "And lived": línea de latido que cruza
     kl = tramo(r, 4.3, 5.4)
     if kl > 0:
-        y = 950
+        y = 1000
         pts = [(140, y), (700, y), (740, y - 60), (780, y + 50), (820, y - 120), (860, y + 30), (900, y),
                (1780, y)]
         trazo(d, pts, suave(kl), A(CIAN, 1), 6)
-        texto2(d, (1430, 900), "and lived", F("Merriweather.ttf", 70, "Black"), A(BLANCO, tramo(r, 4.6, 5.0)),
+        texto2(d, (1440, 860), "and lived", F("Merriweather.ttf", 2 * 64, "Black"), A(BLANCO, tramo(r, 4.6, 5.0)),
                "mm")
     return acabado(img, t, t0, dur)
 
