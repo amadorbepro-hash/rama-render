@@ -282,6 +282,10 @@ def acomodar(foto, hacer_bloques, cfg, area_minima, escalas, preferencia):
         clave = (b.tam - PESO_LADO * lejos, area)
         if mejor is None or clave > mejor["clave"]:
             mejor = dict(clave=clave, tam=b.tam, area=area, k=k, dx=dx, dy=dy, bloque=b)
+    if mejor is None and area_minima > 0.06:
+        # objetos altos o delgados (una licuadora) no llenan tanto cuadro como un camión: se pide menos
+        print(f"  aviso: el sujeto no llega a {area_minima:.0%} del cuadro con letras al lado; pruebo con menos")
+        return acomodar(foto, hacer_bloques, cfg, area_minima * 0.6, escalas, preferencia)
     if mejor is None:
         raise SystemExit("No hay ninguna posición donde quepan las letras sin tapar el sujeto: prueba otra toma.")
     # afinar a tamaño real con la foto ya elegida
