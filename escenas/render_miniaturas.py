@@ -29,9 +29,9 @@ sys.path.append(AQUI)
 TOMAS = {
     # A: el camión entero de lado, en rayos X, ocupando la parte derecha (ancho = fracción del cuadro)
     "A1": dict(t=171.5, rayos=1, perfil="estudio", transparente=True, sujeto="camion",
-               vista=(1.0, 0.55, 0.32), lente=50, ancho=0.66, centro_x=0.66, centro_y=0.56),
+               vista=(1.0, 0.55, 0.32), lente=50, ancho=0.8, centro_x=0.6, centro_y=0.64),
     "A2": dict(t=171.5, rayos=1, perfil="estudio", transparente=True, sujeto="camion",
-               vista=(1.0, 0.12, 0.2), lente=50, ancho=0.68, centro_x=0.65, centro_y=0.58),
+               vista=(1.0, 0.12, 0.2), lente=50, ancho=0.82, centro_x=0.59, centro_y=0.66),
     # B: de cerca a la tolva, desde atrás y arriba: el personaje adentro, el camión se sale del cuadro
     "B1": dict(t=171.5, rayos=1, perfil="estudio", transparente=True, sujeto="cabeza",
                desde=(3.0, 4.0, 2.4), mira=(0.0, -1.2, -0.3), lente=28),
@@ -132,6 +132,16 @@ def encuadrar_cabeza(cam, toma):
     cam.data.shift_x = cam.data.shift_y = 0.0
 
 
+def hidraulico_naranja(fuerza=1.8):
+    """En el video brilla con fuerza 6 sobre fondo oscuro; en una foto sin fondo eso sale casi blanco.
+    Con menos fuerza queda el naranja de firma del canal."""
+    for m in bpy.data.materials:
+        if m.node_tree and m.name.endswith("_hid"):
+            for n in m.node_tree.nodes:
+                if n.type == "EMISSION" and n.inputs["Strength"].default_value > 3:
+                    n.inputs["Strength"].default_value = fuerza
+
+
 def poner_cara(toma, cuadro):
     if not toma.get("cara"):
         return
@@ -154,6 +164,7 @@ def main():
     sc = escena.armar(os.path.abspath(a.assets))
     for m in sc.timeline_markers:  # la cámara la ponemos nosotros, no los marcadores
         m.camera = None
+    hidraulico_naranja()
     cam = camara_foto(sc)
     sc.camera = cam
     r = sc.render
