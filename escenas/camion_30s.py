@@ -126,6 +126,14 @@ def camion(assets):
         for n in basura.node_tree.nodes:
             if n.type == "TEX_IMAGE" and n.image and "garbage" in n.image.name.lower():
                 n.image = libros
+    # Los lados de la caja traen "BASURERO" en español y logos de reciclaje (Material_44): verde liso.
+    lados = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                              "texturas", "lados_camion_limpio.png"))
+    for m in bpy.data.materials:
+        if m.use_nodes:
+            for n in m.node_tree.nodes:
+                if n.type == "TEX_IMAGE" and n.image and "material_44" in n.image.name.lower():
+                    n.image = lados
     hechos = set()
     for o in col.objects:
         if o.type != "MESH":
