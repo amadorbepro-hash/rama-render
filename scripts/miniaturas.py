@@ -160,6 +160,81 @@ def escalera(d, x, y, etiqueta, renglones, tam=150, paso=46, ancho_max=600, colo
     return y
 
 
+# ---------------------------------------------------------------- letras en el espacio vacío
+# Regla (usuario, 2026-12-07): las letras van en el espacio vacío de la imagen (cielo, fondo liso),
+# nunca encima de la máquina, ni siquiera de una orilla; y lo llenan lo más grande posible.
+
+def horizonte(lienzo):
+    """Para cada columna, la primera fila (desde arriba) donde empieza algo: todo lo de abajo está ocupado.
+    Con fondo transparente usa la silueta; con foto, los bordes (el cielo es liso)."""
+    im = lienzo.convert("RGBA")
+    alfa = np.asarray(im.split()[-1], np.float32)
+    if alfa.min() < 250:
+        ocupado = alfa > 30
+    else:
+        g = np.asarray(im.convert("L").filter(ImageFilter.GaussianBlur(2)), np.float32)
+        e = np.abs(np.diff(g, axis=1, prepend=g[:, :1])) + np.abs(np.diff(g, axis=0, prepend=g[:1]))
+        m = Image.fromarray(((e > 4) * 255).astype(np.uint8))
+        # quita líneas finas (cables) y puntos sueltos, luego engorda lo que queda
+        m = m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(15)).filter(ImageFilter.MaxFilter(21))
+        ocupado = np.asarray(m) > 0
+    filas = np.where(ocupado.any(axis=0), ocupado.argmax(axis=0), ALTO)
+    # conservador: cada columna toma el mínimo de sus vecinas (lo que asome cerca también cuenta)
+    vecinas = np.lib.stride_tricks.sliding_window_view(np.pad(filas, 20, mode="edge"), 41)
+    return vecinas.min(axis=1)
+
+
+def cajas_escalera(x, y, etiqueta, renglones, tam, paso):
+    """Las cajas (x0, y0, x1, y1) que ocuparían el rótulo y los renglones, sin dibujarlos."""
+    cajas = []
+    if etiqueta:
+        cajas.append(fuente(38).getbbox(etiqueta, anchor="ls"))
+        cajas[-1] = (cajas[-1][0] + x, cajas[-1][1] + y, cajas[-1][2] + x, cajas[-1][3] + y)
+        y += 18
+    for i, renglon in enumerate(renglones):
+        y += int(tam * 0.9)
+        b = fuente(tam).getbbox(renglon, anchor="ls")
+        cajas.append((b[0] + x + i * paso, b[1] + y, b[2] + x + i * paso + 6, b[3] + y + 8))
+    return cajas
+
+
+def acomodar(horiz, etiqueta, renglones, margen=36, holgura=18):
+    """Busca tamaño, lugar y escalón para que todo quepa en el vacío; gana la letra más grande."""
+    mejor = None
+    for tam in range(200, 70, -6):
+        for paso in (0, 60, 120, 200, 300, 420):
+            for y in range(margen + 30, ALTO // 2, 12):
+                for x in range(margen, ANCHO // 2, 16):
+                    cajas = cajas_escalera(x, y, etiqueta, renglones, tam, paso)
+                    if max(c[2] for c in cajas) > ANCHO - margen:
+                        break
+                    if all(c[1] >= margen and c[3] + holgura <= horiz[max(0, int(c[0])):int(c[2])].min()
+                           for c in cajas):
+                        mejor = (x, y, tam, paso)
+                        break
+                if mejor:
+                    break
+            if mejor:
+                return mejor
+    return (56, 92, 90, 40)
+
+
+def escalera_exacta(d, x, y, etiqueta, renglones, tam, paso, colores=None, primera_palabra=None):
+    """primera_palabra: color solo para la primera palabra de cada renglón (p. ej. el número en amarillo)."""
+    if etiqueta:
+        texto(d, (x, y), etiqueta, 38, AMARILLO, "Black")
+        y += 18
+    for i, renglon in enumerate(renglones):
+        y += int(tam * 0.9)
+        x0 = x + i * paso
+        if primera_palabra and " " in renglon:
+            uno, resto = renglon.split(" ", 1)
+            texto(d, (x0, y), uno, tam, primera_palabra, "Black")
+            x0 += fuente(tam).getlength(uno + " ")
+            renglon = resto
+        texto(d, (x0, y), renglon, tam, (colores or {}).get(i, BLANCO), "Black")
+
+
 def oscurecer_izquierda(im, hasta=0.55, fuerza=0.75):
     """Sombra suave en el lado del texto, para que la letra siempre se lea."""
     xx = np.linspace(0, 1, ANCHO)[None, :, None]
@@ -173,6 +248,15 @@ def oscurecer_esquina(im, rx=0.72, ry=0.85, fuerza=0.82):
     xx, yy = np.meshgrid(np.linspace(0, 1, ANCHO), np.linspace(0, 1, ALTO))
     k = (np.clip(1 - np.sqrt((xx / rx) ** 2 + (yy / ry) ** 2), 0, 1) ** 0.8 * fuerza)[..., None]
     arr = np.asarray(im.convert("RGB"), np.float32) * (1 - k)
+    return Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
+
+
+def oscurecer_arriba(im, horiz, fuerza=0.55):
+    """Oscurece solo el cielo (arriba del horizonte), para que la letra blanca se lea sin tocar la máquina."""
+    yy = np.arange(ALTO)[:, None]
+    suave = np.convolve(np.pad(horiz.astype(np.float32), 150, mode="edge"), np.ones(301) / 301, mode="valid")
+    k = np.clip((suave[None, :] - yy) / 220.0, 0, 1) * fuerza
+    arr = np.asarray(im.convert("RGB"), np.float32) * (1 - k[..., None])
     return Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
 
 
@@ -196,10 +280,18 @@ def plantilla_c(fotos, v):
     """La foto de la calle ocupa todo; la frase en escalera sobre el lado oscuro."""
     fondo = Image.new("RGBA", (ANCHO, ALTO), (0, 0, 0, 255))
     fondo.alpha_composite(foto(fotos / v["C"]["foto"], v["C"]))
-    im = oscurecer_esquina(fondo)
+    horiz = horizonte(fondo)
+    # en escalera o en un solo renglón: gana el que deje la letra más grande
+    opciones = [v["frase_c"], [" ".join(v["frase_c"])]]
+    elegido = max(((r, acomodar(horiz, v.get("etiqueta_c", ""), r)) for r in opciones), key=lambda o: o[1][2])
+    renglones, (x, y, tam, paso) = elegido
+    print(f"C: {renglones} tamaño {tam} en ({x}, {y}) escalón {paso}")
+    im = oscurecer_arriba(fondo, horiz)
     d = ImageDraw.Draw(im)
-    escalera(d, 56, 92, v.get("etiqueta_c", ""), v["frase_c"], tam=150, paso=52, ancho_max=560,
-             colores={0: AMARILLO})
+    if len(renglones) == 1:
+        escalera_exacta(d, x, y, v.get("etiqueta_c", ""), renglones, tam, paso, primera_palabra=AMARILLO)
+    else:
+        escalera_exacta(d, x, y, v.get("etiqueta_c", ""), renglones, tam, paso, colores={0: AMARILLO})
     return im.convert("RGB")
 
 
