@@ -73,9 +73,16 @@ def fondo_degradado(arriba=(0, 120, 140), abajo=(6, 18, 40), brillo=(0.68, 0.45)
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert("RGB")
 
 
-def foto(ruta, alto=None):
+def foto(ruta, cfg=None):
+    """La foto en el lienzo de 1280x720; cfg puede traer "escala" (1 = llena el ancho) y "desplazo" [x, y]."""
+    cfg = cfg or {}
     im = Image.open(ruta).convert("RGBA")
-    return im.resize((ANCHO, ALTO), Image.LANCZOS) if alto is None else im
+    k = cfg.get("escala", 1.0)
+    im = im.resize((round(ANCHO * k), round(ALTO * k)), Image.LANCZOS)
+    dx, dy = cfg.get("desplazo", (0, 0))
+    lienzo = Image.new("RGBA", (ANCHO, ALTO), (0, 0, 0, 0))
+    lienzo.alpha_composite(im, (round((ANCHO - im.width) / 2 + dx), round((ALTO - im.height) / 2 + dy)))
+    return lienzo
 
 
 def sombra_suave(capa, desplazo=(0, 18), desenfoque=26, fuerza=150):
@@ -120,7 +127,7 @@ def ajustar(cadena, ancho_max, tam, peso="Black"):
 
 def plantilla_a(fotos, v):
     im = fondo_manchas().convert("RGBA")
-    capa = foto(fotos / v["A"]["foto"])
+    capa = foto(fotos / v["A"]["foto"], v["A"])
     im.alpha_composite(sombra_suave(capa))
     im.alpha_composite(capa)
     d = ImageDraw.Draw(im)
@@ -138,7 +145,7 @@ def plantilla_a(fotos, v):
 
 def plantilla_b(fotos, v):
     im = fondo_degradado().convert("RGBA")
-    capa = foto(fotos / v["B"]["foto"])
+    capa = foto(fotos / v["B"]["foto"], v["B"])
     im.alpha_composite(sombra_suave(capa, (0, 24), 30, 170))
     im.alpha_composite(capa)
     d = ImageDraw.Draw(im)
@@ -156,7 +163,9 @@ def plantilla_b(fotos, v):
 
 
 def plantilla_c(fotos, v):
-    im = foto(fotos / v["C"]["foto"]).convert("RGB")
+    fondo = Image.new("RGBA", (ANCHO, ALTO), (0, 0, 0, 255))
+    fondo.alpha_composite(foto(fotos / v["C"]["foto"], v["C"]))
+    im = fondo.convert("RGB")
     # viñeta a la izquierda, donde va el texto
     xx = np.linspace(0, 1, ANCHO)[None, :, None]
     oscuro = np.clip(0.75 - xx * 1.4, 0, 0.75)
