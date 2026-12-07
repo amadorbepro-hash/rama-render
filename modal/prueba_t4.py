@@ -9,6 +9,7 @@ Modos:
   muestra   3 tramos de 20 cuadros (6 s, 14 s y 27.5 s del video) -> mide s/cuadro
   completo  los 900 cuadros en 15 trozos (como en GitHub), máximo 10 GPUs a la vez
   rangos    solo los cuadros de --cuadros ("46-63 100-180"), partidos en --trozos pedazos
+  miniaturas  fotos para miniaturas (escenas/render_miniaturas.py); --cuadros = tomas ("A1 B1 C1")
   perfiles  los mismos 3 tramos de 10 cuadros con cada perfil de --perfiles ("base:16,ligero:8")
             (perfil de calidad de render_camion_30s.py : muestras) -> costo contra calidad
 
@@ -120,11 +121,28 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
                 segundos_contenedor=time.time() - t0)
 
 
+@app.function(image=imagen, gpu="T4", volumes={"/datos": datos}, timeout=3600, cpu=4, memory=16384)
+def fotos(tomas: str, muestras: int):
+    """Fotos fijas para miniaturas, todas en un mismo contenedor (la escena se arma una vez)."""
+    t0 = time.time()
+    _preparar()
+    out = Path("/tmp/fotos")
+    cmd = ["/opt/blender/blender", "-b", "--gpu-backend", "opengl", "--python-exit-code", "1",
+           "-P", "/root/escenas/render_miniaturas.py", "--", "--assets", "/root/assets",
+           "--salida", str(out), "--tomas", tomas, "--muestras", str(muestras)]
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    return dict(ok=p.returncode == 0, log=(p.stdout + p.stderr)[-8000:],
+                png={f.name: f.read_bytes() for f in sorted(out.glob("*.png"))} if out.exists() else {},
+                segundos_contenedor=time.time() - t0)
+
+
 @app.local_entrypoint()
 def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: str = "T4",
          salida: str = "modal_out", fps: int = 30, cuadros: str = "", trozos: int = 10,
          perfiles: str = "base:16", escena: str = "camion_30s", perfil: str = "base"):
     total = 30 * fps
+    if modo == "miniaturas":
+        return _miniaturas(cuadros or "A1 A2 B1 B2 C1 C2 C3", muestras, gpu, salida)
     if modo == "perfiles":
         return _perfiles(perfiles, motor, gpu, salida, fps)
     if modo == "rangos":  # cada rango se parte en pedazos seguidos de tamaño parecido
@@ -225,3 +243,21 @@ def _perfiles(perfiles, motor, gpu, salida, fps):
             segundos_de_contenedor=round(fila["contenedor"]), fallas=fila["fallas"])
     (base / "resumen.json").write_text(json.dumps(resumen, indent=1, ensure_ascii=False))
     print(json.dumps(resumen, indent=1, ensure_ascii=False))
+
+
+def _miniaturas(tomas, muestras, gpu, salida):
+    r = fotos.with_options(gpu=gpu).remote(tomas, muestras)
+    base = Path(salida) / "miniaturas"
+    base.mkdir(parents=True, exist_ok=True)
+    (base / "render.log").write_text(r["log"])
+    for nombre, datos_png in r["png"].items():
+        (base / nombre).write_bytes(datos_png)
+    costo_s = PRECIO_GPU.get(gpu, 0) + 4 * PRECIO_CPU_NUCLEO + 16 * PRECIO_GIB
+    resumen = dict(modo="miniaturas", gpu=gpu, muestras=muestras, tomas=tomas, ok=r["ok"],
+                   fotos=sorted(r["png"]), segundos_de_contenedor=round(r["segundos_contenedor"]),
+                   costo_usd=round(r["segundos_contenedor"] * costo_s, 3))
+    (Path(salida) / "resumen.json").write_text(json.dumps(resumen, indent=1, ensure_ascii=False))
+    print(json.dumps(resumen, indent=1, ensure_ascii=False))
+    if not r["png"]:
+        print(r["log"][-3000:])
+        raise SystemExit("No salió ninguna foto")
