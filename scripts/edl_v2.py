@@ -47,8 +47,10 @@ TRAMOS = [
     dict(desde="And the gas it makes", hasta="So, back to the hopper", fuente="nuevo",
          nota="el camión vacío, compuerta baja, toma tranquila; barra 50/50 metano/CO2 encima"),
     # Lo que sí ayuda
-    dict(desde="So, back to the hopper", hasta="Now, the serious part", fuente="nuevo",
-         nota="rebobinado a la tolva; empuja la pala sin efecto; golpea la pared y agita una bolsa; mano en el botón"),
+    dict(desde="So, back to the hopper", hasta="Remember: there's a stop", fuente="nuevo",
+         nota="rebobinado a la tolva; empuja la pala sin efecto; golpea la pared y agita una bolsa"),
+    dict(desde="Remember: there's a stop", hasta="Now, the serious part", fuente="borrador", viejo=108.83,
+         nota="los controles del costado (toma del borrador)"),
     # Lo que pasa de verdad (sobrio)
     dict(desde="Now, the serious part", hasta="People really do end up", fuente="tarjeta", texto="NOW, THE SERIOUS PART."),
     dict(desde="People really do end up", hasta="In one year", fuente="nuevo",

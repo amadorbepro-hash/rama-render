@@ -201,3 +201,25 @@ def correr(clase):
     """Para el final de cada inserto_X.py."""
     ins = clase(sys.argv[1])
     ins.correr(sys.argv[2:])
+
+
+def llaves(ll, r):
+    """Cámara por llaves [(seg, (x, y, zoom))], con entra_sale entre una y otra."""
+    for (ta, a), (tb, b) in zip(ll, ll[1:]):
+        if r <= tb:
+            k = entra_sale(tramo(r, ta, tb))
+            return tuple(a[i] + (b[i] - a[i]) * k for i in range(3))
+    return ll[-1][1]
+
+
+def punto_en(pts, k):
+    """Punto a la fracción k (0-1) del largo de una polilínea."""
+    segs = [((p, q), ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2) ** 0.5) for p, q in zip(pts, pts[1:])]
+    total = sum(l for _, l in segs)
+    d = max(0.0, min(1.0, k)) * total
+    for (p, q), l in segs:
+        if d <= l or l == 0:
+            u = d / l if l else 0
+            return (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u)
+        d -= l
+    return pts[-1]

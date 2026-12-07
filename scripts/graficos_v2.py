@@ -127,6 +127,8 @@ def rotulo(capa, t, titulo, sub, t0, t1, pieza=None, lado=(1, -1)):
         x, y = 110, 100
     x = min(max(x, 60), W - 60 - ancho)
     y = min(max(y, 60), H - 170 - alto)
+    if x + ancho > W - 430 and y < 250:     # no tapar el mapa chico
+        y = 250
     x += (1 - k) * -16
     img = Image.new("RGBA", (int(ancho) + 40, int(alto) + 40), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -159,6 +161,8 @@ def contador(capa, t, t0, t1, v0, v1, unidad, etiqueta, pieza=None, fmt="{:,.0f}
     p = ancla(pieza, t) if pieza else None
     x, y = (p[0] + 80, p[1] - 260) if p else (1200, 220)
     x, y = min(max(x, 60), W - 560), min(max(y, 60), H - 360)
+    if x + 500 > W - 430 and y < 260:       # no tapar el mapa chico
+        y = 260
     d = ImageDraw.Draw(capa)
     fn, fu, fe = F("Merriweather.ttf", 120, "Black"), F("Roboto.ttf", 46, "Bold"), F("Roboto.ttf", 34, "Regular")
     d.rectangle((x - 30, y - 24, x + 500, y + 230), fill=(10, 10, 12, int(165 * k)))
