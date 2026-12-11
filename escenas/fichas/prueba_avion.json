@@ -1,0 +1,59 @@
+{
+ "nombre": "prueba_estilo_real",
+ "fps": 24,
+ "maquina": "turbofan",
+ "config": {
+  "estilo": "real"
+ },
+ "personaje": null,
+ "tomas": [
+  {
+   "id": "avion_entero",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "avion",
+   "dist": [
+    52,
+    52
+   ],
+   "angulo": [
+    -50,
+    -50
+   ],
+   "altura": [
+    -10,
+    -10
+   ],
+   "lente": 35,
+   "luz": "neutra",
+   "acciones": [
+    "avion",
+    "corte_0"
+   ]
+  },
+  {
+   "id": "avion_motor",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "motor",
+   "dist": [
+    15,
+    15
+   ],
+   "angulo": [
+    -38,
+    -38
+   ],
+   "altura": [
+    0.8,
+    0.8
+   ],
+   "lente": 30,
+   "luz": "neutra",
+   "acciones": [
+    "avion",
+    "corte_0"
+   ]
+  }
+ ]
+}

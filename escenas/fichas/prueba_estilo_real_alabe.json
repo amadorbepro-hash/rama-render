@@ -1,0 +1,27 @@
+{
+ "nombre": "prueba_estilo_real_alabe",
+ "fps": 24,
+ "maquina": "turbofan",
+ "config": {
+  "estilo": "real",
+  "transformacion": "Standard",
+  "exposicion": -0.5
+ },
+ "personaje": null,
+ "tomas": [
+  {
+   "id": "c_alabe",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "aspa",
+   "dist": 2.8,
+   "angulo": 40,
+   "altura": 0.5,
+   "lente": 50,
+   "acciones": [
+    "corte_0",
+    "girar_aspa"
+   ]
+  }
+ ]
+}

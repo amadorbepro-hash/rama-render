@@ -97,12 +97,12 @@ def _estudio(sc):
     return luces
 
 
-def _temblor(cam, golpes, f0):
+def _temblor(cam, golpes, f0, inclinar=0.0):
     """Cámara en mano casi imperceptible, más una sacudida en cada golpe (de planos.py)."""
     from planos import _curvas
 
     cam.rotation_mode = "XYZ"
-    cam.rotation_euler = (0, 0, 0)
+    cam.rotation_euler = (0, 0, math.radians(inclinar))  # inclinar: giro de la cámara sobre su eje, en grados
     cam.keyframe_insert("rotation_euler", frame=1)
     for fc in _curvas(cam.animation_data.action):
         n = fc.modifiers.new("NOISE")
@@ -122,6 +122,9 @@ def _camara(toma, f0, f1, objetivo):
         if k in toma:
             v = toma[k]
             tipo[k] = v if k == "lente" or isinstance(v, (list, tuple)) else (v, v)
+    if objetivo.parent is not None:  # ancla que se mueve con una pieza (despiece, montaje): su lugar en esta toma
+        bpy.context.scene.frame_set(f0)
+        bpy.context.view_layer.update()
     centro = objetivo.matrix_world.translation.copy()
     tripode = _empty("tripode_" + toma["id"])
     # claves intermedias para que la órbita siga un arco y no una línea recta
@@ -146,7 +149,7 @@ def _camara(toma, f0, f1, objetivo):
     cam = bpy.data.objects.new("cam_" + toma["id"], datos)
     bpy.context.scene.collection.objects.link(cam)
     cam.parent = tripode
-    _temblor(cam, toma.get("golpes", []), f0)
+    _temblor(cam, toma.get("golpes", []), f0, toma.get("inclinar", 0.0))
     return cam
 
 
@@ -207,6 +210,43 @@ def _constantes(bloque):
                 k.interpolation = "CONSTANT"
 
 
+_CONFIG_TOMAS = []   # [(primer cuadro, último cuadro, {"transformacion":..., "exposicion":...})]
+_BASE_VISTA = {}
+
+
+@bpy.app.handlers.persistent
+def _aplicar_config(*_):
+    """Ajusta la vista (transformación y exposición) según la toma del cuadro actual; las demás usan la base."""
+    sc = bpy.context.scene
+    if not _BASE_VISTA:
+        return
+    f = sc.frame_current
+    cfg = next((c for a, b, c in _CONFIG_TOMAS if a <= f <= b), {})
+    vs = sc.view_settings
+    trans = cfg.get("transformacion", _BASE_VISTA["transformacion"])
+    if vs.view_transform != trans:
+        vs.view_transform = trans
+        try:
+            vs.look = _BASE_VISTA["look"] if trans == _BASE_VISTA["transformacion"] else "None"
+        except TypeError:
+            pass
+    expo = cfg.get("exposicion", _BASE_VISTA["exposicion"])
+    if vs.exposure != expo:
+        vs.exposure = expo
+
+
+def _config_por_toma(sc, tramos):
+    """Una toma puede traer "config": {"transformacion": "Standard", "exposicion": -0.5}: vale solo en sus cuadros."""
+    _CONFIG_TOMAS.clear()
+    _CONFIG_TOMAS.extend((f0, f1, t["config"]) for t, f0, f1 in tramos if t.get("config"))
+    vs = sc.view_settings
+    _BASE_VISTA.clear()
+    _BASE_VISTA.update(transformacion=vs.view_transform, look=vs.look, exposicion=vs.exposure)
+    for lista in (bpy.app.handlers.frame_change_pre, bpy.app.handlers.render_pre):
+        if _aplicar_config not in lista:
+            lista.append(_aplicar_config)
+
+
 def armar(assets, ficha=None):
     """Espera una escena vacía. Devuelve la escena lista para renderizar, con un marcador por toma."""
     ficha = ficha or leer(FICHA)
@@ -222,6 +262,8 @@ def armar(assets, ficha=None):
     maquina = {"anclas": {}, "acciones": {}, "resaltar": []}
     if ficha.get("maquina"):
         modulo = importlib.import_module("maquinas." + ficha["maquina"])
+        if ficha.get("config"):  # ajustes de la máquina (CONFIG de su módulo), p. ej. {"estilo": "real"}
+            modulo.CONFIG.update(ficha["config"])
         maquina.update(modulo.construir(assets, col))
 
     anclas = {"centro": _empty("ancla_centro", (0, 0, 1.0))}
@@ -261,6 +303,11 @@ def armar(assets, ficha=None):
         objetivo = toma.get("objetivo", "centro")
         if objetivo not in anclas:
             raise KeyError(f"toma {toma['id']}: no existe el objetivo '{objetivo}'. Hay: {sorted(anclas)}")
+        for accion in toma.get("acciones", []):  # primero las acciones: la cámara mira donde quedan las piezas
+            if accion not in maquina["acciones"]:
+                raise KeyError(f"toma {toma['id']}: no existe la acción '{accion}'. "
+                               f"Hay: {sorted(maquina['acciones'])}")
+            maquina["acciones"][accion](f0, f1)
         marca = sc.timeline_markers.new(toma["id"], frame=f0)
         marca.camera = _camara(toma, f0, f1, anclas[objetivo])
         if rig and "cara" in toma:
@@ -270,12 +317,8 @@ def armar(assets, ficha=None):
                 personaje.cara(rig, cara_anterior, cuadro=f0 - 1)
             personaje.cara(rig, toma["cara"], cuadro=f0)
             cara_anterior = toma["cara"]
-        for accion in toma.get("acciones", []):
-            if accion not in maquina["acciones"]:
-                raise KeyError(f"toma {toma['id']}: no existe la acción '{accion}'. "
-                               f"Hay: {sorted(maquina['acciones'])}")
-            maquina["acciones"][accion](f0, f1)
-
+    _config_por_toma(sc, tramos)
+    sc.frame_set(1)
     for o in rayos:
         _constantes(o)
     for luz in luces:

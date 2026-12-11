@@ -1,0 +1,354 @@
+{
+ "nombre": "prueba_estilo_real",
+ "fps": 24,
+ "maquina": "turbofan",
+ "config": {
+  "estilo": "real"
+ },
+ "personaje": null,
+ "tomas": [
+  {
+   "id": "a_aire",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "separacion",
+   "dist": 7.5,
+   "angulo": 18,
+   "altura": 0.4,
+   "lente": 35,
+   "luz": "neutra",
+   "acciones": [
+    "corte_100",
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "b_llama",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "camara",
+   "dist": 3.8,
+   "angulo": 12,
+   "altura": 0.25,
+   "lente": 45,
+   "acciones": [
+    "corte_100",
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "c_alabe",
+   "tipo": "fija",
+   "objetivo": "aspa",
+   "dist": [
+    3.6,
+    3.6
+   ],
+   "angulo": [
+    -35,
+    -35
+   ],
+   "altura": [
+    0.5,
+    0.5
+   ],
+   "lente": 50,
+   "acciones": [
+    "corte_0",
+    "girar_aspa"
+   ],
+   "config": {
+    "transformacion": "Standard",
+    "exposicion": -0.5
+   },
+   "inclinar": 12,
+   "dur": 2.0
+  },
+  {
+   "id": "d_ala",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "ala",
+   "dist": [
+    19,
+    19
+   ],
+   "angulo": [
+    -30,
+    -30
+   ],
+   "altura": [
+    0.5,
+    0.5
+   ],
+   "lente": 40,
+   "acciones": [
+    "ala",
+    "corte_0",
+    "girar"
+   ]
+  },
+  {
+   "id": "e_sin_carcasa",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "motor",
+   "dist": [
+    9,
+    9
+   ],
+   "angulo": [
+    -35,
+    -35
+   ],
+   "altura": [
+    0.8,
+    0.8
+   ],
+   "lente": 30,
+   "acciones": [
+    "sin_carcasa",
+    "corte_0",
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "f_despiece",
+   "dur": 3.0,
+   "tipo": "fija",
+   "objetivo": "motor",
+   "dist": [
+    10,
+    10
+   ],
+   "angulo": [
+    -40,
+    -40
+   ],
+   "altura": [
+    0.8,
+    0.8
+   ],
+   "lente": 30,
+   "acciones": [
+    "sin_carcasa",
+    "despiece",
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "g_separado",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "motor",
+   "dist": [
+    10,
+    10
+   ],
+   "angulo": [
+    -40,
+    -40
+   ],
+   "altura": [
+    0.8,
+    0.8
+   ],
+   "lente": 30,
+   "acciones": [
+    "sin_carcasa",
+    "separado",
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "h_juntar",
+   "dur": 3.0,
+   "tipo": "fija",
+   "objetivo": "motor",
+   "dist": [
+    10,
+    10
+   ],
+   "angulo": [
+    -40,
+    -40
+   ],
+   "altura": [
+    0.8,
+    0.8
+   ],
+   "lente": 30,
+   "acciones": [
+    "sin_carcasa",
+    "juntar",
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "i_armar_ventilador",
+   "dur": 2.2,
+   "tipo": "orbitar",
+   "objetivo": "ventilador",
+   "dist": [
+    5.5,
+    5.5
+   ],
+   "angulo": [
+    -40,
+    -40
+   ],
+   "altura": [
+    1.4,
+    1.4
+   ],
+   "lente": 35,
+   "acciones": [
+    "armar_ventilador",
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "i_armar_compresor",
+   "dur": 2.2,
+   "tipo": "orbitar",
+   "objetivo": "compresor_alta",
+   "dist": [
+    5.5,
+    5.5
+   ],
+   "angulo": [
+    -40,
+    -40
+   ],
+   "altura": [
+    1.4,
+    1.4
+   ],
+   "lente": 35,
+   "acciones": [
+    "armar_compresor",
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "i_armar_camara",
+   "dur": 2.2,
+   "tipo": "orbitar",
+   "objetivo": "camara",
+   "dist": [
+    5.5,
+    5.5
+   ],
+   "angulo": [
+    -40,
+    -40
+   ],
+   "altura": [
+    1.4,
+    1.4
+   ],
+   "lente": 35,
+   "acciones": [
+    "armar_camara",
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "i_armar_turbina",
+   "dur": 2.2,
+   "tipo": "orbitar",
+   "objetivo": "turbina_alta",
+   "dist": [
+    5.5,
+    5.5
+   ],
+   "angulo": [
+    -40,
+    -40
+   ],
+   "altura": [
+    1.4,
+    1.4
+   ],
+   "lente": 35,
+   "acciones": [
+    "armar_turbina",
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "i_armar_tobera",
+   "dur": 2.2,
+   "tipo": "orbitar",
+   "objetivo": "tobera",
+   "dist": [
+    5.5,
+    5.5
+   ],
+   "angulo": [
+    -40,
+    -40
+   ],
+   "altura": [
+    1.4,
+    1.4
+   ],
+   "lente": 35,
+   "acciones": [
+    "armar_tobera",
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "j_ruta_nucleo",
+   "dur": 2.0,
+   "tipo": "acercar",
+   "objetivo": "ruta_nucleo",
+   "dist": [
+    5,
+    3
+   ],
+   "angulo": [
+    -90,
+    -90
+   ],
+   "altura": [
+    0,
+    0
+   ],
+   "lente": 28,
+   "acciones": [
+    "corte_100",
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "k_ruta_bypass",
+   "dur": 2.0,
+   "tipo": "acercar",
+   "objetivo": "ruta_bypass",
+   "dist": [
+    6,
+    3
+   ],
+   "angulo": [
+    -90,
+    -90
+   ],
+   "altura": [
+    0,
+    0
+   ],
+   "lente": 24,
+   "acciones": [
+    "corte_100",
+    "girar",
+    "flujo"
+   ]
+  }
+ ]
+}
