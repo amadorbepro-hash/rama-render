@@ -190,7 +190,11 @@ def main():
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o, do_unlink=True)
     import importlib
-    escena = importlib.import_module(a.escena)
+    if a.escena.startswith("ficha:"):  # escena armada desde escenas/fichas/<nombre>.json
+        escena = importlib.import_module("desde_ficha")
+        escena.FICHA = os.path.join(AQUI, "fichas", a.escena.split(":", 1)[1] + ".json")
+    else:
+        escena = importlib.import_module(a.escena)
     escena.FPS = a.fps  # todas las llaves y cortes se calculan en segundos con s()
     sc = escena.armar(os.path.abspath(a.assets))
     r = sc.render

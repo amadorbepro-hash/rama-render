@@ -1,0 +1,12 @@
+{
+ "nombre": "prueba",
+ "fps": 24,
+ "maquina": "licuadora",
+ "personaje": {"pos": [1.9, -0.5, 0.0], "giro": 0},
+ "tomas": [
+  {"id": "t1", "dur": 2.0, "tipo": "general", "objetivo": "centro", "cara": "confundido"},
+  {"id": "t2", "dur": 1.5, "tipo": "cara", "objetivo": "cabeza", "cara": "panico", "golpes": [0.5]},
+  {"id": "t3", "dur": 2.0, "tipo": "acercar", "objetivo": "aspas", "luz": "azul", "rayos_x": true, "acciones": ["girar"]},
+  {"id": "t4", "dur": 2.0, "tipo": "desde_arriba", "objetivo": "aspas", "luz": "roja", "acciones": ["girar"]}
+ ]
+}

@@ -259,7 +259,12 @@ def main():
         print("MPFB no disponible:", e, flush=True)
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o, do_unlink=True)
-    escena = importlib.import_module(cfg["escena"])
+    if cfg["escena"].startswith("ficha:"):
+        escena = importlib.import_module("desde_ficha")
+        escena.FICHA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fichas",
+                                    cfg["escena"][6:] + ".json")
+    else:
+        escena = importlib.import_module(cfg["escena"])
     fps = cfg.get("fps", getattr(escena, "FPS", 24))
     escena.FPS = fps
     sc = escena.armar(os.path.abspath(a.assets))

@@ -1,0 +1,287 @@
+"""Arma una escena 3D a partir de una ficha corta (JSON), con las piezas probadas del video 01.
+
+La ficha la escribe el director (ver produccion/fichas/2_escenas.md); nadie programa Blender
+salvo para una máquina nueva (escenas/maquinas/).
+
+    {"nombre": "video02", "fps": 24, "maquina": "licuadora",
+     "personaje": {"pos": [0, 0, 1.0], "giro": 0},          // o null
+     "tomas": [{"id": "t1", "dur": 3.0, "tipo": "acercar", "objetivo": "cabeza",
+                "cara": "miedo", "luz": "azul", "rayos_x": false, "golpes": [1.2],
+                "acciones": ["girar"]}]}
+
+Una toma con "video" (un inserto 2D ya hecho) no se arma en 3D, pero sí ocupa sus cuadros.
+Lo usan render_camion_30s.py (--escena ficha:NOMBRE) y hoja_ficha.py.
+"""
+import importlib
+import json
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Vector
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(AQUI)
+
+from tomas import cuadros_de_tomas  # noqa: E402
+
+FPS = 24
+FICHA = None  # ruta del JSON; la pone quien llama
+
+# Cada tipo de toma: distancia, ángulo (0 = de frente, desde -Y) y altura sobre el objetivo,
+# al principio y al final; y la lente en mm. La ficha puede cambiar cualquiera.
+TIPOS = {
+    "general": dict(dist=(7.0, 6.6), angulo=(25, 18), altura=(2.0, 1.8), lente=35),
+    "fija": dict(dist=(4.0, 4.0), angulo=(15, 15), altura=(0.5, 0.5), lente=45),
+    "acercar": dict(dist=(5.0, 2.4), angulo=(15, 10), altura=(0.8, 0.2), lente=50),
+    "alejar": dict(dist=(2.2, 6.5), angulo=(10, 20), altura=(0.2, 1.8), lente=40),
+    "orbitar": dict(dist=(5.0, 5.0), angulo=(-35, 55), altura=(1.2, 1.2), lente=40),
+    "subir": dict(dist=(4.5, 4.5), angulo=(20, 20), altura=(-0.6, 2.6), lente=40),
+    "cara": dict(dist=(1.5, 1.2), angulo=(8, 4), altura=(0.0, 0.0), lente=65),
+    "desde_arriba": dict(dist=(1.5, 1.2), angulo=(0, 25), altura=(5.0, 4.0), lente=35),
+}
+LUCES = {"neutra": (1.0, 0.96, 0.92), "azul": (0.45, 0.65, 1.0), "calida": (1.0, 0.72, 0.45),
+         "roja": (1.0, 0.22, 0.12)}
+FONDO = (0.03, 0.05, 0.09, 1)
+
+
+def s(seg):
+    return int(round(seg * FPS)) + 1
+
+
+def leer(ruta):
+    with open(ruta, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _empty(nombre, pos=(0, 0, 0)):
+    o = bpy.data.objects.new(nombre, None)
+    bpy.context.scene.collection.objects.link(o)
+    o.location = pos
+    return o
+
+
+def _llaves(obj, prop, claves):
+    for cuadro, valor in claves:
+        setattr(obj, prop, valor)
+        obj.keyframe_insert(prop, frame=cuadro)
+
+
+def _estudio(sc):
+    """Fondo azul oscuro, piso que se funde con él y tres luces: el modo estudio del canal."""
+    from render_camion_30s import _domo_estudio, _piso_estudio
+
+    mundo = bpy.data.worlds.new("mundo_estudio")
+    sc.world = mundo
+    fondo = next(n for n in mundo.node_tree.nodes if n.type == "BACKGROUND")
+    fondo.inputs["Color"].default_value = (0.05, 0.065, 0.09, 1)
+    fondo.inputs["Strength"].default_value = 0.8
+    luces = []
+    for nombre, pos, energia, tam in (("llave", (3.5, -4.0, 5.0), 350, 2.5),
+                                      ("relleno", (-4.5, -2.0, 2.5), 160, 4.0),
+                                      ("contra", (-1.5, 4.0, 4.5), 350, 1.5)):
+        luz = bpy.data.objects.new(nombre, bpy.data.lights.new(nombre, "AREA"))
+        luz.data.energy, luz.data.size = energia, tam
+        luz.location = pos
+        luz.rotation_euler = (Vector((0, 0, 1)) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+        sc.collection.objects.link(luz)
+        luces.append(luz)
+    # sol suave: ilumina parejo el piso lejano, para que no quede una franja oscura en el horizonte
+    sol = bpy.data.objects.new("sol", bpy.data.lights.new("sol", "SUN"))
+    sol.data.energy, sol.data.angle = 1.2, math.radians(7)
+    sol.rotation_euler = (math.radians(42), 0, math.radians(28))
+    sc.collection.objects.link(sol)
+    _domo_estudio(FONDO)
+    _piso_estudio(FONDO)
+    return luces
+
+
+def _temblor(cam, golpes, f0):
+    """Cámara en mano casi imperceptible, más una sacudida en cada golpe (de planos.py)."""
+    from planos import _curvas
+
+    cam.rotation_mode = "XYZ"
+    cam.rotation_euler = (0, 0, 0)
+    cam.keyframe_insert("rotation_euler", frame=1)
+    for fc in _curvas(cam.animation_data.action):
+        n = fc.modifiers.new("NOISE")
+        n.scale, n.strength, n.phase = 45, math.radians(0.35), 3 + fc.array_index * 11
+        for t in golpes:
+            g = fc.modifiers.new("NOISE")
+            g.scale, g.strength, g.phase = 2.5, math.radians(2.2), t * 7 + fc.array_index
+            g.use_restricted_range = True
+            g.frame_start = f0 + int(t * FPS) - 1
+            g.frame_end = g.frame_start + 15
+            g.blend_in, g.blend_out = 1, 11
+
+
+def _camara(toma, f0, f1, objetivo):
+    tipo = dict(TIPOS[toma.get("tipo", "fija")])
+    for k in tipo:
+        if k in toma:
+            v = toma[k]
+            tipo[k] = v if k == "lente" or isinstance(v, (list, tuple)) else (v, v)
+    centro = objetivo.matrix_world.translation.copy()
+    tripode = _empty("tripode_" + toma["id"])
+    # claves intermedias para que la órbita siga un arco y no una línea recta
+    for j in range(5):
+        u = j / 4
+        a = math.radians(tipo["angulo"][0] + (tipo["angulo"][1] - tipo["angulo"][0]) * u)
+        d = tipo["dist"][0] + (tipo["dist"][1] - tipo["dist"][0]) * u
+        h = tipo["altura"][0] + (tipo["altura"][1] - tipo["altura"][0]) * u
+        tripode.location = centro + Vector((d * math.sin(a), -d * math.cos(a), h))
+        tripode.keyframe_insert("location", frame=round(f0 + (f1 - f0) * u))
+    mira = tripode.constraints.new("TRACK_TO")
+    mira.target = objetivo
+    mira.track_axis, mira.up_axis = "TRACK_NEGATIVE_Z", "UP_Y"
+
+    datos = bpy.data.cameras.new("cam_" + toma["id"])
+    datos.lens = tipo["lente"]
+    datos.clip_start = 0.03
+    datos.clip_end = 200
+    datos.dof.use_dof = toma.get("tipo") == "cara"
+    datos.dof.focus_object = objetivo
+    datos.dof.aperture_fstop = 2.8
+    cam = bpy.data.objects.new("cam_" + toma["id"], datos)
+    bpy.context.scene.collection.objects.link(cam)
+    cam.parent = tripode
+    _temblor(cam, toma.get("golpes", []), f0)
+    return cam
+
+
+def _preparar_rayos(col, resaltar):
+    """Como camion_30s.rayos_x: cada material se mezcla con un 'fantasma' azul según la propiedad
+    de objeto 'rayos'; las piezas a resaltar brillan naranja."""
+    hechos = set()
+    objetos = [o for o in col.all_objects if o.type == "MESH"]
+    for o in objetos:
+        brilla = o in resaltar
+        for i, m in enumerate(list(o.data.materials)):
+            if not m:
+                continue
+            if brilla:
+                if not m.name.endswith("_res"):
+                    copia = bpy.data.materials.get(m.name + "_res") or m.copy()
+                    copia.name = m.name + "_res"
+                    o.data.materials[i] = m = copia
+            if m.name in hechos:
+                continue
+            hechos.add(m.name)
+            nt = m.node_tree
+            salida = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+            original = salida.inputs["Surface"].links[0].from_socket
+            attr = nt.nodes.new("ShaderNodeAttribute")
+            attr.attribute_type = "OBJECT"
+            attr.attribute_name = "rayos"
+            emi = nt.nodes.new("ShaderNodeEmission")
+            if brilla:
+                emi.inputs["Color"].default_value = (1.0, 0.35, 0.02, 1)
+                emi.inputs["Strength"].default_value = 2.5
+                fantasma = emi
+            else:
+                emi.inputs["Color"].default_value = (0.25, 0.7, 1.0, 1)
+                emi.inputs["Strength"].default_value = 1.2
+                peso = nt.nodes.new("ShaderNodeLayerWeight")
+                peso.inputs["Blend"].default_value = 0.25
+                vidrio = nt.nodes.new("ShaderNodeBsdfTransparent")
+                fantasma = nt.nodes.new("ShaderNodeMixShader")
+                nt.links.new(peso.outputs["Facing"], fantasma.inputs[0])
+                nt.links.new(vidrio.outputs[0], fantasma.inputs[1])
+                nt.links.new(emi.outputs[0], fantasma.inputs[2])
+            mezcla = nt.nodes.new("ShaderNodeMixShader")
+            nt.links.new(attr.outputs["Fac"], mezcla.inputs[0])
+            nt.links.new(original, mezcla.inputs[1])
+            nt.links.new(fantasma.outputs[0], mezcla.inputs[2])
+            nt.links.new(mezcla.outputs[0], salida.inputs["Surface"])
+    return objetos
+
+
+def _constantes(bloque):
+    """Los cambios de toma (rayos X, color de luz) son de golpe, no graduales."""
+    from planos import _curvas
+
+    if bloque.animation_data and bloque.animation_data.action:
+        for fc in _curvas(bloque.animation_data.action):
+            for k in fc.keyframe_points:
+                k.interpolation = "CONSTANT"
+
+
+def armar(assets, ficha=None):
+    """Espera una escena vacía. Devuelve la escena lista para renderizar, con un marcador por toma."""
+    ficha = ficha or leer(FICHA)
+    sc = bpy.context.scene
+    motores = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+    sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in motores else "BLENDER_EEVEE"
+    sc.render.fps = FPS
+    sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
+    luces = _estudio(sc)
+
+    col = bpy.data.collections.new("sujeto")
+    sc.collection.children.link(col)
+    maquina = {"anclas": {}, "acciones": {}, "resaltar": []}
+    if ficha.get("maquina"):
+        modulo = importlib.import_module("maquinas." + ficha["maquina"])
+        maquina.update(modulo.construir(assets, col))
+
+    anclas = {"centro": _empty("ancla_centro", (0, 0, 1.0))}
+    for nombre, valor in maquina["anclas"].items():
+        anclas[nombre] = valor if isinstance(valor, bpy.types.Object) else _empty("ancla_" + nombre, valor)
+
+    rig = None
+    if ficha.get("personaje") is not None:
+        import personaje
+
+        p = ficha["personaje"]
+        rig = personaje.construir()
+        rig.location = p.get("pos", (0, 0, 0))
+        rig.rotation_euler = (0, 0, math.radians(p.get("giro", 0)))
+        cabeza = _empty("ancla_cabeza")
+        k = cabeza.constraints.new("COPY_LOCATION")
+        k.target, k.subtarget, k.head_tail = rig, "head", 0.3
+        anclas["cabeza"] = cabeza
+        anclas["personaje"] = _empty("ancla_personaje", Vector(p.get("pos", (0, 0, 0))) + Vector((0, 0, 0.95)))
+
+    rayos = []
+    if any(t.get("rayos_x") for t in ficha["tomas"]):
+        rayos = _preparar_rayos(col, maquina["resaltar"])
+
+    bpy.context.view_layer.update()
+    tramos = cuadros_de_tomas(ficha, FPS)
+    cara_anterior = None
+    for toma, f0, f1 in tramos:
+        for o in rayos:
+            o["rayos"] = 1.0 if toma.get("rayos_x") else 0.0
+            o.keyframe_insert('["rayos"]', frame=f0)
+        for luz in luces[:1] + luces[2:]:
+            luz.data.color = LUCES[toma.get("luz", "neutra")]
+            luz.data.keyframe_insert("color", frame=f0)
+        if "video" in toma:
+            continue
+        objetivo = toma.get("objetivo", "centro")
+        if objetivo not in anclas:
+            raise KeyError(f"toma {toma['id']}: no existe el objetivo '{objetivo}'. Hay: {sorted(anclas)}")
+        marca = sc.timeline_markers.new(toma["id"], frame=f0)
+        marca.camera = _camara(toma, f0, f1, anclas[objetivo])
+        if rig and "cara" in toma:
+            import personaje
+
+            if cara_anterior:  # sostiene la cara anterior hasta el corte
+                personaje.cara(rig, cara_anterior, cuadro=f0 - 1)
+            personaje.cara(rig, toma["cara"], cuadro=f0)
+            cara_anterior = toma["cara"]
+        for accion in toma.get("acciones", []):
+            if accion not in maquina["acciones"]:
+                raise KeyError(f"toma {toma['id']}: no existe la acción '{accion}'. "
+                               f"Hay: {sorted(maquina['acciones'])}")
+            maquina["acciones"][accion](f0, f1)
+
+    for o in rayos:
+        _constantes(o)
+    for luz in luces:
+        _constantes(luz.data)
+    sc.frame_start, sc.frame_end = 1, tramos[-1][2]
+    camaras = [m for m in sc.timeline_markers if m.camera]
+    if camaras:
+        sc.camera = min(camaras, key=lambda m: m.frame).camera
+    return sc
