@@ -1,0 +1,54 @@
+{
+ "nombre": "video02_miniaturas",
+ "fps": 24,
+ "maquina": "turbofan",
+ "personaje": null,
+ "tomas": [
+  {
+   "id": "m1",
+   "dur": 2,
+   "tipo": "general",
+   "objetivo": "motor",
+   "acciones": [
+    "corte_100",
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "m2",
+   "dur": 2,
+   "tipo": "fija",
+   "objetivo": "ventilador",
+   "acciones": [
+    "corte_0",
+    "girar"
+   ]
+  },
+  {
+   "id": "m3",
+   "dur": 2,
+   "tipo": "fija",
+   "objetivo": "aspa",
+   "luz": "roja",
+   "acciones": [
+    "mostrar_aspa",
+    "corte_100",
+    "girar",
+    "resaltar_turbina_alta"
+   ]
+  },
+  {
+   "id": "m4",
+   "dur": 2,
+   "tipo": "general",
+   "objetivo": "camara",
+   "luz": "calida",
+   "acciones": [
+    "corte_100",
+    "girar",
+    "resaltar_camara"
+   ]
+  }
+ ]
+}

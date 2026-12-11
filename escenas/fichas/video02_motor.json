@@ -1,0 +1,1641 @@
+{
+ "nombre": "video02_motor",
+ "fps": 24,
+ "maquina": "turbofan",
+ "personaje": null,
+ "tomas": [
+  {
+   "id": "t001",
+   "dur": 1.8,
+   "tipo": "acercar",
+   "objetivo": "entrada",
+   "dist": [
+    7.0,
+    5.0
+   ],
+   "angulo": [
+    20,
+    10
+   ],
+   "luz": "azul",
+   "acciones": [
+    "corte_100",
+    "girar",
+    "bocanada"
+   ]
+  },
+  {
+   "id": "t002",
+   "dur": 1.6,
+   "tipo": "fija",
+   "objetivo": "ventilador",
+   "dist": [
+    6.0,
+    5.5
+   ],
+   "angulo": [
+    15,
+    25
+   ],
+   "acciones": [
+    "corte_100",
+    "girar"
+   ]
+  },
+  {
+   "id": "t003",
+   "dur": 1.8,
+   "tipo": "orbitar",
+   "objetivo": "motor",
+   "dist": [
+    8.0,
+    8.0
+   ],
+   "acciones": [
+    "corte_100",
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t004",
+   "dur": 2.2,
+   "tipo": "acercar",
+   "objetivo": "camara",
+   "luz": "calida",
+   "acciones": [
+    "girar_lento",
+    "resaltar_camara"
+   ]
+  },
+  {
+   "id": "t005",
+   "dur": 1.8,
+   "tipo": "alejar",
+   "objetivo": "chorro",
+   "luz": "calida",
+   "acciones": [
+    "corte_0",
+    "chorro",
+    "girar"
+   ]
+  },
+  {
+   "id": "t006",
+   "dur": 1.8,
+   "tipo": "general",
+   "objetivo": "motor",
+   "angulo": [
+    35,
+    25
+   ],
+   "luz": "calida",
+   "acciones": [
+    "chorro",
+    "girar"
+   ]
+  },
+  {
+   "id": "t007",
+   "dur": 1.8,
+   "tipo": "fija",
+   "objetivo": "bypass",
+   "dist": [
+    6.0,
+    5.5
+   ],
+   "angulo": [
+    15,
+    25
+   ],
+   "luz": "azul",
+   "acciones": [
+    "corte_100",
+    "girar",
+    "flujo",
+    "resaltar_bypass"
+   ]
+  },
+  {
+   "id": "t008",
+   "dur": 2.3,
+   "tipo": "subir",
+   "objetivo": "motor",
+   "dist": [
+    9.0,
+    8.0
+   ],
+   "luz": "azul",
+   "acciones": [
+    "girar"
+   ]
+  },
+  {
+   "id": "t009",
+   "dur": 2.5,
+   "tipo": "orbitar",
+   "objetivo": "motor",
+   "dist": [
+    9.0,
+    8.0
+   ],
+   "acciones": [
+    "girar"
+   ]
+  },
+  {
+   "id": "t010",
+   "dur": 1.8,
+   "tipo": "general",
+   "objetivo": "chorro",
+   "golpes": [
+    0.4
+   ],
+   "acciones": [
+    "chorro",
+    "girar"
+   ]
+  },
+  {
+   "id": "t011",
+   "dur": 1.9,
+   "tipo": "acercar",
+   "objetivo": "entrada",
+   "acciones": [
+    "corte_100",
+    "girar"
+   ],
+   "dist": [
+    7.0,
+    5.0
+   ],
+   "angulo": [
+    20,
+    10
+   ]
+  },
+  {
+   "id": "t012",
+   "dur": 1.8,
+   "tipo": "fija",
+   "objetivo": "ventilador",
+   "dist": [
+    6.5,
+    6.0
+   ],
+   "angulo": [
+    20,
+    10
+   ],
+   "acciones": [
+    "corte_100",
+    "girar",
+    "resaltar_ventilador"
+   ]
+  },
+  {
+   "id": "t013",
+   "dur": 1.9,
+   "video": "graficos/g02_ventilador_134in.mp4"
+  },
+  {
+   "id": "t014",
+   "dur": 2.8,
+   "video": "graficos/g03_altura_persona.mp4"
+  },
+  {
+   "id": "t015",
+   "dur": 2.4,
+   "tipo": "alejar",
+   "objetivo": "motor",
+   "dist": [
+    5.0,
+    9.0
+   ],
+   "acciones": [
+    "girar"
+   ]
+  },
+  {
+   "id": "t016",
+   "dur": 2.1,
+   "tipo": "acercar",
+   "objetivo": "entrada",
+   "acciones": [
+    "abrir_corte",
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t017",
+   "dur": 3.7,
+   "tipo": "orbitar",
+   "objetivo": "motor",
+   "dist": [
+    8.0,
+    8.0
+   ],
+   "angulo": [
+    -20,
+    20
+   ],
+   "acciones": [
+    "corte_100",
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t018",
+   "dur": 3.4,
+   "tipo": "fija",
+   "objetivo": "motor",
+   "dist": [
+    8.5,
+    8.0
+   ],
+   "angulo": [
+    10,
+    25
+   ],
+   "acciones": [
+    "corte_100",
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t019",
+   "dur": 3.8,
+   "tipo": "alejar",
+   "objetivo": "camara",
+   "dist": [
+    4.0,
+    8.0
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t020",
+   "dur": 3.4,
+   "tipo": "acercar",
+   "objetivo": "aspa_agujeros",
+   "acciones": [
+    "mostrar_aspa"
+   ]
+  },
+  {
+   "id": "t021",
+   "dur": 2.6,
+   "tipo": "fija",
+   "objetivo": "aspa",
+   "dist": [
+    3.2,
+    2.8
+   ],
+   "acciones": [
+    "girar_aspa"
+   ]
+  },
+  {
+   "id": "t022",
+   "dur": 3.4,
+   "tipo": "acercar",
+   "objetivo": "turbina_alta",
+   "luz": "calida",
+   "acciones": [
+    "girar_lento",
+    "resaltar_turbina_alta"
+   ]
+  },
+  {
+   "id": "t023",
+   "dur": 2.4,
+   "tipo": "orbitar",
+   "objetivo": "aspa",
+   "dist": [
+    3.0,
+    3.0
+   ],
+   "angulo": [
+    -20,
+    30
+   ],
+   "luz": "azul",
+   "acciones": [
+    "mostrar_aspa"
+   ]
+  },
+  {
+   "id": "t024",
+   "dur": 2.1,
+   "tipo": "fija",
+   "objetivo": "ventilador",
+   "dist": [
+    6.0,
+    5.5
+   ],
+   "angulo": [
+    15,
+    25
+   ],
+   "acciones": [
+    "corte_100",
+    "girar",
+    "resaltar_ventilador"
+   ]
+  },
+  {
+   "id": "t025",
+   "dur": 3.5,
+   "tipo": "acercar",
+   "objetivo": "entrada",
+   "acciones": [
+    "corte_50",
+    "girar",
+    "bocanada"
+   ]
+  },
+  {
+   "id": "t026",
+   "dur": 4.1,
+   "video": "graficos/g07_rpm_ventilador.mp4"
+  },
+  {
+   "id": "t027",
+   "dur": 3.5,
+   "tipo": "general",
+   "objetivo": "motor",
+   "acciones": [
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t028",
+   "dur": 3.6,
+   "video": "graficos/g08_tonelada_aire.mp4"
+  },
+  {
+   "id": "t029",
+   "dur": 1.6,
+   "tipo": "fija",
+   "objetivo": "entrada",
+   "dist": [
+    5.0,
+    4.5
+   ],
+   "angulo": [
+    20,
+    10
+   ],
+   "golpes": [
+    0.2
+   ],
+   "acciones": [
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t030",
+   "dur": 3.0,
+   "tipo": "orbitar",
+   "objetivo": "motor",
+   "dist": [
+    8.0,
+    8.0
+   ],
+   "angulo": [
+    -20,
+    30
+   ],
+   "acciones": [
+    "corte_100",
+    "girar"
+   ]
+  },
+  {
+   "id": "t031",
+   "dur": 1.8,
+   "tipo": "fija",
+   "objetivo": "ventilador",
+   "dist": [
+    6.0,
+    5.5
+   ],
+   "angulo": [
+    15,
+    25
+   ],
+   "acciones": [
+    "girar",
+    "bocanada"
+   ]
+  },
+  {
+   "id": "t032",
+   "dur": 4.7,
+   "video": "graficos/g09_reparto_10a1.mp4"
+  },
+  {
+   "id": "t033",
+   "dur": 2.6,
+   "tipo": "acercar",
+   "objetivo": "bypass",
+   "acciones": [
+    "girar",
+    "flujo",
+    "resaltar_bypass"
+   ]
+  },
+  {
+   "id": "t034",
+   "dur": 2.7,
+   "tipo": "alejar",
+   "objetivo": "motor",
+   "dist": [
+    4.0,
+    8.5
+   ],
+   "luz": "azul",
+   "acciones": [
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t035",
+   "dur": 2.3,
+   "tipo": "fija",
+   "objetivo": "motor",
+   "dist": [
+    8.5,
+    8.0
+   ],
+   "angulo": [
+    20,
+    10
+   ],
+   "acciones": [
+    "girar",
+    "bocanada"
+   ]
+  },
+  {
+   "id": "t036",
+   "dur": 2.5,
+   "tipo": "acercar",
+   "objetivo": "compresor_baja",
+   "acciones": [
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t037",
+   "dur": 1.6,
+   "tipo": "fija",
+   "objetivo": "compresor_baja",
+   "dist": [
+    3.5,
+    3.2
+   ],
+   "angulo": [
+    10,
+    20
+   ],
+   "acciones": [
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t038",
+   "dur": 1.9,
+   "tipo": "alejar",
+   "objetivo": "compresor_baja",
+   "dist": [
+    3.5,
+    7.0
+   ],
+   "angulo": [
+    10,
+    20
+   ],
+   "acciones": [
+    "corte_100",
+    "girar_lento",
+    "bocanada",
+    "resaltar_compresor_baja"
+   ]
+  },
+  {
+   "id": "t039",
+   "dur": 3.8,
+   "tipo": "acercar",
+   "objetivo": "compresor_alta",
+   "luz": "azul",
+   "acciones": [
+    "girar_lento",
+    "resaltar_compresor_alta"
+   ]
+  },
+  {
+   "id": "t040",
+   "dur": 2.2,
+   "tipo": "subir",
+   "objetivo": "compresor_alta",
+   "dist": [
+    4.5,
+    4.5
+   ],
+   "acciones": [
+    "girar_lento",
+    "resaltar_compresor_baja",
+    "resaltar_compresor_alta"
+   ]
+  },
+  {
+   "id": "t041",
+   "dur": 2.8,
+   "tipo": "fija",
+   "objetivo": "compresor_alta",
+   "dist": [
+    5.0,
+    4.0
+   ],
+   "angulo": [
+    5,
+    20
+   ],
+   "acciones": [
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t042",
+   "dur": 2.5,
+   "tipo": "orbitar",
+   "objetivo": "compresor_alta",
+   "dist": [
+    3.5,
+    3.5
+   ],
+   "angulo": [
+    -10,
+    30
+   ],
+   "acciones": [
+    "girar_lento",
+    "resaltar_compresor_alta"
+   ]
+  },
+  {
+   "id": "t043",
+   "dur": 3.4,
+   "tipo": "acercar",
+   "objetivo": "compresor_alta",
+   "acciones": [
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t044",
+   "dur": 3.6,
+   "tipo": "general",
+   "objetivo": "ejes",
+   "dist": [
+    6.5,
+    6.0
+   ],
+   "acciones": [
+    "girar",
+    "resaltar_ejes"
+   ]
+  },
+  {
+   "id": "t045",
+   "dur": 4.7,
+   "video": "graficos/g12_rpm_nucleo.mp4"
+  },
+  {
+   "id": "t046",
+   "dur": 2.7,
+   "tipo": "acercar",
+   "objetivo": "compresor_alta",
+   "golpes": [
+    0.3,
+    1.4,
+    2.1
+   ],
+   "acciones": [
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t047",
+   "dur": 2.2,
+   "tipo": "fija",
+   "objetivo": "compresor_alta",
+   "dist": [
+    3.5,
+    3.2
+   ],
+   "angulo": [
+    25,
+    10
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar_lento",
+    "resaltar_compresor_alta"
+   ]
+  },
+  {
+   "id": "t048",
+   "dur": 4.0,
+   "tipo": "subir",
+   "objetivo": "compresor_alta",
+   "dist": [
+    4.0,
+    4.0
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t049",
+   "dur": 3.6,
+   "video": "graficos/g13_presion_60x.mp4"
+  },
+  {
+   "id": "t050",
+   "dur": 2.9,
+   "tipo": "acercar",
+   "objetivo": "compresor_alta",
+   "dist": [
+    5.0,
+    3.0
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar_lento",
+    "bocanada",
+    "resaltar_compresor_alta"
+   ]
+  },
+  {
+   "id": "t051",
+   "dur": 3.4,
+   "tipo": "general",
+   "objetivo": "bypass",
+   "dist": [
+    6.0,
+    5.5
+   ],
+   "luz": "azul",
+   "acciones": [
+    "girar",
+    "flujo",
+    "resaltar_bypass"
+   ]
+  },
+  {
+   "id": "t052",
+   "dur": 2.6,
+   "tipo": "alejar",
+   "objetivo": "bypass",
+   "dist": [
+    4.0,
+    8.0
+   ],
+   "acciones": [
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t053",
+   "dur": 3.5,
+   "tipo": "acercar",
+   "objetivo": "camara",
+   "luz": "calida",
+   "acciones": [
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "t054",
+   "dur": 2.2,
+   "tipo": "orbitar",
+   "objetivo": "camara",
+   "dist": [
+    4.0,
+    4.0
+   ],
+   "angulo": [
+    -15,
+    15
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar_lento",
+    "resaltar_camara"
+   ]
+  },
+  {
+   "id": "t055",
+   "dur": 2.6,
+   "tipo": "fija",
+   "objetivo": "camara",
+   "dist": [
+    3.5,
+    3.0
+   ],
+   "angulo": [
+    10,
+    20
+   ],
+   "acciones": [
+    "girar_lento",
+    "flujo",
+    "resaltar_camara"
+   ]
+  },
+  {
+   "id": "t056",
+   "dur": 2.4,
+   "tipo": "acercar",
+   "objetivo": "camara",
+   "luz": "calida",
+   "golpes": [
+    0.4
+   ],
+   "acciones": [
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "t057",
+   "dur": 2.6,
+   "video": "graficos/g16_pistones_vs_llama.mp4"
+  },
+  {
+   "id": "t058",
+   "dur": 3.5,
+   "tipo": "orbitar",
+   "objetivo": "camara",
+   "dist": [
+    3.5,
+    3.5
+   ],
+   "angulo": [
+    -15,
+    30
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "t059",
+   "dur": 3.2,
+   "tipo": "alejar",
+   "objetivo": "camara",
+   "acciones": [
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t060",
+   "dur": 1.6,
+   "tipo": "fija",
+   "objetivo": "camara",
+   "dist": [
+    3.0,
+    2.6
+   ],
+   "angulo": [
+    20,
+    10
+   ],
+   "luz": "roja",
+   "acciones": [
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "t061",
+   "dur": 5.7,
+   "video": "graficos/g17_temp_1400.mp4"
+  },
+  {
+   "id": "t062",
+   "dur": 1.8,
+   "tipo": "acercar",
+   "objetivo": "camara",
+   "luz": "roja",
+   "golpes": [
+    0.2
+   ],
+   "acciones": [
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "t063",
+   "dur": 2.2,
+   "tipo": "alejar",
+   "objetivo": "camara",
+   "dist": [
+    3.0,
+    6.0
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t064",
+   "dur": 3.7,
+   "tipo": "acercar",
+   "objetivo": "turbina_alta",
+   "luz": "calida",
+   "acciones": [
+    "girar_lento",
+    "resaltar_turbina_alta"
+   ]
+  },
+  {
+   "id": "t065",
+   "dur": 2.8,
+   "tipo": "general",
+   "objetivo": "motor",
+   "angulo": [
+    30,
+    20
+   ],
+   "acciones": [
+    "girar",
+    "chorro"
+   ]
+  },
+  {
+   "id": "t066",
+   "dur": 1.7,
+   "tipo": "fija",
+   "objetivo": "camara",
+   "dist": [
+    3.5,
+    3.2
+   ],
+   "angulo": [
+    0,
+    10
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "t067",
+   "dur": 2.4,
+   "tipo": "alejar",
+   "objetivo": "chorro",
+   "acciones": [
+    "chorro",
+    "girar"
+   ]
+  },
+  {
+   "id": "t068",
+   "dur": 1.5,
+   "tipo": "desde_arriba",
+   "objetivo": "motor",
+   "dist": [
+    3.0,
+    2.5
+   ],
+   "altura": [
+    7.0,
+    6.0
+   ],
+   "acciones": [
+    "chorro",
+    "girar"
+   ]
+  },
+  {
+   "id": "t069",
+   "dur": 2.2,
+   "tipo": "fija",
+   "objetivo": "turbina_alta",
+   "dist": [
+    4.0,
+    3.5
+   ],
+   "angulo": [
+    15,
+    25
+   ],
+   "luz": "calida",
+   "acciones": [
+    "corte_100",
+    "girar_lento",
+    "resaltar_turbina_alta",
+    "resaltar_turbina_baja"
+   ]
+  },
+  {
+   "id": "t070",
+   "dur": 3.1,
+   "tipo": "acercar",
+   "objetivo": "turbina_alta",
+   "luz": "calida",
+   "acciones": [
+    "corte_100",
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t071",
+   "dur": 2.1,
+   "tipo": "orbitar",
+   "objetivo": "turbina_baja",
+   "dist": [
+    3.5,
+    3.5
+   ],
+   "angulo": [
+    -10,
+    25
+   ],
+   "acciones": [
+    "girar",
+    "resaltar_turbina_baja"
+   ]
+  },
+  {
+   "id": "t072",
+   "dur": 3.1,
+   "tipo": "fija",
+   "objetivo": "turbina_baja",
+   "dist": [
+    3.5,
+    3.0
+   ],
+   "angulo": [
+    5,
+    20
+   ],
+   "acciones": [
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t073",
+   "dur": 3.6,
+   "tipo": "subir",
+   "objetivo": "ejes",
+   "dist": [
+    7.0,
+    7.0
+   ],
+   "acciones": [
+    "girar_lento",
+    "resaltar_turbina_alta",
+    "resaltar_compresor_alta"
+   ]
+  },
+  {
+   "id": "t074",
+   "dur": 4.8,
+   "tipo": "orbitar",
+   "objetivo": "ejes",
+   "dist": [
+    7.5,
+    7.5
+   ],
+   "angulo": [
+    -20,
+    30
+   ],
+   "acciones": [
+    "girar_lento",
+    "resaltar_turbina_baja",
+    "resaltar_ejes",
+    "resaltar_ventilador"
+   ]
+  },
+  {
+   "id": "t075",
+   "dur": 1.6,
+   "tipo": "acercar",
+   "objetivo": "ventilador",
+   "acciones": [
+    "girar",
+    "resaltar_ventilador"
+   ]
+  },
+  {
+   "id": "t076",
+   "dur": 3.1,
+   "tipo": "fija",
+   "objetivo": "camara",
+   "dist": [
+    3.5,
+    4.5
+   ],
+   "angulo": [
+    15,
+    5
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "t077",
+   "dur": 2.0,
+   "tipo": "orbitar",
+   "objetivo": "ventilador",
+   "dist": [
+    5.0,
+    5.0
+   ],
+   "angulo": [
+    -10,
+    20
+   ],
+   "acciones": [
+    "girar",
+    "resaltar_ventilador"
+   ]
+  },
+  {
+   "id": "t078",
+   "dur": 4.6,
+   "tipo": "general",
+   "objetivo": "bypass",
+   "dist": [
+    6.0,
+    5.5
+   ],
+   "luz": "azul",
+   "acciones": [
+    "girar",
+    "flujo",
+    "resaltar_bypass"
+   ]
+  },
+  {
+   "id": "t079",
+   "dur": 4.2,
+   "tipo": "alejar",
+   "objetivo": "chorro",
+   "luz": "azul",
+   "acciones": [
+    "girar",
+    "flujo",
+    "chorro"
+   ]
+  },
+  {
+   "id": "t080",
+   "dur": 3.8,
+   "video": "graficos/g20_empuje_depende.mp4"
+  },
+  {
+   "id": "t081",
+   "dur": 3.7,
+   "video": "graficos/g21_empuje_tres_cuartos.mp4"
+  },
+  {
+   "id": "t082",
+   "dur": 3.6,
+   "tipo": "subir",
+   "objetivo": "bypass",
+   "dist": [
+    5.0,
+    5.0
+   ],
+   "luz": "azul",
+   "acciones": [
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t083",
+   "dur": 4.3,
+   "tipo": "fija",
+   "objetivo": "chorro",
+   "dist": [
+    6.0,
+    5.0
+   ],
+   "angulo": [
+    20,
+    30
+   ],
+   "luz": "calida",
+   "acciones": [
+    "chorro",
+    "girar"
+   ]
+  },
+  {
+   "id": "t084",
+   "dur": 2.3,
+   "tipo": "acercar",
+   "objetivo": "turbina_alta",
+   "luz": "roja",
+   "acciones": [
+    "girar_lento"
+   ]
+  },
+  {
+   "id": "t085",
+   "dur": 2.6,
+   "tipo": "orbitar",
+   "objetivo": "turbina_alta",
+   "dist": [
+    3.0,
+    3.0
+   ],
+   "angulo": [
+    -10,
+    25
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar_lento",
+    "resaltar_turbina_alta"
+   ]
+  },
+  {
+   "id": "t086",
+   "dur": 2.6,
+   "tipo": "acercar",
+   "objetivo": "aspa",
+   "acciones": [
+    "mostrar_aspa"
+   ]
+  },
+  {
+   "id": "t087",
+   "dur": 3.1,
+   "tipo": "fija",
+   "objetivo": "aspa",
+   "dist": [
+    3.2,
+    2.8
+   ],
+   "acciones": [
+    "girar_aspa"
+   ]
+  },
+  {
+   "id": "t088",
+   "dur": 4.4,
+   "video": "graficos/g22_fusion_1340.mp4"
+  },
+  {
+   "id": "t089",
+   "dur": 5.0,
+   "video": "graficos/g23_gas_1400.mp4"
+  },
+  {
+   "id": "t090",
+   "dur": 4.8,
+   "tipo": "acercar",
+   "objetivo": "turbina_alta",
+   "luz": "roja",
+   "acciones": [
+    "girar_lento",
+    "resaltar_turbina_alta"
+   ]
+  },
+  {
+   "id": "t091",
+   "dur": 5.2,
+   "tipo": "general",
+   "objetivo": "turbina_alta",
+   "dist": [
+    6.0,
+    5.0
+   ],
+   "acciones": [
+    "girar",
+    "resaltar_turbina_alta"
+   ]
+  },
+  {
+   "id": "t092",
+   "dur": 2.3,
+   "tipo": "fija",
+   "objetivo": "aspa",
+   "dist": [
+    3.0,
+    2.6
+   ],
+   "angulo": [
+    25,
+    10
+   ],
+   "luz": "roja",
+   "acciones": [
+    "mostrar_aspa"
+   ]
+  },
+  {
+   "id": "t093",
+   "dur": 1.6,
+   "tipo": "alejar",
+   "objetivo": "aspa_agujeros",
+   "dist": [
+    2.5,
+    3.5
+   ],
+   "acciones": [
+    "girar_aspa"
+   ]
+  },
+  {
+   "id": "t094",
+   "dur": 4.1,
+   "tipo": "acercar",
+   "objetivo": "aspa",
+   "acciones": [
+    "mostrar_aspa"
+   ]
+  },
+  {
+   "id": "t095",
+   "dur": 4.5,
+   "video": "graficos/g25_ceramica.mp4"
+  },
+  {
+   "id": "t096",
+   "dur": 1.9,
+   "tipo": "acercar",
+   "objetivo": "aspa_agujeros",
+   "acciones": [
+    "mostrar_aspa"
+   ]
+  },
+  {
+   "id": "t097",
+   "dur": 1.6,
+   "tipo": "orbitar",
+   "objetivo": "aspa_agujeros",
+   "dist": [
+    2.5,
+    2.5
+   ],
+   "angulo": [
+    -10,
+    20
+   ],
+   "acciones": [
+    "mostrar_aspa"
+   ]
+  },
+  {
+   "id": "t098",
+   "dur": 2.7,
+   "tipo": "subir",
+   "objetivo": "compresor_alta",
+   "dist": [
+    4.0,
+    4.0
+   ],
+   "luz": "azul",
+   "acciones": [
+    "girar_lento",
+    "flujo",
+    "resaltar_compresor_alta"
+   ]
+  },
+  {
+   "id": "t099",
+   "dur": 2.8,
+   "tipo": "fija",
+   "objetivo": "aspa",
+   "dist": [
+    3.0,
+    2.7
+   ],
+   "acciones": [
+    "girar_aspa"
+   ]
+  },
+  {
+   "id": "t100",
+   "dur": 5.4,
+   "video": "graficos/g26_manta_aire.mp4"
+  },
+  {
+   "id": "t101",
+   "dur": 3.9,
+   "video": "graficos/g27_temp_metal.mp4"
+  },
+  {
+   "id": "t102",
+   "dur": 3.2,
+   "tipo": "acercar",
+   "objetivo": "turbina_alta",
+   "luz": "roja",
+   "acciones": [
+    "girar_lento",
+    "resaltar_turbina_alta"
+   ]
+  },
+  {
+   "id": "t103",
+   "dur": 1.7,
+   "tipo": "general",
+   "objetivo": "motor",
+   "acciones": [
+    "girar"
+   ]
+  },
+  {
+   "id": "t104",
+   "dur": 4.6,
+   "tipo": "alejar",
+   "objetivo": "turbina_baja",
+   "acciones": [
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t105",
+   "dur": 2.2,
+   "tipo": "orbitar",
+   "objetivo": "tobera",
+   "dist": [
+    5.0,
+    5.0
+   ],
+   "angulo": [
+    -10,
+    20
+   ],
+   "luz": "calida",
+   "acciones": [
+    "girar",
+    "chorro"
+   ]
+  },
+  {
+   "id": "t106",
+   "dur": 4.6,
+   "tipo": "acercar",
+   "objetivo": "tobera",
+   "luz": "calida",
+   "acciones": [
+    "girar",
+    "chorro",
+    "flujo",
+    "resaltar_tobera"
+   ]
+  },
+  {
+   "id": "t107",
+   "dur": 3.5,
+   "tipo": "fija",
+   "objetivo": "chorro",
+   "dist": [
+    7.0,
+    6.0
+   ],
+   "angulo": [
+    10,
+    25
+   ],
+   "luz": "azul",
+   "acciones": [
+    "chorro",
+    "flujo",
+    "girar"
+   ]
+  },
+  {
+   "id": "t108",
+   "dur": 3.1,
+   "tipo": "orbitar",
+   "objetivo": "motor",
+   "dist": [
+    9.0,
+    9.0
+   ],
+   "acciones": [
+    "cerrar_corte",
+    "chorro",
+    "girar"
+   ]
+  },
+  {
+   "id": "t109",
+   "dur": 1.5,
+   "tipo": "subir",
+   "objetivo": "motor",
+   "dist": [
+    9.0,
+    9.0
+   ],
+   "golpes": [
+    0.4
+   ],
+   "acciones": [
+    "chorro",
+    "girar"
+   ]
+  },
+  {
+   "id": "t110",
+   "dur": 5.2,
+   "video": "graficos/g29_empuje_134300.mp4"
+  },
+  {
+   "id": "t111",
+   "dur": 4.0,
+   "video": "graficos/g30_61_toneladas.mp4"
+  },
+  {
+   "id": "t112",
+   "dur": 3.3,
+   "tipo": "alejar",
+   "objetivo": "motor",
+   "dist": [
+    6.0,
+    10.0
+   ],
+   "luz": "azul",
+   "acciones": [
+    "flujo",
+    "chorro",
+    "girar"
+   ]
+  },
+  {
+   "id": "t113",
+   "dur": 2.2,
+   "tipo": "acercar",
+   "objetivo": "entrada",
+   "dist": [
+    7.0,
+    5.0
+   ],
+   "angulo": [
+    20,
+    10
+   ],
+   "acciones": [
+    "corte_100",
+    "bocanada",
+    "girar"
+   ]
+  },
+  {
+   "id": "t114",
+   "dur": 4.1,
+   "tipo": "fija",
+   "objetivo": "compresor_alta",
+   "dist": [
+    5.5,
+    4.5
+   ],
+   "angulo": [
+    10,
+    20
+   ],
+   "luz": "azul",
+   "acciones": [
+    "girar_lento",
+    "flujo",
+    "resaltar_compresor_alta"
+   ]
+  },
+  {
+   "id": "t115",
+   "dur": 5.5,
+   "tipo": "orbitar",
+   "objetivo": "camara",
+   "dist": [
+    6.0,
+    5.0
+   ],
+   "angulo": [
+    -20,
+    25
+   ],
+   "luz": "calida",
+   "acciones": [
+    "abrir_corte",
+    "girar_lento",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t116",
+   "dur": 4.2,
+   "tipo": "alejar",
+   "objetivo": "bypass",
+   "dist": [
+    4.0,
+    8.0
+   ],
+   "luz": "azul",
+   "acciones": [
+    "girar",
+    "flujo",
+    "resaltar_bypass"
+   ]
+  },
+  {
+   "id": "t117",
+   "dur": 3.6,
+   "tipo": "general",
+   "objetivo": "motor",
+   "acciones": [
+    "girar",
+    "flujo"
+   ]
+  },
+  {
+   "id": "t118",
+   "dur": 3.2,
+   "tipo": "alejar",
+   "objetivo": "motor",
+   "dist": [
+    6.0,
+    10.0
+   ],
+   "acciones": [
+    "cerrar_corte",
+    "girar"
+   ]
+  },
+  {
+   "id": "t119",
+   "dur": 2.2,
+   "tipo": "fija",
+   "objetivo": "chorro",
+   "dist": [
+    6.0,
+    5.5
+   ],
+   "angulo": [
+    15,
+    25
+   ],
+   "luz": "calida",
+   "acciones": [
+    "chorro",
+    "girar"
+   ]
+  },
+  {
+   "id": "t120",
+   "dur": 2.71,
+   "tipo": "acercar",
+   "objetivo": "ventilador",
+   "dist": [
+    7.0,
+    5.5
+   ],
+   "angulo": [
+    15,
+    20
+   ],
+   "acciones": [
+    "corte_100",
+    "girar",
+    "resaltar_ventilador"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "escena": "ficha:video02_miniaturas",
+ "fps": 24,
+ "foco": "ancla_camara",
+ "sujeto": {},
+ "tomas": {
+  "A1": {
+   "t": 7.0,
+   "perfil": "base",
+   "transparente": true,
+   "encuadre": "sujeto",
+   "vista": [
+    0.15,
+    -1,
+    0.12
+   ],
+   "lente": 50,
+   "ancho": 0.6,
+   "alto": 0.7,
+   "centro_x": 0.5,
+   "centro_y": 0.55
+  },
+  "B1": {
+   "t": 3.0,
+   "perfil": "base",
+   "transparente": true,
+   "encuadre": "sujeto",
+   "vista": [
+    -1,
+    -0.12,
+    0.05
+   ],
+   "lente": 60,
+   "ancho": 0.75,
+   "alto": 0.95,
+   "centro_x": 0.7,
+   "centro_y": 0.5
+  },
+  "C1": {
+   "t": 5.0,
+   "perfil": "base",
+   "transparente": true,
+   "encuadre": "foco",
+   "foco": "ancla_aspa",
+   "desde": [
+    -0.6,
+    -3.2,
+    -0.6
+   ],
+   "mira": [
+    -0.35,
+    0,
+    0.0
+   ],
+   "lente": 22
+  }
+ }
+}

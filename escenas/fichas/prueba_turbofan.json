@@ -1,0 +1,18 @@
+{
+ "nombre": "prueba_turbofan",
+ "fps": 24,
+ "maquina": "turbofan",
+ "personaje": {"pos": [-4.2, -1.5, 0.0], "giro": 40},
+ "tomas": [
+  {"id": "a_general", "dur": 1.0, "tipo": "general", "objetivo": "motor", "acciones": ["girar"]},
+  {"id": "b_corte", "dur": 1.0, "tipo": "fija", "objetivo": "motor", "dist": 8.0, "acciones": ["corte_100", "girar", "flujo"]},
+  {"id": "c_ventilador", "dur": 1.0, "tipo": "fija", "objetivo": "ventilador", "dist": 5.0, "acciones": ["girar", "resaltar_ventilador"]},
+  {"id": "d_bocanada", "dur": 2.0, "tipo": "fija", "objetivo": "motor", "dist": 8.0, "acciones": ["bocanada", "girar", "chorro"]},
+  {"id": "e_compresor", "dur": 1.0, "tipo": "fija", "objetivo": "compresor_alta", "dist": 3.5, "acciones": ["girar", "resaltar_compresor_alta"]},
+  {"id": "f_camara", "dur": 1.0, "tipo": "fija", "objetivo": "camara", "dist": 3.0, "acciones": ["girar", "resaltar_camara"]},
+  {"id": "g_turbinas", "dur": 1.0, "tipo": "fija", "objetivo": "turbina_alta", "dist": 3.5, "acciones": ["girar", "resaltar_turbina_baja"]},
+  {"id": "h_tobera", "dur": 1.0, "tipo": "fija", "objetivo": "chorro", "dist": 6.0, "acciones": ["chorro", "flujo"]},
+  {"id": "i_aspa", "dur": 1.0, "tipo": "fija", "objetivo": "aspa", "dist": 3.0, "acciones": ["girar_aspa"]},
+  {"id": "j_rayos", "dur": 1.0, "tipo": "general", "objetivo": "motor", "rayos_x": true, "acciones": ["cerrar_corte", "girar"]}
+ ]
+}

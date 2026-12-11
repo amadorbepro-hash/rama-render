@@ -15,7 +15,8 @@ Cada video tiene su archivo en render/miniaturas/<video>.json (no hay nada del v
                                         lo que la miniatura no debe tapar. Si la escena ya trae una
                                         colección llamada "sujeto", se usa esa y esto sobra.
                                         El personaje (la armadura y sus hijos) entra solo, si hay.
-      "foco": "obj_cabeza",             objeto al que apuntan la flecha y el círculo (opcional; sin
+      "foco": "obj_cabeza",             objeto al que apuntan la flecha y el círculo (opcional; cada toma
+                                        puede traer el suyo con "foco"; sin
                                         foco, el centro del personaje o, si no hay, del sujeto)
       "brillo_maximo": 1.8,             tope de las emisiones fuertes en fotos sin fondo (opcional)
       "tomas": {
@@ -306,13 +307,14 @@ def main():
                 o.hide_render = trans
         cam.data.lens = toma.get("lente", 35)
         encuadre = toma.get("encuadre", "sujeto")
-        (encuadrar_sujeto if encuadre == "sujeto" else encuadrar_foco)(cam, toma, cfg)
+        cfg_t = {**cfg, "foco": toma.get("foco", cfg.get("foco"))}  # cada toma puede apuntar a otro foco
+        (encuadrar_sujeto if encuadre == "sujeto" else encuadrar_foco)(cam, toma, cfg_t)
         base = os.path.join(os.path.abspath(a.salida), nombre)
         r.filepath = base + ".png"
         t1 = time.perf_counter()
         bpy.ops.render.render(write_still=True)
         mascara(sc, cfg, base + "_mascara.png")
-        datos_toma(cam, cfg, base + ".json")
+        datos_toma(cam, cfg_t, base + ".json")
         print(f"Toma {nombre}: {time.perf_counter() - t1:.1f} s · cámara {tuple(round(v, 2) for v in cam.location)}",
               flush=True)
 
