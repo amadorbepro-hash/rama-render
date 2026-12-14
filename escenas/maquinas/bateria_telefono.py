@@ -20,6 +20,7 @@ CONFIG = {
     "chispas": 20,         # chispas de la fuga térmica
     "iones": 14,           # iones que cruzan el separador
     "pulsos": 6,           # pulsos de corriente que suben por el cable
+    "manana": False,       # True = cuarto de día (sol por la ventana, sábanas claras); solo la ficha de miniaturas
 }
 ORG_CUARTO = Vector((0, 0, 0))
 ORG_CELDA = Vector((12, 0, 0.1))     # z = parte de arriba de la tarima
@@ -556,7 +557,8 @@ def _cuarto(col, ef, fps):
     rnd = random.Random(3)
     maderas = [_mat(f"bt_madera{i}", c, 0.0, 0.5) for i, c in enumerate(
         [(0.42, 0.26, 0.15), (0.36, 0.22, 0.12), (0.47, 0.30, 0.18), (0.32, 0.20, 0.11)])]
-    pared = _mat("bt_pared", (0.62, 0.66, 0.78), 0.0, 0.9, culling=True)
+    dia = bool(CONFIG.get("manana"))
+    pared = _mat("bt_pared", (0.92, 0.88, 0.80) if dia else (0.62, 0.66, 0.78), 0.0, 0.9, culling=True)
     blanco = _mat("bt_blanco", (0.85, 0.86, 0.9), 0.0, 0.7)
     losa = _mat("bt_losa", (0.10, 0.11, 0.14), 0.0, 0.8)
 
@@ -587,27 +589,30 @@ def _cuarto(col, ef, fps):
         ((3.185, 0.5, 0.05), (0.03, 5.0, 0.1))], R))
 
     # ventana con luz de luna, marco y cortinas
-    cristal = _emisivo("bt_cristal", (0.20, 0.30, 0.55), 1.4)
+    cristal = _emisivo("bt_cristal", (1.0, 0.95, 0.85) if dia else (0.20, 0.30, 0.55), 6.0 if dia else 1.4)
     o = _cajas("cu_cristal", col, [cristal], [((1.3, 3.03, 1.55), (1.8, 0.01, 1.2))], R)
     _sin_sombra(o)
     marco = [((1.3, 2.99, VZ0 - 0.03), (1.9, 0.07, 0.06)), ((1.3, 2.99, VZ1 + 0.03), (1.9, 0.07, 0.06)),
              ((VX0 - 0.03, 2.99, 1.55), (0.06, 0.07, 1.26)), ((VX1 + 0.03, 2.99, 1.55), (0.06, 0.07, 1.26)),
              ((1.3, 2.99, 1.55), (0.03, 0.06, 1.2)), ((1.3, 2.99, 1.55), (1.8, 0.06, 0.03))]
     _cajas("cu_marco", col, [blanco], marco, R)
-    cortina = _mat("bt_cortina", (0.22, 0.28, 0.48), 0.0, 0.95)
+    cortina = _mat("bt_cortina", (0.93, 0.89, 0.78) if dia else (0.22, 0.28, 0.48), 0.0, 0.95)
     pliegues = []
     for lado, x0 in ((-1, 0.38), (1, 2.22)):
         for k in range(6):
             pliegues.append(((x0 + lado * (0.05 + k * 0.085), 2.9 + (0.03 if k % 2 else -0.02), 1.5),
                              (0.09, 0.06, 2.1), 0))
     _cajas("cu_cortinas", col, [cortina], pliegues, R, suave=False)
-    _luz(col, "luz_luna", "AREA", (1.3, 3.5, 1.6), 600, (0.45, 0.62, 1.0), apunta=(-1.2, 0.8, 0.5),
-         tam=(1.8, 1.2), corte=10, forma=True)
+    _luz(col, "luz_luna", "AREA", (1.3, 3.5, 1.6), 5500 if dia else 600, (1.0, 0.88, 0.68) if dia else (0.45, 0.62, 1.0),
+         apunta=(-1.2, 0.8, 0.5), tam=(1.8, 1.2), corte=10, forma=True)
+    if dia:   # relleno de mañana, solo en el cuarto (corte 6 m: no llega a la celda ni a la cabina)
+        _luz(col, "luz_manana", "AREA", (-0.5, -1.8, 2.4), 450, (1.0, 0.95, 0.88), apunta=(-2.5, 1.0, 0.5),
+             tam=(3.0, 3.0), corte=6)
 
     # cama (la cabecera contra la pared izquierda), colchón, manta, almohada
     madera_c = _mat("bt_madera_cama", (0.22, 0.13, 0.08), 0.0, 0.5)
-    colchon = _mat("bt_colchon", (0.30, 0.33, 0.42), 0.0, 0.9)
-    manta = _mat("bt_manta", (0.10, 0.17, 0.36), 0.0, 0.95)
+    colchon = _mat("bt_colchon", (0.90, 0.88, 0.82) if dia else (0.30, 0.33, 0.42), 0.0, 0.9)
+    manta = _mat("bt_manta", (0.88, 0.84, 0.74) if dia else (0.10, 0.17, 0.36), 0.0, 0.95)
     cama = [((-2.15, 1.05, 0.30), (2.1, 1.55, 0.12), 0, 0.01),
             ((-3.14, 1.05, 0.70), (0.1, 1.6, 0.9), 0, 0.01),
             ((-1.08, 1.05, 0.42), (0.08, 1.6, 0.32), 0, 0.01)]
@@ -620,7 +625,7 @@ def _cuarto(col, ef, fps):
                                       ((-1.02, 1.05, 0.5), (0.06, 1.56, 0.34), 0, 0.02)], R, suave=True)
     bm = bmesh.new()
     _bm_esfera(bm, (0, 0, 0), 1.0, seg=(16, 9), escala=(0.19, 0.38, 0.085))
-    alm = _objeto("cu_almohada", col, bm, [_mat("bt_almohada", (0.45, 0.48, 0.58), 0.0, 0.95)], R, suave=True,
+    alm = _objeto("cu_almohada", col, bm, [_mat("bt_almohada", (0.97, 0.96, 0.93) if dia else (0.45, 0.48, 0.58), 0.0, 0.95)], R, suave=True,
                   pos=(-2.82, 1.05, 0.70))
 
     # mesa de noche con cajón, lámpara apagada
