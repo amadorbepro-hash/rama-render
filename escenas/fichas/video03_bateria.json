@@ -1,0 +1,1151 @@
+{
+ "nombre": "video03_bateria",
+ "fps": 24,
+ "maquina": "bateria_telefono",
+ "personaje": {
+  "pos": [
+   -1.5,
+   0.0,
+   0.0
+  ],
+  "giro": -50
+ },
+ "tomas": [
+  {
+   "id": "t01",
+   "dur": 4.58,
+   "frase": "Your phone is on the pillow next to you, plugged in",
+   "tipo": "acercar",
+   "objetivo": "almohada",
+   "dist": [
+    2.8,
+    1.8
+   ]
+  },
+  {
+   "id": "t02",
+   "dur": 4.75,
+   "frase": "Inside it, a flat battery holds all the energy",
+   "tipo": "orbitar",
+   "objetivo": "telefono",
+   "dist": 0.6,
+   "altura": 0.35,
+   "angulo": [
+    -25,
+    15
+   ]
+  },
+  {
+   "id": "t03",
+   "dur": 3.64,
+   "frase": "What keeps that energy from coming out all at once?",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "confundido"
+  },
+  {
+   "id": "t04",
+   "dur": 3.42,
+   "frase": "how much warning would you get?",
+   "tipo": "general",
+   "objetivo": "cuarto",
+   "dist": 5.5
+  },
+  {
+   "id": "t05",
+   "dur": 4.91,
+   "frase": "what actually happens inside that battery",
+   "tipo": "acercar",
+   "objetivo": "bolsa",
+   "dist": [
+    5.0,
+    3.5
+   ]
+  },
+  {
+   "id": "t06",
+   "dur": 3.07,
+   "frase": "It almost never happens.",
+   "tipo": "general",
+   "objetivo": "cuarto",
+   "dist": [
+    5.5,
+    5.0
+   ]
+  },
+  {
+   "id": "t07",
+   "dur": 4.93,
+   "frase": "the heat climbs a ladder",
+   "tipo": "orbitar",
+   "objetivo": "bolsa",
+   "dist": 3.5,
+   "angulo": [
+    -30,
+    0
+   ],
+   "luz": "roja"
+  },
+  {
+   "id": "t08",
+   "dur": 4.11,
+   "frase": "the wall, thinner than a hair",
+   "tipo": "acercar",
+   "objetivo": "bolsa",
+   "dist": [
+    4.5,
+    3.5
+   ]
+  },
+  {
+   "id": "t09",
+   "dur": 3.43,
+   "frase": "The temperature where it can no longer be stopped.",
+   "tipo": "fija",
+   "objetivo": "almohada",
+   "dist": [
+    2.4,
+    2.0
+   ],
+   "luz": "roja"
+  },
+  {
+   "id": "t10",
+   "dur": 4.61,
+   "frase": "a plane full of people who had to get off",
+   "tipo": "acercar",
+   "objetivo": "cabina",
+   "dist": [
+    6.0,
+    5.0
+   ],
+   "altura": 0.5
+  },
+  {
+   "id": "t11",
+   "dur": 3.34,
+   "frase": "Most people think the danger is the cable.",
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": [
+    0.8,
+    0.6
+   ],
+   "altura": 0.35
+  },
+  {
+   "id": "t12",
+   "dur": 4.34,
+   "frase": "Leave your phone charging all night, and one day it blows up.",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "miedo"
+  },
+  {
+   "id": "t13",
+   "dur": 4.87,
+   "frase": "Follow your battery to full, at three in the morning",
+   "tipo": "acercar",
+   "objetivo": "pantalla",
+   "dist": [
+    0.8,
+    0.5
+   ],
+   "altura": 0.3,
+   "acciones": [
+    "pantalla_cargando"
+   ]
+  },
+  {
+   "id": "t14",
+   "dur": 4.04,
+   "frase": "A lithium battery can't absorb extra charge.",
+   "tipo": "orbitar",
+   "objetivo": "bolsa",
+   "dist": 3.5,
+   "angulo": [
+    -20,
+    20
+   ]
+  },
+  {
+   "id": "t15",
+   "dur": 3.66,
+   "frase": "Forced past full, it grows metal lithium inside.",
+   "tipo": "acercar",
+   "objetivo": "bolsa",
+   "dist": [
+    4.5,
+    3.0
+   ],
+   "luz": "azul"
+  },
+  {
+   "id": "t16",
+   "dur": 3.01,
+   "frase": "So your phone doesn't let that happen.",
+   "tipo": "alejar",
+   "objetivo": "telefono",
+   "dist": [
+    0.5,
+    1.0
+   ],
+   "altura": 0.35
+  },
+  {
+   "id": "t17",
+   "dur": 4.89,
+   "frase": "A small circuit ... cuts the current.",
+   "tipo": "fija",
+   "objetivo": "pantalla",
+   "dist": [
+    0.55,
+    0.5
+   ],
+   "altura": 0.3,
+   "acciones": [
+    "cortar_corriente"
+   ]
+  },
+  {
+   "id": "t18",
+   "dur": 3.79,
+   "frase": "Most of the night, your phone isn't charging at all.",
+   "tipo": "general",
+   "objetivo": "cuarto",
+   "dist": [
+    6.0,
+    5.5
+   ],
+   "luz": "azul"
+  },
+  {
+   "id": "t19",
+   "dur": 4.76,
+   "frase": "The real danger is already inside it, right next to your cheek.",
+   "tipo": "acercar",
+   "objetivo": "bateria_en_telefono",
+   "dist": [
+    0.8,
+    0.5
+   ],
+   "altura": 0.35,
+   "acciones": [
+    "abrir_tapa"
+   ]
+  },
+  {
+   "id": "t20",
+   "dur": 3.28,
+   "frase": "Every phone maker has the same problem.",
+   "tipo": "orbitar",
+   "objetivo": "telefono",
+   "dist": 0.7,
+   "altura": 0.35,
+   "angulo": [
+    20,
+    -20
+   ]
+  },
+  {
+   "id": "t21",
+   "dur": 4.97,
+   "frase": "a battery that lasts all day, inside something that fits in your pocket",
+   "tipo": "fija",
+   "objetivo": "bateria_en_telefono",
+   "dist": [
+    0.6,
+    0.7
+   ],
+   "altura": 0.35,
+   "acciones": [
+    "cerrar_tapa"
+   ]
+  },
+  {
+   "id": "t22",
+   "dur": 3.22,
+   "frase": "So the energy is packed tight.",
+   "tipo": "orbitar",
+   "objetivo": "bolsa",
+   "dist": 3.5,
+   "angulo": [
+    -40,
+    -10
+   ]
+  },
+  {
+   "id": "t23",
+   "dur": 4.72,
+   "frase": "two layers, the anode and the cathode",
+   "tipo": "acercar",
+   "objetivo": "pila",
+   "dist": [
+    3.8,
+    3.2
+   ],
+   "acciones": [
+    "abrir_capas"
+   ]
+  },
+  {
+   "id": "t24",
+   "dur": 3.0,
+   "frase": "Charging pushes lithium into the anode.",
+   "tipo": "fija",
+   "objetivo": "pila",
+   "dist": 3.0,
+   "acciones": [
+    "iones_carga"
+   ]
+  },
+  {
+   "id": "t25",
+   "dur": 3.0,
+   "frase": "Using your phone lets it flow back.",
+   "tipo": "orbitar",
+   "objetivo": "pila",
+   "dist": 3.0,
+   "angulo": [
+    10,
+    35
+   ],
+   "acciones": [
+    "iones_uso"
+   ]
+  },
+  {
+   "id": "t26",
+   "dur": 3.06,
+   "frase": "More surface means more energy.",
+   "tipo": "acercar",
+   "objetivo": "telefono",
+   "dist": [
+    1.2,
+    0.7
+   ],
+   "altura": 0.35
+  },
+  {
+   "id": "t27",
+   "dur": 4.11,
+   "frase": "paper-thin and folded into a flat stack",
+   "tipo": "alejar",
+   "objetivo": "pila",
+   "dist": [
+    2.6,
+    4.0
+   ]
+  },
+  {
+   "id": "t28",
+   "dur": 3.79,
+   "frase": "the anode and the cathode almost touching",
+   "tipo": "fija",
+   "objetivo": "anodo",
+   "dist": [
+    2.4,
+    2.0
+   ]
+  },
+  {
+   "id": "t29",
+   "dur": 3.2,
+   "frase": "If they ever touch, the energy ... rushes straight across",
+   "tipo": "acercar",
+   "objetivo": "catodo",
+   "dist": [
+    2.6,
+    1.8
+   ],
+   "luz": "roja",
+   "golpes": [
+    2.0
+   ]
+  },
+  {
+   "id": "t30",
+   "dur": 3.18,
+   "frase": "A short circuit.",
+   "tipo": "orbitar",
+   "objetivo": "almohada",
+   "dist": 2.2,
+   "angulo": [
+    -20,
+    10
+   ],
+   "luz": "roja",
+   "golpes": [
+    0.3
+   ]
+  },
+  {
+   "id": "t31",
+   "dur": 4.05,
+   "frase": "between them goes one more layer: the separator",
+   "tipo": "acercar",
+   "objetivo": "separador",
+   "dist": [
+    3.0,
+    2.2
+   ]
+  },
+  {
+   "id": "t32",
+   "dur": 3.0,
+   "frase": "A plastic film full of tiny pores. Lithium slips through",
+   "tipo": "fija",
+   "objetivo": "poro",
+   "dist": [
+    2.2,
+    1.9
+   ],
+   "altura": 0.15
+  },
+  {
+   "id": "t33",
+   "dur": 3.17,
+   "frase": "and the layers can't touch",
+   "tipo": "orbitar",
+   "objetivo": "pila",
+   "dist": 3.2,
+   "angulo": [
+    -30,
+    -5
+   ]
+  },
+  {
+   "id": "t34",
+   "dur": 4.9,
+   "frase": "every bit of thickness ... is room you can't give to energy",
+   "tipo": "fija",
+   "objetivo": "bateria_en_telefono",
+   "dist": 0.5,
+   "altura": 0.35,
+   "acciones": [
+    "abrir_tapa"
+   ]
+  },
+  {
+   "id": "t35",
+   "dur": 3.52,
+   "frase": "So it's thin. About twenty-five microns.",
+   "tipo": "acercar",
+   "objetivo": "pila",
+   "dist": [
+    4.5,
+    3.5
+   ]
+  },
+  {
+   "id": "t36",
+   "dur": 4.98,
+   "frase": "Lay a hair from your head beside it",
+   "tipo": "fija",
+   "objetivo": "pelo",
+   "dist": 3.2,
+   "acciones": [
+    "mostrar_pelo"
+   ]
+  },
+  {
+   "id": "t37",
+   "dur": 4.64,
+   "frase": "what does it take to tear a wall that thin, inside your phone?",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "miedo_contenido"
+  },
+  {
+   "id": "t38",
+   "dur": 3.35,
+   "frase": "A tiny flaw left behind at the factory.",
+   "tipo": "acercar",
+   "objetivo": "pestana_pos",
+   "dist": [
+    3.8,
+    3.0
+   ]
+  },
+  {
+   "id": "t39",
+   "dur": 3.38,
+   "frase": "Damage the phone took long before tonight.",
+   "tipo": "alejar",
+   "objetivo": "almohada",
+   "dist": [
+    1.8,
+    2.8
+   ]
+  },
+  {
+   "id": "t40",
+   "dur": 4.93,
+   "frase": "open a pinhole, a single spot where the anode reaches the cathode",
+   "tipo": "acercar",
+   "objetivo": "poro",
+   "dist": [
+    2.6,
+    2.0
+   ],
+   "altura": 0.15,
+   "acciones": [
+    "poro_chispa"
+   ]
+  },
+  {
+   "id": "t41",
+   "dur": 3.2,
+   "frase": "Current starts to flow through that spot",
+   "tipo": "orbitar",
+   "objetivo": "poro",
+   "dist": 2.0,
+   "altura": 0.15,
+   "angulo": [
+    -20,
+    20
+   ],
+   "luz": "calida"
+  },
+  {
+   "id": "t42",
+   "dur": 3.29,
+   "frase": "the spot under your cheek starts to heat up",
+   "tipo": "acercar",
+   "objetivo": "telefono",
+   "dist": [
+    1.0,
+    0.6
+   ],
+   "altura": 0.35,
+   "angulo": 40,
+   "luz": "calida"
+  },
+  {
+   "id": "t43",
+   "dur": 4.93,
+   "frase": "In lab tests on a single battery cell",
+   "tipo": "alejar",
+   "objetivo": "pila",
+   "dist": [
+    3.0,
+    4.5
+   ]
+  },
+  {
+   "id": "t44",
+   "dur": 3.6,
+   "frase": "Ninety degrees Celsius. Close to boiling.",
+   "tipo": "fija",
+   "objetivo": "pila",
+   "dist": 3.5,
+   "acciones": [
+    "calor_90"
+   ]
+  },
+  {
+   "id": "t45",
+   "dur": 4.61,
+   "frase": "A microscopic protective film on the anode starts to break down.",
+   "tipo": "acercar",
+   "objetivo": "anodo",
+   "dist": [
+    2.4,
+    1.8
+   ],
+   "acciones": [
+    "pelicula_anodo_rompe"
+   ]
+  },
+  {
+   "id": "t46",
+   "dur": 4.77,
+   "frase": "the battery in your phone is warming itself",
+   "tipo": "fija",
+   "objetivo": "bateria_en_telefono",
+   "dist": 0.5,
+   "altura": 0.35,
+   "luz": "calida"
+  },
+  {
+   "id": "t47",
+   "dur": 3.04,
+   "frase": "Can it still be stopped?",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "alerta"
+  },
+  {
+   "id": "t48",
+   "dur": 3.91,
+   "frase": "Here, yes. The heat is still slow enough to leak away.",
+   "tipo": "general",
+   "objetivo": "cuarto",
+   "dist": [
+    5.0,
+    6.0
+   ],
+   "luz": "azul"
+  },
+  {
+   "id": "t49",
+   "dur": 4.02,
+   "frase": "A hundred and ten degrees.",
+   "tipo": "acercar",
+   "objetivo": "pila",
+   "dist": [
+    4.0,
+    3.2
+   ],
+   "acciones": [
+    "calor_110"
+   ]
+  },
+  {
+   "id": "t50",
+   "dur": 3.23,
+   "frase": "The lithium packed into the anode starts reacting",
+   "tipo": "orbitar",
+   "objetivo": "anodo",
+   "dist": 2.0,
+   "angulo": [
+    -15,
+    15
+   ]
+  },
+  {
+   "id": "t51",
+   "dur": 3.33,
+   "frase": "the liquid the layers soak in, the electrolyte",
+   "tipo": "fija",
+   "objetivo": "separador",
+   "dist": [
+    2.4,
+    2.0
+   ],
+   "angulo": -30
+  },
+  {
+   "id": "t52",
+   "dur": 4.58,
+   "frase": "That reaction makes heat, and the heat makes the reaction faster.",
+   "tipo": "acercar",
+   "objetivo": "almohada",
+   "dist": [
+    3.0,
+    2.0
+   ],
+   "angulo": 30,
+   "luz": "roja"
+  },
+  {
+   "id": "t53",
+   "dur": 3.89,
+   "frase": "your battery's soft pouch starts to swell",
+   "tipo": "fija",
+   "objetivo": "bolsa",
+   "dist": 3.5,
+   "acciones": [
+    "hinchar"
+   ]
+  },
+  {
+   "id": "t54",
+   "dur": 3.08,
+   "frase": "Can it still be stopped?",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "miedo"
+  },
+  {
+   "id": "t55",
+   "dur": 3.03,
+   "frase": "Barely. The wall is still standing.",
+   "tipo": "orbitar",
+   "objetivo": "bolsa",
+   "dist": 3.5,
+   "angulo": [
+    15,
+    40
+   ],
+   "luz": "roja",
+   "rayos_x": true
+  },
+  {
+   "id": "t56",
+   "dur": 3.64,
+   "frase": "A hundred and thirty degrees. The separator melts.",
+   "tipo": "fija",
+   "objetivo": "bolsa",
+   "dist": [
+    3.8,
+    3.4
+   ],
+   "acciones": [
+    "calor_130"
+   ]
+  },
+  {
+   "id": "t57",
+   "dur": 3.15,
+   "frase": "Anode touches cathode everywhere at once",
+   "tipo": "acercar",
+   "objetivo": "pila",
+   "dist": [
+    3.6,
+    2.8
+   ],
+   "acciones": [
+    "separador_derrite"
+   ]
+  },
+  {
+   "id": "t58",
+   "dur": 3.45,
+   "frase": "the charge you gave it last night pours out as heat",
+   "tipo": "orbitar",
+   "objetivo": "telefono",
+   "dist": 0.6,
+   "altura": 0.3,
+   "angulo": [
+    -25,
+    10
+   ],
+   "acciones": [
+    "cerrar_tapa",
+    "telefono_calor"
+   ]
+  },
+  {
+   "id": "t59",
+   "dur": 3.05,
+   "frase": "Can it still be stopped?",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "panico"
+  },
+  {
+   "id": "t60",
+   "dur": 3.41,
+   "frase": "The last thing built to keep those layers apart is gone.",
+   "tipo": "fija",
+   "objetivo": "separador",
+   "dist": [
+    2.2,
+    1.8
+   ],
+   "angulo": 20,
+   "luz": "roja"
+  },
+  {
+   "id": "t61",
+   "dur": 4.13,
+   "frase": "Two hundred degrees. As hot as your oven baking bread.",
+   "tipo": "acercar",
+   "objetivo": "pila",
+   "dist": [
+    4.2,
+    3.4
+   ],
+   "acciones": [
+    "calor_200"
+   ]
+  },
+  {
+   "id": "t62",
+   "dur": 3.56,
+   "frase": "Now the cathode itself reacts with the electrolyte",
+   "tipo": "orbitar",
+   "objetivo": "catodo",
+   "dist": 2.2,
+   "angulo": [
+    -20,
+    10
+   ]
+  },
+  {
+   "id": "t63",
+   "dur": 3.49,
+   "frase": "every reaction in the cell feeds heat into the next",
+   "tipo": "general",
+   "objetivo": "cuarto",
+   "dist": [
+    6.0,
+    5.0
+   ],
+   "luz": "roja"
+  },
+  {
+   "id": "t64",
+   "dur": 3.31,
+   "frase": "This is thermal runaway.",
+   "tipo": "acercar",
+   "objetivo": "bolsa",
+   "dist": [
+    5.0,
+    4.0
+   ],
+   "acciones": [
+    "fuga"
+   ],
+   "golpes": [
+    0.4
+   ]
+  },
+  {
+   "id": "t65",
+   "dur": 4.9,
+   "frase": "the temperature climbed more than a hundred degrees every second",
+   "tipo": "orbitar",
+   "objetivo": "bolsa",
+   "dist": 4.0,
+   "angulo": [
+    -30,
+    10
+   ],
+   "acciones": [
+    "fuga"
+   ]
+  },
+  {
+   "id": "t66",
+   "dur": 3.7,
+   "frase": "Faster than you could wake up and reach for it.",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "pavor",
+   "luz": "roja"
+  },
+  {
+   "id": "t67",
+   "dur": 3.1,
+   "frase": "Can it still be stopped?",
+   "tipo": "alejar",
+   "objetivo": "pila",
+   "dist": [
+    3.0,
+    5.0
+   ],
+   "luz": "roja",
+   "acciones": [
+    "fuga"
+   ]
+  },
+  {
+   "id": "t68",
+   "dur": 4.03,
+   "frase": "No. It now heats itself faster than you ... could cool it.",
+   "tipo": "subir",
+   "objetivo": "almohada",
+   "dist": 2.2,
+   "altura": [
+    0.4,
+    1.4
+   ],
+   "luz": "roja",
+   "golpes": [
+    0.6
+   ]
+  },
+  {
+   "id": "t69",
+   "dur": 3.97,
+   "frase": "From the outside, all you see is smoke, sparks, and soot.",
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": 0.6,
+   "altura": 0.3,
+   "acciones": [
+    "telefono_fuga"
+   ]
+  },
+  {
+   "id": "t70",
+   "dur": 4.5,
+   "frase": "In two thousand sixteen, Samsung recalled its new Galaxy Note seven",
+   "tipo": "alejar",
+   "objetivo": "telefono",
+   "dist": [
+    0.7,
+    1.6
+   ],
+   "altura": 0.5,
+   "angulo": [
+    40,
+    60
+   ]
+  },
+  {
+   "id": "t71",
+   "dur": 4.55,
+   "frase": "and handed out replacements",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "esperanza"
+  },
+  {
+   "id": "t72",
+   "dur": 4.95,
+   "frase": "Southwest flight nine forty-four is at the gate in Louisville",
+   "tipo": "acercar",
+   "objetivo": "puerta_cabina",
+   "dist": [
+    4.0,
+    3.0
+   ]
+  },
+  {
+   "id": "t73",
+   "dur": 4.9,
+   "frase": "You are in that cabin, buckled into your seat.",
+   "tipo": "orbitar",
+   "objetivo": "cabina",
+   "dist": 5.0,
+   "altura": 0.5,
+   "angulo": [
+    -15,
+    15
+   ]
+  },
+  {
+   "id": "t74",
+   "dur": 4.59,
+   "frase": "a passenger is carrying one of those replacements",
+   "tipo": "acercar",
+   "objetivo": "asiento_humo",
+   "dist": [
+    1.2,
+    0.7
+   ],
+   "angulo": 80,
+   "altura": 0.6
+  },
+  {
+   "id": "t75",
+   "dur": 3.38,
+   "frase": "Then smoke starts rising from that phone.",
+   "tipo": "fija",
+   "objetivo": "asiento_humo",
+   "dist": 0.7,
+   "angulo": 80,
+   "altura": 0.6,
+   "acciones": [
+    "humo_cabina"
+   ]
+  },
+  {
+   "id": "t76",
+   "dur": 3.62,
+   "frase": "The crew gets everyone off the plane, you included.",
+   "tipo": "alejar",
+   "objetivo": "pasillo",
+   "dist": [
+    2.5,
+    3.5
+   ],
+   "altura": 0.5,
+   "acciones": [
+    "humo_cabina"
+   ]
+  },
+  {
+   "id": "t77",
+   "dur": 3.11,
+   "frase": "Nobody is hurt.",
+   "tipo": "fija",
+   "objetivo": "puerta_cabina",
+   "dist": [
+    3.0,
+    2.7
+   ],
+   "acciones": [
+    "humo_cabina"
+   ]
+  },
+  {
+   "id": "t78",
+   "dur": 3.43,
+   "frase": "At the gate, you have a door to walk out of. In the air, you don't.",
+   "tipo": "subir",
+   "objetivo": "cabina",
+   "dist": 5.0,
+   "altura": [
+    0.3,
+    0.9
+   ],
+   "acciones": [
+    "humo_cabina"
+   ]
+  },
+  {
+   "id": "t79",
+   "dur": 3.07,
+   "frase": "By mid-October, there were ninety-six reports",
+   "tipo": "acercar",
+   "objetivo": "asiento_humo",
+   "dist": [
+    0.85,
+    0.7
+   ],
+   "angulo": 80,
+   "altura": 0.6,
+   "acciones": [
+    "humo_cabina"
+   ]
+  },
+  {
+   "id": "t80",
+   "dur": 3.3,
+   "frase": "of these batteries overheating in the U S.",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "seco"
+  },
+  {
+   "id": "t81",
+   "dur": 3.77,
+   "frase": "From October fifteenth, the phone was banned from U S flights.",
+   "tipo": "fija",
+   "objetivo": "pasillo",
+   "dist": [
+    3.0,
+    2.6
+   ]
+  },
+  {
+   "id": "t82",
+   "dur": 4.25,
+   "frase": "Not in your bag. Not in your pocket. Not in your checked luggage.",
+   "tipo": "alejar",
+   "objetivo": "cabina",
+   "dist": [
+    3.5,
+    6.0
+   ],
+   "altura": 0.4,
+   "golpes": [
+    0.3,
+    1.5,
+    2.7
+   ]
+  },
+  {
+   "id": "t83",
+   "dur": 3.7,
+   "frase": "Months later, Samsung explained what had gone wrong.",
+   "tipo": "acercar",
+   "objetivo": "bolsa",
+   "dist": [
+    5.0,
+    4.0
+   ]
+  },
+  {
+   "id": "t84",
+   "dur": 3.08,
+   "frase": "There were two different battery flaws.",
+   "tipo": "orbitar",
+   "objetivo": "pila",
+   "dist": 3.5,
+   "angulo": [
+    -10,
+    25
+   ],
+   "luz": "azul",
+   "rayos_x": true
+  },
+  {
+   "id": "t85",
+   "dur": 4.26,
+   "frase": "In the replacements, the flaw was in the welding inside the battery.",
+   "tipo": "acercar",
+   "objetivo": "pestana_neg",
+   "dist": [
+    3.8,
+    3.0
+   ],
+   "luz": "azul"
+  },
+  {
+   "id": "t86",
+   "dur": 4.94,
+   "frase": "the case was simply too small for the layers packed inside it",
+   "tipo": "subir",
+   "objetivo": "bolsa",
+   "dist": 3.8,
+   "altura": [
+    0.3,
+    0.9
+   ],
+   "luz": "azul"
+  },
+  {
+   "id": "t87",
+   "dur": 3.2,
+   "frase": "With no room to spare, the layers were pressed",
+   "tipo": "fija",
+   "objetivo": "pila",
+   "dist": [
+    3.0,
+    2.6
+   ]
+  },
+  {
+   "id": "t88",
+   "dur": 3.07,
+   "frase": "in some phones, anode met cathode",
+   "tipo": "alejar",
+   "objetivo": "catodo",
+   "dist": [
+    1.8,
+    2.6
+   ],
+   "luz": "roja"
+  },
+  {
+   "id": "t89",
+   "dur": 3.58,
+   "frase": "Too much energy, squeezed into too little space.",
+   "tipo": "desde_arriba",
+   "objetivo": "pantalla",
+   "dist": 0.1,
+   "altura": 0.5
+  },
+  {
+   "id": "t90",
+   "dur": 4.72,
+   "frase": "The very first problem every phone maker has, pushed a step too far.",
+   "tipo": "orbitar",
+   "objetivo": "telefono",
+   "dist": 1.0,
+   "altura": 0.4,
+   "angulo": [
+    30,
+    -10
+   ],
+   "luz": "azul"
+  },
+  {
+   "id": "t91",
+   "dur": 3.72,
+   "frase": "Almost every night, the thin wall in your phone wins.",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "confianza",
+   "acciones": [
+    "telefono_sano"
+   ]
+  },
+  {
+   "id": "t92",
+   "dur": 5.02,
+   "frase": "If you'd like to see inside the next machine ... subscribe.",
+   "tipo": "alejar",
+   "objetivo": "cuarto",
+   "dist": [
+    4.0,
+    6.5
+   ]
+  }
+ ]
+}
