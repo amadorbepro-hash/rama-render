@@ -922,7 +922,7 @@ def _invisible(o):
 def _funde(col, N, rnd):
     """La misma pared de poros, en malla propia: los poros se abren hasta dejar hilos, la pared cede y escurre."""
     mc = Calor("m_membrana_f", (0.012, 0.016, 0.03), 0.0, 0.5, az=1.5, na=0.8, bl=0.6, c_na=(1.0, 0.27, 0.02), c_bl=(1.0, 0.55, 0.22), eje="y", ancho=1.5, nitido=True)
-    HY, HZ, n = 0.30, 0.125, 16
+    HY, HZ, n = 0.30, 0.125, 24
     b = bmesh.new()
     abre = {}
     for i in range(9):
@@ -1011,7 +1011,7 @@ def _mem_ctx(sc, col, N, fase):
     for z in (-0.05, 0.235, 0.47, 0.705, 0.94, 1.175, 1.45):
         for y in (-2.4, -1.8, -1.2, -0.6, 0.0, 0.6, 1.2, 1.8, 2.4):
             pb = bmesh.new()
-            bt._bm_cil(pb, (0, 0, 0), 0.10, 0.6, eje="X", lados=16)
+            bt._bm_cil(pb, (0, 0, 0), 0.10, 0.6, eje="X", lados=40)
             po = bt._objeto(f"poro_{len(poros)}", col, pb, [mc.m])
             po.parent = mem
             po.location = (0, y, z - 0.55)

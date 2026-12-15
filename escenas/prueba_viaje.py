@@ -154,7 +154,7 @@ def t27(sc, col, N):
         x_fin = rnd.uniform(-2.4, 2.8)
         x_ini = x_fin - rnd.uniform(5.0, 7.0)
         for k, (rr, dx) in enumerate(((0.16, 0.0), (0.11, -0.45), (0.07, -0.85), (0.04, -1.2))):   # cabeza y estela
-            o = bm.esfera(f"li_{i}_{k}", col, rr, M["li"], (14, 8) if k == 0 else (8, 5))
+            o = bm.esfera(f"li_{i}_{k}", col, rr, M["li"], (36, 20) if k == 0 else (16, 10))
             o.location = (x_ini + dx, y, z + 0.9)
             o.keyframe_insert("location", frame=1)
             o.location = (x_ini + 1.2 + dx, y, z)
@@ -216,7 +216,7 @@ def t28(sc, col, N):
     huecos = bmesh.new()
     for z in (-0.05, 0.235, 0.47, 0.705, 0.94, 1.175, 1.45):
         for y in (-2.4, -1.8, -1.2, -0.6, 0.0, 0.6, 1.2, 1.8, 2.4):
-            bt._bm_cil(huecos, (-1.0, y, z), 0.10, 0.6, eje="X", lados=16)
+            bt._bm_cil(huecos, (-1.0, y, z), 0.10, 0.6, eje="X", lados=40)
     hobj = bt._objeto("poros", col, huecos, [M["sep"]])
     hobj.hide_render = True
     hobj.hide_viewport = True
@@ -239,7 +239,7 @@ def t28(sc, col, N):
         gap = rnd.randrange(3)
         z = zs[gap] + 0.235
         y = rnd.choice((-2.2, -1.1, 0.0, 1.1, 2.2))
-        o = bm.esfera(f"li_{i}", col, 0.085, M["li"], (14, 8))
+        o = bm.esfera(f"li_{i}", col, 0.085, M["li"], (28, 16))
         t0 = 1 + (i % 10) * N * 0.045 + rnd.uniform(0, 3)
         xs = rnd.uniform(-4.4, -2.2)
         for f, x in ((1, xs), (round(t0 + 6), xs + 0.2), (round(t0 + N * 0.45), -0.2), (round(t0 + N * 0.7), 0.6 + rnd.uniform(0.2, 2.4))):
@@ -437,17 +437,21 @@ def t31(sc, col, N):
                 r = rnd.choice((0.004, 0.005, 0.007, 0.010)) * rnd.uniform(0.7, 1.2)
                 sx, sz = r * rnd.uniform(0.8, 1.6), r * rnd.uniform(0.7, 1.3)
                 base = len(vs)
-                cy = Y0 - 0.001
-                j = lambda: rnd.uniform(-0.25, 0.25)  # noqa: E731
-                vs += [(x + sx * (1 + j()), cy, zz + r * 0.1 * j()), (x - sx * (1 + j()), cy, zz + r * 0.1 * j()),
-                       (x + sx * 0.1 * j(), cy, zz + sz * (1 + j())), (x + sx * 0.1 * j(), cy, zz - sz * (1 + j())),
-                       (x + sx * 0.2 * j(), cy - r * rnd.uniform(0.15, 0.4), zz + sz * 0.2 * j())]
-                fs += [(base + 0, base + 2, base + 4), (base + 2, base + 1, base + 4), (base + 1, base + 3, base + 4), (base + 3, base + 0, base + 4)]
+                cy, al, gi = Y0 - 0.001, r * rnd.uniform(0.25, 0.55), rnd.uniform(0, math.tau)
+                rad = [rnd.uniform(0.75, 1.2) for _q in range(6)]
+                for esc, alt in ((1.0, 0.0), (0.68, 0.72)):   # grano redondeado (dos anillos y punta roma), no pirámide
+                    for q in range(6):
+                        an = gi + math.tau * q / 6
+                        vs.append((x + sx * esc * rad[q] * math.cos(an), cy - al * alt, zz + sz * esc * rad[q] * math.sin(an)))
+                vs.append((x, cy - al, zz))
+                for q in range(6):
+                    w = (q + 1) % 6
+                    fs.append((base + q, base + w, base + 6 + w, base + 6 + q))
+                    fs.append((base + 6 + q, base + 6 + w, base + 12))
         me = bpy.data.meshes.new(f"granos{idx}_{tipo}")
         me.from_pydata(vs, [], fs)
         me.materials.append(gm)
-        for pl in me.polygons:
-            pl.use_smooth = False
+        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
         go = bpy.data.objects.new(f"granos{idx}_{tipo}", me)
         col.objects.link(go)
     # polvillo azul y cian dentro de la rendija central (energía en movimiento)

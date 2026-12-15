@@ -54,6 +54,21 @@ def _sep():
     return m
 
 
+def _litio():
+    """Esfera de litio con volumen: borde luminoso y centro azul profundo (con emisión pareja, de cerca era un disco plano)."""
+    m = bt._emisivo("m_li", (0.03, 0.22, 1.0), 4.5)
+    nt = m.node_tree
+    em = next(n for n in nt.nodes if n.type == "EMISSION")
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.45
+    ma = nt.nodes.new("ShaderNodeMath")
+    ma.operation = "MULTIPLY_ADD"
+    ma.inputs[1].default_value, ma.inputs[2].default_value = 4.2, 0.7
+    nt.links.new(lw.outputs["Facing"], ma.inputs[0])
+    nt.links.new(ma.outputs[0], em.inputs["Strength"])
+    return m
+
+
 def mats():
     """Los materiales del viaje, creados una vez por escena."""
     return {
@@ -63,7 +78,7 @@ def mats():
         "negro": mat("m_negro", (0.008, 0.008, 0.012), 0.35, 0.50, bump=(500, 0.6)),
         "plata": mat("m_plata", (0.86, 0.88, 0.92), 1.0, 0.20, bump=(40, 0.03)),
         "sep": _sep(),
-        "li": bt._emisivo("m_li", (0.03, 0.22, 1.0), 4.5),
+        "li": _litio(),
         "e": bt._emisivo("m_e", (0.05, 0.85, 1.0), 14.0),
         "carbono": mat("m_carbono", (0.020, 0.026, 0.042), 0.9, 0.30),
         "enlace": mat("m_enlace", (0.30, 0.34, 0.42), 1.0, 0.30),

@@ -69,7 +69,7 @@ def _preparar():
 @app.function(image=imagen, gpu="T4", volumes={"/datos": datos}, timeout=4 * 3600,
               max_containers=10, cpu=4, memory=16384)
 def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, perfil: str = "base",
-               escena: str = "camion_30s", rangos: str = ""):
+               escena: str = "camion_30s", rangos: str = "", limite: int = 0):
     """Un contenedor, UNA armada de la escena y uno o varios rangos de cuadros ("a-b c-d"; vacío = inicio-fin).
     Devuelve las piezas (un mp4 por rango). Con la ficha, desde_ficha arma solo las zonas que miran esos cuadros."""
     t0 = time.time()
@@ -92,13 +92,24 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
            "--muestras", str(muestras), "--motor", motor, "--fps", str(fps), "--perfil", perfil, *extra,
            "--escena", escena,
            "--salida", str(out / "frames"), "--tiempos", str(out / "tiempos.json")]
-    p = subprocess.run(cmd, capture_output=True, text=True)
-    log = (p.stdout + p.stderr)[-6000:]
+    # Con tope de tiempo, Blender se detiene 120 s antes del corte de Modal: los rangos ya terminados se codifican y se
+    # entregan (si Modal corta el contenedor se paga todo y no queda nada).
+    cortado = False
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True,
+                           timeout=max(60, limite - 120 - (time.time() - t0)) if limite and len(lista) > 1 else None)
+        log = (p.stdout + p.stderr)[-6000:]
+    except subprocess.TimeoutExpired as e:
+        cortado, p = True, None
+        log = (e.stdout or b"").decode(errors="replace")[-6000:] + " | CORTADO por el tope de tiempo"
+    listo = lambda a, b: (out / "frames" / f"f_{b:04d}.png").exists() and (len(lista) == 1 or (out / f"tiempos_{a}-{b}.json").exists())  # noqa: E731
     # Varios rangos en un solo Blender: en la PC (512 MB de VRAM) el 2o render del mismo proceso se cae.
     # Si pasa aqui, los rangos que falten se rehacen cada uno en su propio proceso (cuesta otra armada solo en ese caso).
     if len(lista) > 1:
-        for a, b in lista:
-            if not ((out / "frames" / f"f_{b:04d}.png").exists() and (out / f"tiempos_{a}-{b}.json").exists()):
+        for a, b in ([] if cortado else lista):
+            if limite and time.time() - t0 > limite * 0.6:
+                break   # sin tiempo para otra armada: se entrega lo que haya
+            if not listo(a, b):
                 otra = list(cmd)
                 otra[otra.index("--inicio") + 1], otra[otra.index("--fin") + 1] = str(a), str(b)
                 otra[otra.index("--rangos") + 1] = f"{a}-{b}"
@@ -108,8 +119,10 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
     elif p.returncode != 0:
         return dict(ok=False, inicio=inicio, fin=fin, gpu=smi, log=log,
                     segundos_contenedor=time.time() - t0)
-    faltan = [(a, b) for a, b in lista if not (out / "frames" / f"f_{b:04d}.png").exists()]
-    if faltan:
+    faltan = [(a, b) for a, b in lista if not listo(a, b)]
+    lista = [x for x in lista if x not in faltan]
+    varios = len(lista) + len(faltan) > 1
+    if not lista:
         return dict(ok=False, inicio=inicio, fin=fin, gpu=smi, log=log + f" | faltan rangos {faltan}",
                     segundos_contenedor=time.time() - t0)
 
@@ -130,6 +143,9 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
             malos = [int(m) for m in malos]
             if not malos:
                 break
+            if limite and time.time() - t0 > limite * 0.6:
+                log += f" | fallados sin rehacer (sin tiempo): {malos}"
+                break
             for m in malos:
                 otra = list(cmd)
                 otra[otra.index("--inicio") + 1] = otra[otra.index("--fin") + 1] = str(m)
@@ -138,10 +154,10 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
                 subprocess.run(otra, capture_output=True, text=True)
             rehechos += malos
             codificar(a, b)
-        tj = out / ("tiempos.json" if len(lista) == 1 else f"tiempos_{a}-{b}.json")
+        tj = out / (f"tiempos_{a}-{b}.json" if varios else "tiempos.json")
         piezas.append(dict(inicio=a, fin=b, tiempos=json.loads(tj.read_text()), mp4=(out / f"trozo_{a}.mp4").read_bytes()))
     log += f" | Cuadros rehechos: {rehechos}"
-    return dict(ok=True, inicio=inicio, fin=fin, gpu=smi, log=log, rehechos=rehechos, piezas=piezas,
+    return dict(ok=True, inicio=inicio, fin=fin, gpu=smi, log=log, rehechos=rehechos, piezas=piezas, faltan=faltan,
                 segundos_contenedor=time.time() - t0)
 
 
@@ -198,7 +214,7 @@ def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: s
     if limite:
         print(f"Tope de gasto: cada contenedor se corta a los {limite} s")
     t0 = time.time()
-    resultados = list(f.starmap([(a, b, motor, muestras, fps, perfil, escena, grupos[i] if grupos else "")
+    resultados = list(f.starmap([(a, b, motor, muestras, fps, perfil, escena, grupos[i] if grupos else "", limite or 0)
                                  for i, (a, b) in enumerate(tramos)], return_exceptions=True))
     pared = time.time() - t0
 
@@ -218,6 +234,8 @@ def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: s
             fallas.append(f"tramo {tramos[i]} falló (ver {d}/render.log)")
             n_pieza += 1
             continue
+        if r.get("faltan"):
+            fallas.append(f"faltan por tope de tiempo: {r['faltan']}")
         for k, pz in enumerate(r["piezas"]):   # un mp4 por rango; todos conservan su inicio en tiempos.json
             if k:
                 n_pieza += 1
