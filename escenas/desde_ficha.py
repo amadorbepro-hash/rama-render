@@ -141,16 +141,43 @@ def _camara(toma, f0, f1, objetivo):
 
     datos = bpy.data.cameras.new("cam_" + toma["id"])
     datos.lens = tipo["lente"]
-    datos.clip_start = 0.03
+    datos.clip_start = toma.get("clip", 0.03)
     datos.clip_end = 200
-    datos.dof.use_dof = toma.get("tipo") == "cara"
+    # "fstop" en la toma: fondo borroso enfocado en el objetivo (tomas de cerca con lente larga, video 03)
+    datos.dof.use_dof = toma.get("tipo") == "cara" or "fstop" in toma
     datos.dof.focus_object = objetivo
-    datos.dof.aperture_fstop = 2.8
+    datos.dof.aperture_fstop = toma.get("fstop", 2.8)
     cam = bpy.data.objects.new("cam_" + toma["id"], datos)
     bpy.context.scene.collection.objects.link(cam)
     cam.parent = tripode
     _temblor(cam, toma.get("golpes", []), f0, toma.get("inclinar", 0.0))
     return cam
+
+
+def _focos(toma, f0, f1, cam, objetivo):
+    """Luz extra solo durante la toma (ficha: "foco": {"w", "color", "pos", "rel": "cam"|"obj", "tipo", "radio"} o lista).
+    rel "cam": pos en ejes de la cámara (x derecha, y arriba, z hacia atrás); rel "obj": desplazamiento desde el objetivo."""
+    fo = toma["foco"]
+    for j, f in enumerate(fo if isinstance(fo, list) else [fo]):
+        ld = bpy.data.lights.new(f"foco_{toma['id']}_{j}", f.get("tipo", "POINT"))
+        ld.color = f.get("color", (1, 1, 1))
+        ld.shadow_soft_size = f.get("radio", 0.3)
+        if ld.type == "SPOT":
+            ld.spot_size = math.radians(f.get("cono", 70))
+            ld.spot_blend = 0.6
+        ob = bpy.data.objects.new(ld.name, ld)
+        bpy.context.scene.collection.objects.link(ob)
+        pos = Vector(f.get("pos", (0, 0, 0)))
+        if f.get("rel", "cam") == "cam":
+            ob.parent = cam
+            ob.location = pos
+        else:
+            ob.location = objetivo.matrix_world.translation + pos
+        w = f.get("w", 100)
+        for cuadro, v in ((max(1, f0 - 1), 0.0), (f0, w), (f1, w), (f1 + 1, 0.0)):
+            ld.energy = v
+            ld.keyframe_insert("energy", frame=cuadro)
+        _constantes(ld)
 
 
 def _preparar_rayos(col, resaltar):
@@ -247,6 +274,9 @@ def _config_por_toma(sc, tramos):
             lista.append(_aplicar_config)
 
 
+RANGOS = None   # [(inicio, fin)] de los cuadros que este trabajo renderiza; None = la ficha entera (lo fija render_camion_30s)
+
+
 def armar(assets, ficha=None):
     """Espera una escena vacía. Devuelve la escena lista para renderizar, con un marcador por toma."""
     ficha = ficha or leer(FICHA)
@@ -255,7 +285,16 @@ def armar(assets, ficha=None):
     sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in motores else "BLENDER_EEVEE"
     sc.render.fps = FPS
     sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
+    import time as _t
+    t_ini = _t.perf_counter()
+    tiempos = {}
+
+    def _marca(etapa):
+        tiempos[etapa] = tiempos.get(etapa, 0.0) + _t.perf_counter() - _marca.t
+        _marca.t = _t.perf_counter()
+    _marca.t = t_ini
     luces = _estudio(sc)
+    _marca("estudio")
 
     col = bpy.data.collections.new("sujeto")
     sc.collection.children.link(col)
@@ -265,6 +304,17 @@ def armar(assets, ficha=None):
         if ficha.get("config"):  # ajustes de la máquina (CONFIG de su módulo), p. ej. {"estilo": "real"}
             modulo.CONFIG.update(ficha["config"])
         maquina.update(modulo.construir(assets, col))
+    _marca("cuarto_y_telefono")
+    for extra in ficha.get("maquinas_extra", []):  # módulos que solo suman anclas y acciones (p. ej. bateria_viaje)
+        m2 = importlib.import_module("maquinas." + extra).construir(assets, col)
+        maquina["anclas"].update(m2["anclas"])
+        maquina["acciones"].update(m2["acciones"])
+        maquina["resaltar"] = list(maquina["resaltar"]) + list(m2["resaltar"])
+        if m2.get("calor"):
+            maquina["calor"] = m2["calor"]
+        for k, v in m2.get("zonas", {}).items():   # a qué zona pertenece cada ancla y cada acción (para armar solo las usadas)
+            maquina.setdefault("zonas", {}).setdefault(k, {}).update(v)
+        _marca("modulo_" + extra)
 
     anclas = {"centro": _empty("ancla_centro", (0, 0, 1.0))}
     for nombre, valor in maquina["anclas"].items():
@@ -284,6 +334,7 @@ def armar(assets, ficha=None):
         anclas["cabeza"] = cabeza
         anclas["personaje"] = _empty("ancla_personaje", Vector(p.get("pos", (0, 0, 0))) + Vector((0, 0, 0.95)))
 
+    _marca("personaje")
     rayos = []
     if any(t.get("rayos_x") for t in ficha["tomas"]):
         rayos = _preparar_rayos(col, maquina["resaltar"])
@@ -291,6 +342,11 @@ def armar(assets, ficha=None):
     bpy.context.view_layer.update()
     tramos = cuadros_de_tomas(ficha, FPS)
     cara_anterior = None
+    calores = []
+    zonas = maquina.get("zonas", {"ancla": {}, "accion": {}})
+    en_trabajo = lambda f0, f1: RANGOS is None or any(f0 <= b and f1 >= a_ for a_, b in RANGOS)  # noqa: E731
+    pedidas = {zonas["ancla"][t.get("objetivo")] for t, f0, f1 in tramos
+               if "video" not in t and en_trabajo(f0, f1) and t.get("objetivo") in zonas["ancla"]}
     for toma, f0, f1 in tramos:
         for o in rayos:
             o["rayos"] = 1.0 if toma.get("rayos_x") else 0.0
@@ -303,13 +359,32 @@ def armar(assets, ficha=None):
         objetivo = toma.get("objetivo", "centro")
         if objetivo not in anclas:
             raise KeyError(f"toma {toma['id']}: no existe el objetivo '{objetivo}'. Hay: {sorted(anclas)}")
+        from maquinas import contexto
+
+        contexto.TOMA = toma   # las acciones leen de aquí parámetros de la toma (calor_nivel, mota)
+        if (toma.get("calor_nivel") and "telefono_calor" in maquina["acciones"] and "telefono_calor" not in toma.get("acciones", [])
+                and objetivo in ("telefono", "mesa")):   # solo el teléfono con calor (antes de las otras acciones: estas mandan)
+            maquina["acciones"]["telefono_calor"](f0, f1)
+        if maquina.get("al_toma"):   # decorado de la toma (p. ej. "sobre": "almohada")
+            maquina["al_toma"](toma, f0)
+        activa = en_trabajo(f0, f1)
         for accion in toma.get("acciones", []):  # primero las acciones: la cámara mira donde quedan las piezas
             if accion not in maquina["acciones"]:
                 raise KeyError(f"toma {toma['id']}: no existe la acción '{accion}'. "
                                f"Hay: {sorted(maquina['acciones'])}")
+            if not activa and zonas["accion"].get(accion) not in pedidas | {None}:
+                continue   # toma de otro trabajo cuya zona (micro o macro) este trabajo no mira: no se arma
+            _marca("otros")
             maquina["acciones"][accion](f0, f1)
+            _marca("accion_" + accion.split("_")[0])
+        if not activa:
+            continue
+        if toma.get("calor_nivel") and maquina.get("calor") and objetivo.startswith("micro_"):  # calor sobre la zona que mira la toma (bateria_viaje)
+            calores.append((toma, f0, f1))   # después del bucle: la zona la construye otra toma, que puede venir más tarde
         marca = sc.timeline_markers.new(toma["id"], frame=f0)
         marca.camera = _camara(toma, f0, f1, anclas[objetivo])
+        if toma.get("foco"):
+            _focos(toma, f0, f1, marca.camera, anclas[objetivo])
         if rig and "cara" in toma:
             import personaje
 
@@ -317,6 +392,10 @@ def armar(assets, ficha=None):
                 personaje.cara(rig, cara_anterior, cuadro=f0 - 1)
             personaje.cara(rig, toma["cara"], cuadro=f0)
             cara_anterior = toma["cara"]
+    for toma, f0, f1 in calores:
+        contexto.TOMA = toma
+        maquina["calor"](toma, f0, f1)
+    _marca("calor")
     _config_por_toma(sc, tramos)
     sc.frame_set(1)
     for o in rayos:
@@ -324,6 +403,8 @@ def armar(assets, ficha=None):
     for luz in luces:
         _constantes(luz.data)
     sc.frame_start, sc.frame_end = 1, tramos[-1][2]
+    _marca("cierre")
+    print("[armado] " + ", ".join(f"{k} {v:.1f} s" for k, v in tiempos.items()) + f"; total {_t.perf_counter() - t_ini:.1f} s", flush=True)
     camaras = [m for m in sc.timeline_markers if m.camera]
     if camaras:
         sc.camera = min(camaras, key=lambda m: m.frame).camera

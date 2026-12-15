@@ -133,8 +133,9 @@ def args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser()
     p.add_argument("--assets", required=True)
-    p.add_argument("--inicio", type=int, required=True)
-    p.add_argument("--fin", type=int, required=True)
+    p.add_argument("--inicio", type=int, default=0)
+    p.add_argument("--fin", type=int, default=0)
+    p.add_argument("--rangos", default="", help='varios rangos en una sola armada de la escena: "a-b c-d" (reemplaza a --inicio/--fin)')
     p.add_argument("--salida", default="out/frames")
     p.add_argument("--tiempos", default="out/tiempos.json")
     p.add_argument("--muestras", type=int, default=16)
@@ -196,6 +197,9 @@ def main():
     else:
         escena = importlib.import_module(a.escena)
     escena.FPS = a.fps  # todas las llaves y cortes se calculan en segundos con s()
+    rangos = [tuple(int(x) for x in r.split("-")) for r in a.rangos.split()] or [(a.inicio, a.fin)]
+    if hasattr(escena, "RANGOS") and a.escena.startswith("ficha:"):
+        escena.RANGOS = rangos   # desde_ficha arma solo lo que usan las tomas de estos cuadros
     sc = escena.armar(os.path.abspath(a.assets))
     r = sc.render
     sc.eevee.taa_render_samples = a.muestras
@@ -206,12 +210,16 @@ def main():
     r.image_settings.color_mode = "RGB"
     r.image_settings.compression = 15
     r.filepath = os.path.join(os.path.abspath(a.salida), "f_####")
-    sc.frame_start, sc.frame_end = a.inicio, a.fin
-    # La cámara activa la eligen los marcadores; poner la correcta para el primer cuadro.
     marcas = sorted((m for m in sc.timeline_markers if m.camera), key=lambda m: m.frame)
-    previas = [m for m in marcas if m.frame <= a.inicio]
-    if previas:
-        sc.camera = previas[-1].camera
+    muestras_toma = {}   # "muestras" de la toma en la ficha: se aplican cuadro a cuadro
+    if a.escena.startswith("ficha:") and a.motor == "eevee":
+        ficha = escena.leer(escena.FICHA)
+        for toma, f0, f1 in escena.cuadros_de_tomas(ficha, a.fps):
+            if toma.get("muestras"):
+                muestras_toma.update({f: int(toma["muestras"]) for f in range(f0, f1 + 1)})
+    if muestras_toma:
+        bpy.app.handlers.render_pre.append(
+            lambda scn, *_: setattr(scn.eevee, "taa_render_samples", muestras_toma.get(scn.frame_current, a.muestras)))
     preparacion = time.perf_counter() - t0
     print(f"Escena lista en {preparacion:.1f} s; motor {r.engine}; dispositivo {dispositivo}", flush=True)
 
@@ -225,18 +233,31 @@ def main():
 
     bpy.app.handlers.render_write.append(escrito)
     t1 = time.perf_counter()
-    bpy.ops.render.render(animation=True)
+    for ini, fin in rangos:   # un solo armado de la escena para todos los rangos del trabajo
+        sc.frame_start, sc.frame_end = ini, fin
+        previas = [m for m in marcas if m.frame <= ini]   # la cámara activa la eligen los marcadores
+        if previas:
+            sc.camera = previas[-1].camera
+        tiempos_antes = len(tiempos)
+        bpy.ops.render.render(animation=True)
+        if len(rangos) > 1:   # un tiempos por rango, para que cada trozo conserve su inicio y su fin
+            base, ext = os.path.splitext(os.path.abspath(a.tiempos))
+            os.makedirs(os.path.dirname(base), exist_ok=True)
+            with open(f"{base}_{ini}-{fin}{ext}", "w") as fh:
+                json.dump(dict(motor=a.motor, perfil=a.perfil, muestras=a.muestras, fps=a.fps, dispositivo=dispositivo, inicio=ini, fin=fin,
+                               cuadros=len(tiempos) - tiempos_antes, por_cuadro_s=tiempos[tiempos_antes:], preparacion_s=preparacion,
+                               version_blender=bpy.app.version_string), fh, indent=1)
     total = time.perf_counter() - t1
     if a.motor == "eevee":  # el contexto de GPU ya existe después del primer cuadro
         dispositivo = _motor(sc, a)
         print(f"EEVEE corrió en: {dispositivo}", flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(a.tiempos)), exist_ok=True)
     with open(a.tiempos, "w") as fh:
-        json.dump(dict(motor=a.motor, perfil=a.perfil, muestras=a.muestras, fps=a.fps, dispositivo=dispositivo, inicio=a.inicio, fin=a.fin, cuadros=len(tiempos),
+        json.dump(dict(motor=a.motor, perfil=a.perfil, muestras=a.muestras, fps=a.fps, dispositivo=dispositivo, inicio=rangos[0][0], fin=rangos[-1][1], cuadros=len(tiempos),
                        preparacion_s=preparacion, render_total_s=total, por_cuadro_s=tiempos,
                        version_blender=bpy.app.version_string), fh, indent=1)
     print(f"Render: {len(tiempos)} cuadros en {total:.1f} s", flush=True)
-    if len(tiempos) != a.fin - a.inicio + 1:
+    if len(tiempos) != sum(b - a_ + 1 for a_, b in rangos):
         raise RuntimeError("Faltan cuadros")
 
 

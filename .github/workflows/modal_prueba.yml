@@ -31,7 +31,7 @@ on:
         required: false
         default: '24'
       cuadros:
-        description: 'Modo rangos: cuadros a renderizar, ej. 46-63 100-180'
+        description: 'Modo rangos: cuadros a renderizar, ej. 46-63 100-180. Con "/" cada grupo es UN contenedor que arma la escena una vez: 46-63 100-180 / 300-400 (ver scripts/trabajos_por_lugar.py)'
         required: false
         default: ''
       trozos:

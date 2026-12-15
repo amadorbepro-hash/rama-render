@@ -69,7 +69,9 @@ def _preparar():
 @app.function(image=imagen, gpu="T4", volumes={"/datos": datos}, timeout=4 * 3600,
               max_containers=10, cpu=4, memory=16384)
 def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, perfil: str = "base",
-               escena: str = "camion_30s"):
+               escena: str = "camion_30s", rangos: str = ""):
+    """Un contenedor, UNA armada de la escena y uno o varios rangos de cuadros ("a-b c-d"; vacío = inicio-fin).
+    Devuelve las piezas (un mp4 por rango). Con la ficha, desde_ficha arma solo las zonas que miran esos cuadros."""
     t0 = time.time()
     _preparar()
     smi = subprocess.run(["nvidia-smi", "--query-gpu=name,driver_version,memory.total",
@@ -81,45 +83,65 @@ def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, 
     perfil, *opciones = perfil.split("@")
     backend = [] if "vulkan" in opciones else ["--gpu-backend", "opengl"]
     extra = ["--hilos-shader", "1"] if "hilo1" in opciones else []
+    lista = [tuple(int(x) for x in r.split("-")) for r in rangos.split()] if rangos else [(inicio, fin)]
+    inicio, fin = lista[0][0], lista[-1][1]
     cmd = ["/opt/blender/blender", "-b", *backend, "--python-exit-code", "1",
            "-P", "/root/escenas/render_camion_30s.py", "--",
            "--assets", "/root/assets", "--inicio", str(inicio), "--fin", str(fin),
+           "--rangos", " ".join(f"{a}-{b}" for a, b in lista),
            "--muestras", str(muestras), "--motor", motor, "--fps", str(fps), "--perfil", perfil, *extra,
            "--escena", escena,
            "--salida", str(out / "frames"), "--tiempos", str(out / "tiempos.json")]
     p = subprocess.run(cmd, capture_output=True, text=True)
     log = (p.stdout + p.stderr)[-6000:]
-    if p.returncode != 0:
+    # Varios rangos en un solo Blender: en la PC (512 MB de VRAM) el 2o render del mismo proceso se cae.
+    # Si pasa aqui, los rangos que falten se rehacen cada uno en su propio proceso (cuesta otra armada solo en ese caso).
+    if len(lista) > 1:
+        for a, b in lista:
+            if not ((out / "frames" / f"f_{b:04d}.png").exists() and (out / f"tiempos_{a}-{b}.json").exists()):
+                otra = list(cmd)
+                otra[otra.index("--inicio") + 1], otra[otra.index("--fin") + 1] = str(a), str(b)
+                otra[otra.index("--rangos") + 1] = f"{a}-{b}"
+                otra[otra.index("--tiempos") + 1] = str(out / f"tiempos_{a}-{b}.json")
+                q = subprocess.run(otra, capture_output=True, text=True)
+                log += f" | rango {a}-{b} rehecho aparte (rc={q.returncode})"
+    elif p.returncode != 0:
         return dict(ok=False, inicio=inicio, fin=fin, gpu=smi, log=log,
                     segundos_contenedor=time.time() - t0)
+    faltan = [(a, b) for a, b in lista if not (out / "frames" / f"f_{b:04d}.png").exists()]
+    if faltan:
+        return dict(ok=False, inicio=inicio, fin=fin, gpu=smi, log=log + f" | faltan rangos {faltan}",
+                    segundos_contenedor=time.time() - t0)
 
-    def codificar():
+    def codificar(a, b):
         subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(fps),
-                        "-start_number", str(inicio), "-i", str(out / "frames" / "f_%04d.png"),
-                        "-frames:v", str(fin - inicio + 1), "-c:v", "libx264", "-preset", "medium",
+                        "-start_number", str(a), "-i", str(out / "frames" / "f_%04d.png"),
+                        "-frames:v", str(b - a + 1), "-c:v", "libx264", "-preset", "medium",
                         "-crf", "18", "-pix_fmt", "yuv420p", "-g", "60",
-                        "-video_track_timescale", "15360", str(out / "trozo.mp4")], check=True)
+                        "-video_track_timescale", "15360", str(out / f"trozo_{a}.mp4")], check=True)
 
-    codificar()
-    # Cuadros fallados al azar en la GPU (fondo en vez del camión): detectarlos y rehacerlos.
-    rehechos = []
-    for _ in range(2):
-        malos = subprocess.run(["python3", "/root/scripts/detectar_fallas.py", str(out / "trozo.mp4"),
-                                str(inicio)], capture_output=True, text=True, check=True).stdout.split()
-        malos = [int(m) for m in malos]
-        if not malos:
-            break
-        for m in malos:
-            otra = list(cmd)
-            otra[otra.index("--inicio") + 1] = otra[otra.index("--fin") + 1] = str(m)
-            otra[otra.index("--tiempos") + 1] = "/tmp/tiempos_rehecho.json"
-            subprocess.run(otra, capture_output=True, text=True)
-        rehechos += malos
-        codificar()
+    piezas, rehechos = [], []
+    for a, b in lista:
+        codificar(a, b)
+        # Cuadros fallados al azar en la GPU (fondo en vez del camión): detectarlos y rehacerlos.
+        for _ in range(2):
+            malos = subprocess.run(["python3", "/root/scripts/detectar_fallas.py", str(out / f"trozo_{a}.mp4"),
+                                    str(a)], capture_output=True, text=True, check=True).stdout.split()
+            malos = [int(m) for m in malos]
+            if not malos:
+                break
+            for m in malos:
+                otra = list(cmd)
+                otra[otra.index("--inicio") + 1] = otra[otra.index("--fin") + 1] = str(m)
+                otra[otra.index("--rangos") + 1] = f"{m}-{m}"
+                otra[otra.index("--tiempos") + 1] = "/tmp/tiempos_rehecho.json"
+                subprocess.run(otra, capture_output=True, text=True)
+            rehechos += malos
+            codificar(a, b)
+        tj = out / ("tiempos.json" if len(lista) == 1 else f"tiempos_{a}-{b}.json")
+        piezas.append(dict(inicio=a, fin=b, tiempos=json.loads(tj.read_text()), mp4=(out / f"trozo_{a}.mp4").read_bytes()))
     log += f" | Cuadros rehechos: {rehechos}"
-    return dict(ok=True, inicio=inicio, fin=fin, gpu=smi, log=log, rehechos=rehechos,
-                tiempos=json.loads((out / "tiempos.json").read_text()),
-                mp4=(out / "trozo.mp4").read_bytes(),
+    return dict(ok=True, inicio=inicio, fin=fin, gpu=smi, log=log, rehechos=rehechos, piezas=piezas,
                 segundos_contenedor=time.time() - t0)
 
 
@@ -141,16 +163,24 @@ def fotos(tomas: str, muestras: int, config: str):
 
 @app.local_entrypoint()
 def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: str = "T4",
-         salida: str = "modal_out", fps: int = 30, cuadros: str = "", trozos: int = 10,
+         salida: str = "modal_out", fps: int = 30, cuadros: str = "", trozos: str = "10",
          perfiles: str = "base:16", escena: str = "camion_30s", perfil: str = "base"):
     total = 30 * fps
+    # trozos = "N" o "N:S": S = segundos máximos por contenedor (tope de gasto; Modal corta ahí)
+    trozos, _, limite = str(trozos).partition(":")
+    trozos = int(trozos)
+    limite = int(limite) if limite else None
     if modo == "miniaturas":
         # escena = nombre de la configuración en render/miniaturas/ (sin .json); tomas vacías = todas
         config = escena if (AQUI.parent / "miniaturas" / f"{escena}.json").exists() else "video01_camion"
         return _miniaturas(cuadros, muestras, gpu, salida, config)
     if modo == "perfiles":
         return _perfiles(perfiles, motor, gpu, salida, fps)
-    if modo == "rangos":  # cada rango se parte en pedazos seguidos de tamaño parecido
+    grupos = []   # trabajos por lugar: "a-b c-d / e-f": cada grupo es UN contenedor que arma la escena una sola vez
+    if modo == "rangos" and "/" in cuadros:
+        grupos = [g.strip() for g in cuadros.split("/") if g.strip()]
+        tramos = [(int(g.split()[0].split("-")[0]), int(g.split()[-1].split("-")[1])) for g in grupos]
+    elif modo == "rangos":  # cada rango se parte en pedazos seguidos de tamaño parecido
         rangos = [tuple(int(x) for x in r.split("-")) for r in cuadros.split()]
         cuantos = sum(b - a + 1 for a, b in rangos)
         por = -(-cuantos // max(1, trozos))
@@ -164,30 +194,40 @@ def main(modo: str = "muestra", motor: str = "eevee", muestras: int = 16, gpu: s
     else:
         por = -(-total // 15)
         tramos = [(i * por + 1, min((i + 1) * por, total)) for i in range(15) if i * por < total]
-    f = renderizar.with_options(gpu=gpu)
+    f = renderizar.with_options(gpu=gpu, timeout=limite) if limite else renderizar.with_options(gpu=gpu)
+    if limite:
+        print(f"Tope de gasto: cada contenedor se corta a los {limite} s")
     t0 = time.time()
-    resultados = list(f.starmap([(a, b, motor, muestras, fps, perfil, escena) for a, b in tramos],
-                                return_exceptions=True))
+    resultados = list(f.starmap([(a, b, motor, muestras, fps, perfil, escena, grupos[i] if grupos else "")
+                                 for i, (a, b) in enumerate(tramos)], return_exceptions=True))
     pared = time.time() - t0
 
     base = Path(salida)
     base.mkdir(parents=True, exist_ok=True)
     por_cuadro, contenedor, fallas, dispositivos = [], 0.0, [], set()
+    n_pieza = 0
     for i, r in enumerate(resultados):
         if isinstance(r, Exception):
             fallas.append(f"tramo {tramos[i]}: {r!r}")
             continue
         contenedor += r["segundos_contenedor"]
-        d = base / "piezas" / f"trozo-{motor}-{i:02d}"
+        d = base / "piezas" / f"trozo-{motor}-{n_pieza:02d}"
         d.mkdir(parents=True, exist_ok=True)
         (d / "render.log").write_text(r["log"])
         if not r["ok"]:
             fallas.append(f"tramo {tramos[i]} falló (ver {d}/render.log)")
+            n_pieza += 1
             continue
-        (d / "trozo.mp4").write_bytes(r["mp4"])
-        (d / "tiempos.json").write_text(json.dumps(r["tiempos"], indent=1))
-        por_cuadro += r["tiempos"]["por_cuadro_s"]
-        dispositivos.add(f"{r['gpu']} -> {r['tiempos'].get('dispositivo')}")
+        for k, pz in enumerate(r["piezas"]):   # un mp4 por rango; todos conservan su inicio en tiempos.json
+            if k:
+                n_pieza += 1
+                d = base / "piezas" / f"trozo-{motor}-{n_pieza:02d}"
+                d.mkdir(parents=True, exist_ok=True)
+            (d / "trozo.mp4").write_bytes(pz["mp4"])
+            (d / "tiempos.json").write_text(json.dumps(pz["tiempos"], indent=1))
+            por_cuadro += pz["tiempos"]["por_cuadro_s"]
+            dispositivos.add(f"{r['gpu']} -> {pz['tiempos'].get('dispositivo')}")
+        n_pieza += 1
 
     costo_s = PRECIO_GPU.get(gpu, 0) + 4 * PRECIO_CPU_NUCLEO + 16 * PRECIO_GIB
     med = statistics.median(por_cuadro) if por_cuadro else None
