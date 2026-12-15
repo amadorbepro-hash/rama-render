@@ -723,7 +723,7 @@ def _a_laminar(H, f0, f1):
     """t40: la lámina corre entre los rodillos; una mota queda pegada y se pone naranja."""
     n = f1 - f0
     fps = bpy.context.scene.render.fps
-    v = 2.2   # m/s
+    v = 0.9   # m/s; a 2.2 la onda avanzaba casi medio periodo por cuadro y parpadeaba
     d = v * n / fps
     RR = H["RR"]
     ang = d / RR

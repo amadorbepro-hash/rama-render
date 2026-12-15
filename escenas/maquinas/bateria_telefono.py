@@ -922,7 +922,7 @@ def _cuarto(col, ef, fps):
                           (xb - 0.002, y0 + ancho - 0.003, 0.01), (xa + 0.002, y0 + ancho - 0.003, 0.01)],
                      (0, 0, 1), rnd.randrange(4))
     _objeto("cu_suelo", col, bm, maderas, R)
-    _cajas("cu_losa", col, [losa], [((0, 0.5, -0.05), (6.5, 5.1, 0.12), 0)], R)
+    _cajas("cu_losa", col, [losa], [((0, 0.5, -0.065), (6.5, 5.1, 0.12), 0)], R)   # tapa 1.5 cm bajo las tablas: a la misma altura parpadeaban
 
     # paredes (un solo lado: desde fuera no se ven) con hueco de ventana en la pared del fondo
     bm = bmesh.new()
