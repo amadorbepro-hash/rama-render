@@ -246,6 +246,17 @@ def construir(assets, col):
             setattr(sc.eevee, att, val)
         except (AttributeError, TypeError):
             pass
+    # En la nube (A10, 23 GB) la memoria de sombras por defecto se llenaba ("Shadow buffer full"
+    # cientos de veces en la prueba del 2026-12-20). En la PC (512 MB) se deja como está.
+    import os
+    if os.environ.get("MODAL_TASK_ID"):
+        for tam in ("2048", "1024"):
+            try:
+                sc.eevee.shadow_pool_size = tam
+                print("POOL DE SOMBRAS", tam, flush=True)
+                break
+            except (AttributeError, TypeError):
+                pass
     for nom in ("domo_estudio", "piso_estudio"):      # el estudio azul no va: cada lugar trae su suelo y su cielo
         o = bpy.data.objects.get(nom)
         if o is not None:
