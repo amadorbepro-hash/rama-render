@@ -378,6 +378,7 @@ def _nave(col, L):
             la.size, la.size_y = 9.0, 9.0
             la.color = (0.92, 0.95, 1.0)
             la.energy = 400.0
+            la.use_shadow = False   # relleno de 9 x 9 m: su sombra es casi invisible y era lo que hacia lento el lab
             lao = bpy.data.objects.new(la.name, la)
             col.objects.link(lao)
             lao.parent = raiz
@@ -390,6 +391,7 @@ def _nave(col, L):
         lw.size, lw.size_y = 14.0, 5.0
         lw.color = (0.95, 0.97, 1.0)
         lw.energy = 1800.0
+        lw.use_shadow = False       # luz de paredes: relleno, sin sombra (ahorro de render, 2026-12-20)
         lwo = bpy.data.objects.new(lw.name, lw)
         col.objects.link(lwo)
         lwo.parent = raiz
