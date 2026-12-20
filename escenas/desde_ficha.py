@@ -116,17 +116,35 @@ def _temblor(cam, golpes, f0, inclinar=0.0):
             g.blend_in, g.blend_out = 1, 11
 
 
+def _raiz(objetivo):
+    """Raíz de la jerarquía de un ancla (para "seguir"): sigue el padre y, si el ancla va pegada a un hueso por
+    restricción (la cabeza), el rig; así la cámara va en la carrocería y no tiembla con el cuerpo."""
+    o = objetivo
+    if o.parent is None:
+        for k in o.constraints:
+            if getattr(k, "target", None) is not None:
+                o = k.target
+                break
+    while o.parent is not None:
+        o = o.parent
+    return o
+
+
 def _camara(toma, f0, f1, objetivo):
     tipo = dict(TIPOS[toma.get("tipo", "fija")])
     for k in tipo:
         if k in toma:
             v = toma[k]
             tipo[k] = v if k == "lente" or isinstance(v, (list, tuple)) else (v, v)
-    if objetivo.parent is not None:  # ancla que se mueve con una pieza (despiece, montaje): su lugar en esta toma
+    if objetivo.parent is not None or len(objetivo.constraints):  # ancla que se mueve con una pieza: su lugar en esta toma
         bpy.context.scene.frame_set(f0)
         bpy.context.view_layer.update()
     centro = objetivo.matrix_world.translation.copy()
     tripode = _empty("tripode_" + toma["id"])
+    raiz = _raiz(objetivo) if toma.get("seguir") else None
+    if raiz is not None:   # "seguir": el trípode es hijo de la raíz y sus posiciones van en ejes locales
+        tripode.parent = raiz
+        centro = raiz.matrix_world.inverted() @ centro
     # claves intermedias para que la órbita siga un arco y no una línea recta
     for j in range(5):
         u = j / 4
@@ -180,17 +198,25 @@ def _focos(toma, f0, f1, cam, objetivo):
         _constantes(ld)
 
 
-def _preparar_rayos(col, resaltar):
+_FANT = []   # (árbol de nodos, emisión del fantasma): su fuerza cambia por toma ("fantasma": factor)
+
+
+def _preparar_rayos(col, resaltar, grupos=None):
     """Como camion_30s.rayos_x: cada material se mezcla con un 'fantasma' azul según la propiedad
-    de objeto 'rayos'; las piezas a resaltar brillan naranja."""
+    de objeto 'rayos'; las piezas a resaltar brillan naranja.
+    Con `grupos` (la máquina trae "grupos": {nombre: [objetos]}), el naranja cambia por toma: cada objeto tiene la
+    propiedad 'brilla' (0/1, con clave CONSTANT por toma) y el material mezcla fantasma y naranja según ella."""
     hechos = set()
     objetos = [o for o in col.all_objects if o.type == "MESH"]
+    en_grupo = {o for g in (grupos or {}).values() for o in g}
     for o in objetos:
         brilla = o in resaltar
+        if grupos is not None:
+            o["brilla"] = 0.0
         for i, m in enumerate(list(o.data.materials)):
             if not m:
                 continue
-            if brilla:
+            if brilla and grupos is None:
                 if not m.name.endswith("_res"):
                     copia = bpy.data.materials.get(m.name + "_res") or m.copy()
                     copia.name = m.name + "_res"
@@ -200,25 +226,44 @@ def _preparar_rayos(col, resaltar):
             hechos.add(m.name)
             nt = m.node_tree
             salida = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+            if not salida.inputs["Surface"].links:
+                continue
             original = salida.inputs["Surface"].links[0].from_socket
             attr = nt.nodes.new("ShaderNodeAttribute")
             attr.attribute_type = "OBJECT"
             attr.attribute_name = "rayos"
             emi = nt.nodes.new("ShaderNodeEmission")
-            if brilla:
+            if brilla and grupos is None:
                 emi.inputs["Color"].default_value = (1.0, 0.35, 0.02, 1)
                 emi.inputs["Strength"].default_value = 2.5
                 fantasma = emi
             else:
-                emi.inputs["Color"].default_value = (0.25, 0.7, 1.0, 1)
-                emi.inputs["Strength"].default_value = 1.2
                 peso = nt.nodes.new("ShaderNodeLayerWeight")
-                peso.inputs["Blend"].default_value = 0.25
+                peso.inputs["Blend"].default_value = 0.3
+                if grupos is not None:   # fantasma oscuro y translúcido (azul acero apagado): el naranja es lo único vivo
+                    emi.inputs["Color"].default_value = (0.04, 0.14, 0.28, 1)
+                    emi.inputs["Strength"].default_value = 0.22
+                    _FANT.append((nt, emi))
+                else:
+                    emi.inputs["Color"].default_value = (0.25, 0.7, 1.0, 1)
+                    emi.inputs["Strength"].default_value = 1.2
                 vidrio = nt.nodes.new("ShaderNodeBsdfTransparent")
                 fantasma = nt.nodes.new("ShaderNodeMixShader")
                 nt.links.new(peso.outputs["Facing"], fantasma.inputs[0])
                 nt.links.new(vidrio.outputs[0], fantasma.inputs[1])
                 nt.links.new(emi.outputs[0], fantasma.inputs[2])
+                if grupos is not None:   # naranja por objeto y por toma
+                    ab = nt.nodes.new("ShaderNodeAttribute")
+                    ab.attribute_type = "OBJECT"
+                    ab.attribute_name = "brilla"
+                    nar = nt.nodes.new("ShaderNodeEmission")
+                    nar.inputs["Color"].default_value = (1.0, 0.34, 0.02, 1)
+                    nar.inputs["Strength"].default_value = 7.0
+                    mz = nt.nodes.new("ShaderNodeMixShader")
+                    nt.links.new(ab.outputs["Fac"], mz.inputs[0])
+                    nt.links.new(fantasma.outputs[0], mz.inputs[1])
+                    nt.links.new(nar.outputs[0], mz.inputs[2])
+                    fantasma = mz
             mezcla = nt.nodes.new("ShaderNodeMixShader")
             nt.links.new(attr.outputs["Fac"], mezcla.inputs[0])
             nt.links.new(original, mezcla.inputs[1])
@@ -274,6 +319,58 @@ def _config_por_toma(sc, tramos):
             lista.append(_aplicar_config)
 
 
+def _ocultar(objs, f, oculto):
+    """Muestra u oculta objetos desde el cuadro f (clave CONSTANT en hide_render y hide_viewport)."""
+    for o in objs:
+        o.hide_render = o.hide_viewport = oculto
+        o.keyframe_insert("hide_render", frame=f)
+        o.keyframe_insert("hide_viewport", frame=f)
+
+
+def _cameo_crear():
+    """El Vecino (cameo.py, aprobado): se construye una vez, oculto salvo en los cuadros de sus tomas."""
+    import cameo
+
+    rig = cameo.construir()
+    partes = [rig] + list(rig.children_recursive)
+    _ocultar(partes, 1, True)
+    return rig, partes
+
+
+def _cameo_poner(rig, partes, sc, toma, f0, f1, cam, ancla):
+    """En esta toma el Vecino está de pie en el ancla, mirando a la cámara, con la cara pedida y sin moverse."""
+    import cameo
+
+    cfg = toma["cameo"]
+    sc.frame_set((f0 + f1) // 2)
+    bpy.context.view_layer.update()
+    pos = ancla.matrix_world.translation.copy()
+    d = cam.matrix_world.translation - pos
+    rig.location = (pos.x, pos.y, 0.0)
+    rig.rotation_euler = (0, 0, math.atan2(d.x, -d.y))
+    for prop in ("location", "rotation_euler"):
+        rig.keyframe_insert(prop, frame=f0)
+    cameo.cara(rig, cfg.get("cara", "tonto"))
+    humano = next(o for o in rig.children if o.type == "MESH" and o.data.shape_keys)
+    for k in humano.data.shape_keys.key_blocks:
+        if k.name.startswith("x_"):
+            k.keyframe_insert("value", frame=f0)
+    _ocultar(partes, f0, False)
+    _ocultar(partes, f1 + 1, True)
+    if cfg.get("luz", 0) > 0:   # relleno cálido opcional, solo en esta toma (que se reconozca a 20 m)
+        ld = bpy.data.lights.new("cameo_luz_" + toma["id"], "AREA")
+        ld.size, ld.color = 2.5, (1.0, 0.78, 0.55)
+        ob = bpy.data.objects.new(ld.name, ld)
+        sc.collection.objects.link(ob)
+        u = d.normalized()
+        ob.location = pos + Vector((u.x * 2.5, u.y * 2.5, 2.4))
+        ob.rotation_euler = (Vector((pos.x, pos.y, 1.2)) - ob.location).to_track_quat("-Z", "Y").to_euler()
+        for cuadro, v in ((max(1, f0 - 1), 0.0), (f0, cfg["luz"]), (f1, cfg["luz"]), (f1 + 1, 0.0)):
+            ld.energy = v
+            ld.keyframe_insert("energy", frame=cuadro)
+        _constantes(ld)
+
+
 RANGOS = None   # [(inicio, fin)] de los cuadros que este trabajo renderiza; None = la ficha entera (lo fija render_camion_30s)
 
 
@@ -299,6 +396,8 @@ def armar(assets, ficha=None):
     col = bpy.data.collections.new("sujeto")
     sc.collection.children.link(col)
     maquina = {"anclas": {}, "acciones": {}, "resaltar": []}
+    from maquinas import contexto
+    contexto.FICHA, contexto.RANGOS = ficha, RANGOS   # la máquina decide qué lugares arma (VRAM)
     if ficha.get("maquina"):
         modulo = importlib.import_module("maquinas." + ficha["maquina"])
         if ficha.get("config"):  # ajustes de la máquina (CONFIG de su módulo), p. ej. {"estilo": "real"}
@@ -333,24 +432,42 @@ def armar(assets, ficha=None):
         k.target, k.subtarget, k.head_tail = rig, "head", 0.3
         anclas["cabeza"] = cabeza
         anclas["personaje"] = _empty("ancla_personaje", Vector(p.get("pos", (0, 0, 0))) + Vector((0, 0, 0.95)))
+        if maquina.get("con_personaje"):   # la máquina sienta al personaje (p. ej. al volante) y puede sumar anclas
+            nuevas = maquina["con_personaje"](rig) or {}
+            for nombre, valor in nuevas.items():
+                anclas[nombre] = valor if isinstance(valor, bpy.types.Object) else _empty("ancla_" + nombre, valor)
 
     _marca("personaje")
     rayos = []
     if any(t.get("rayos_x") for t in ficha["tomas"]):
-        rayos = _preparar_rayos(col, maquina["resaltar"])
+        rayos = _preparar_rayos(col, maquina["resaltar"], maquina.get("grupos"))
 
     bpy.context.view_layer.update()
     tramos = cuadros_de_tomas(ficha, FPS)
     cara_anterior = None
+    cameo_rig = cameo_partes = None
     calores = []
     zonas = maquina.get("zonas", {"ancla": {}, "accion": {}})
     en_trabajo = lambda f0, f1: RANGOS is None or any(f0 <= b and f1 >= a_ for a_, b in RANGOS)  # noqa: E731
     pedidas = {zonas["ancla"][t.get("objetivo")] for t, f0, f1 in tramos
                if "video" not in t and en_trabajo(f0, f1) and t.get("objetivo") in zonas["ancla"]}
     for toma, f0, f1 in tramos:
+        grupos = maquina.get("grupos")
+        pedidos = set(toma.get("resaltar", []))
+        if grupos is not None and pedidos - set(grupos):
+            raise KeyError(f"toma {toma['id']}: grupos de rayos X inexistentes {sorted(pedidos - set(grupos))}. Hay: {sorted(grupos)}")
+        encendidos = {o for g in pedidos for o in grupos[g]} if grupos is not None else set()
         for o in rayos:
             o["rayos"] = 1.0 if toma.get("rayos_x") else 0.0
             o.keyframe_insert('["rayos"]', frame=f0)
+            if grupos is not None:
+                o["brilla"] = 1.0 if o in encendidos else 0.0
+                o.keyframe_insert('["brilla"]', frame=f0)
+        for nt, emi in _FANT:
+            emi.inputs["Strength"].default_value = 0.22 * float(toma.get("fantasma", 1.0))
+            emi.inputs["Strength"].keyframe_insert("default_value", frame=f0)
+        for nt in {id(n): n for n, _ in _FANT}.values():
+            _constantes(nt)
         for luz in luces[:1] + luces[2:]:
             luz.data.color = LUCES[toma.get("luz", "neutra")]
             luz.data.keyframe_insert("color", frame=f0)
@@ -385,6 +502,13 @@ def armar(assets, ficha=None):
         marca.camera = _camara(toma, f0, f1, anclas[objetivo])
         if toma.get("foco"):
             _focos(toma, f0, f1, marca.camera, anclas[objetivo])
+        if toma.get("cameo"):   # el Vecino, quieto en el ancla "donde", mirando a la cámara
+            donde = toma["cameo"]["donde"]
+            if donde not in anclas:
+                raise KeyError(f"toma {toma['id']}: cameo en un ancla que no existe '{donde}'. Hay: {sorted(anclas)}")
+            if cameo_rig is None:
+                cameo_rig, cameo_partes = _cameo_crear()
+            _cameo_poner(cameo_rig, cameo_partes, sc, toma, f0, f1, marca.camera, anclas[donde])
         if rig and "cara" in toma:
             import personaje
 
@@ -400,6 +524,12 @@ def armar(assets, ficha=None):
     sc.frame_set(1)
     for o in rayos:
         _constantes(o)
+    if cameo_rig is not None:
+        _constantes(cameo_rig)
+        for o in cameo_rig.children_recursive:
+            _constantes(o)
+            if getattr(o.data, "shape_keys", None):
+                _constantes(o.data.shape_keys)
     for luz in luces:
         _constantes(luz.data)
     sc.frame_start, sc.frame_end = 1, tramos[-1][2]

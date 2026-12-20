@@ -1,0 +1,187 @@
+{
+ "nombre": "video04_miniaturas",
+ "fps": 24,
+ "maquina": "choque_auto",
+ "personaje": {
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "giro": 0
+ },
+ "nota": "Fotos fijas para las miniaturas del video 4 (render/miniaturas/video04_choque.json). Cada toma dura 1 s y deja el choque congelado en su ms.",
+ "tomas": [
+  {
+   "id": "mA1",
+   "dur": 1,
+   "lugar": "laboratorio",
+   "tipo": "fija",
+   "objetivo": "pista",
+   "dist": [
+    5.0,
+    5.0
+   ],
+   "lente": 35,
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    40,
+    40
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "altura": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "mA2",
+   "dur": 1,
+   "lugar": "laboratorio",
+   "tipo": "fija",
+   "objetivo": "pista",
+   "dist": [
+    5.0,
+    5.0
+   ],
+   "lente": 35,
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    60,
+    60
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "altura": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "mB1",
+   "dur": 1,
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "cabina",
+   "dist": [
+    5.0,
+    5.0
+   ],
+   "lente": 35,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    70,
+    70
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "altura": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "mB2",
+   "dur": 1,
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "cabina",
+   "dist": [
+    5.0,
+    5.0
+   ],
+   "lente": 35,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    50,
+    50
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "altura": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "mC1",
+   "dur": 1,
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "cabina",
+   "dist": [
+    5.0,
+    5.0
+   ],
+   "lente": 35,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    55,
+    55
+   ],
+   "rayos_x": true,
+   "resaltar": [
+    "zona_deformacion"
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "altura": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "mC2",
+   "dur": 1,
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "cabina",
+   "dist": [
+    5.0,
+    5.0
+   ],
+   "lente": 35,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    75,
+    75
+   ],
+   "rayos_x": true,
+   "resaltar": [
+    "zona_deformacion",
+    "bolsa"
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "altura": [
+    1.0,
+    1.0
+   ]
+  }
+ ]
+}

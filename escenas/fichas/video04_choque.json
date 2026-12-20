@@ -1,0 +1,2013 @@
+{
+ "nombre": "video04_choque",
+ "fps": 24,
+ "maquina": "choque_auto",
+ "personaje": {
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "giro": 0
+ },
+ "nota": "BORRADOR (director, 2026-12-19). La máquina choque_auto aún no existe: ver videos/04_choque_auto/maquina_notas.md. Campos nuevos que lee la máquina vía contexto.TOMA: ms [inicio, fin] (tiempo del choque; inicio > fin = rebobinado), ms_curva, lugar (carretera | rigido | laboratorio). Campos nuevos de desde_ficha: resaltar (grupos de rayos X por toma), cameo, seguir. Para el montaje: efecto 'rebobinar' y contador_ms. El personaje lo sienta la máquina (con_personaje); su pos aquí se ignora. Suma de dur = 278.21 s.",
+ "tomas": [
+  {
+   "id": "t01",
+   "dur": 2.76,
+   "frase": "You've just hit a wall, head on.",
+   "lugar": "carretera",
+   "tipo": "orbitar",
+   "objetivo": "frente",
+   "dist": [
+    4.0,
+    3.8
+   ],
+   "angulo": [
+    -118,
+    -102
+   ],
+   "altura": [
+    -0.1,
+    0.1
+   ],
+   "lente": 35,
+   "fstop": 4.0,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    22,
+    34
+   ],
+   "golpes": [
+    0.25
+   ],
+   "nota": "cuadro 0 = el choque ya ocurriendo (control del gancho); muro en primer plano | angulo corregido [-80, -62]->[-118, -102]: con el original el muro tapaba el auto (|angulo|>=100 queda del lado abierto)"
+  },
+  {
+   "id": "t02",
+   "dur": 3.06,
+   "frase": "The whole crash lasts about a tenth of a second.",
+   "lugar": "carretera",
+   "tipo": "general",
+   "objetivo": "auto",
+   "dist": [
+    9.0,
+    8.5
+   ],
+   "angulo": [
+    -95,
+    -88
+   ],
+   "altura": [
+    0.6,
+    0.5
+   ],
+   "lente": 40,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    34,
+    46
+   ]
+  },
+  {
+   "id": "t03",
+   "dur": 1.8,
+   "frase": "About one blink.",
+   "video": "graficos/g01_parpadeo.mp4"
+  },
+  {
+   "id": "t04",
+   "dur": 3.69,
+   "frase": "In that blink, your car will destroy itself to keep you alive.",
+   "lugar": "carretera",
+   "tipo": "acercar",
+   "objetivo": "capo",
+   "dist": [
+    3.0,
+    1.6
+   ],
+   "angulo": [
+    -120,
+    -108
+   ],
+   "altura": [
+    0.6,
+    0.3
+   ],
+   "lente": 40,
+   "fstop": 4.0,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    46,
+    72
+   ],
+   "golpes": [
+    0.4
+   ],
+   "nota": "angulo corregido [-70, -60]->[-120, -108]: con el original el muro tapaba el auto (|angulo|>=100 queda del lado abierto)"
+  },
+  {
+   "id": "t05",
+   "dur": 3.37,
+   "frase": "What is it doing, in that tenth of a second, to save you?",
+   "lugar": "carretera",
+   "tipo": "alejar",
+   "objetivo": "cabeza",
+   "dist": [
+    0.9,
+    3.2
+   ],
+   "angulo": [
+    -95,
+    -105
+   ],
+   "altura": [
+    0.05,
+    0.4
+   ],
+   "lente": 35,
+   "clip": 0.02,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    72,
+    92
+   ],
+   "cara": "miedo_contenido",
+   "nota": "por la ventanilla del conductor; no enseñar el interior entero"
+  },
+  {
+   "id": "t06a",
+   "dur": 2.82,
+   "frase": "Most people would bet on a car from nineteen fifty-nine.",
+   "lugar": "laboratorio",
+   "tipo": "orbitar",
+   "objetivo": "belair",
+   "dist": [
+    6.5,
+    6.0
+   ],
+   "angulo": [
+    -40,
+    10
+   ],
+   "altura": [
+    1.2,
+    0.9
+   ],
+   "lente": 35,
+   "acciones": [
+    "lab_luces"
+   ]
+  },
+  {
+   "id": "t06b",
+   "dur": 2.25,
+   "frase": "Heavy steel, built like a tank.",
+   "lugar": "laboratorio",
+   "tipo": "acercar",
+   "objetivo": "belair_frente",
+   "dist": [
+    3.4,
+    2.4
+   ],
+   "angulo": [
+    -20,
+    -10
+   ],
+   "altura": [
+    0.1,
+    0.0
+   ],
+   "lente": 50,
+   "nota": "cromo del parachoques y la parrilla",
+   "fstop": 8.0
+  },
+  {
+   "id": "t07a",
+   "dur": 2.55,
+   "frase": "Engineers really crashed one into a modern car,",
+   "lugar": "laboratorio",
+   "tipo": "general",
+   "objetivo": "pista",
+   "dist": [
+    10.5,
+    10.0
+   ],
+   "angulo": [
+    86,
+    92
+   ],
+   "altura": [
+    1.8,
+    1.6
+   ],
+   "lente": 35,
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    -120,
+    -70
+   ]
+  },
+  {
+   "id": "t07b",
+   "dur": 1.5,
+   "frase": "with a dummy behind each wheel.",
+   "lugar": "laboratorio",
+   "tipo": "acercar",
+   "objetivo": "maniqui_malibu",
+   "dist": [
+    3.0,
+    2.2
+   ],
+   "angulo": [
+    -100,
+    -80
+   ],
+   "altura": [
+    0.35,
+    0.3
+   ],
+   "lente": 50,
+   "fstop": 4.0,
+   "nota": "por el parabrisas del Malibu (mira hacia +Y) | maniqui del Malibu visto desde el lado -X (abierto)",
+   "corte_malibu": true
+  },
+  {
+   "id": "t07c",
+   "dur": 1.71,
+   "frase": "You'll see what happened.",
+   "lugar": "laboratorio",
+   "tipo": "fija",
+   "objetivo": "pista",
+   "dist": [
+    9.0,
+    8.0
+   ],
+   "angulo": [
+    -90,
+    -86
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "lente": 35,
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    -200,
+    -30
+   ],
+   "nota": "corte justo antes del golpe"
+  },
+  {
+   "id": "t08a",
+   "dur": 2.39,
+   "frase": "A harder car should protect you better. It doesn't.",
+   "lugar": "carretera",
+   "tipo": "orbitar",
+   "objetivo": "bolsa",
+   "dist": [
+    1.5,
+    1.3
+   ],
+   "angulo": [
+    95,
+    80
+   ],
+   "altura": [
+    0.15,
+    0.1
+   ],
+   "lente": 35,
+   "clip": 0.02,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    110,
+    40
+   ],
+   "efecto": "rebobinar",
+   "contador_ms": true
+  },
+  {
+   "id": "t08b",
+   "dur": 2.67,
+   "frase": "Your own car is about to prove it.",
+   "lugar": "carretera",
+   "tipo": "alejar",
+   "objetivo": "auto",
+   "dist": [
+    5.0,
+    14.0
+   ],
+   "angulo": [
+    -130,
+    -150
+   ],
+   "altura": [
+    0.8,
+    4.5
+   ],
+   "lente": 30,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    40,
+    0
+   ],
+   "efecto": "rebobinar",
+   "contador_ms": true,
+   "nota": "termina con el parachoques tocando el muro; descubre la carretera y el atardecer"
+  },
+  {
+   "id": "t09",
+   "dur": 3.11,
+   "frase": "Zero milliseconds. Your bumper touches the wall.",
+   "lugar": "carretera",
+   "tipo": "acercar",
+   "objetivo": "parachoques",
+   "dist": [
+    2.8,
+    1.9
+   ],
+   "angulo": [
+    -108,
+    -100
+   ],
+   "altura": [
+    0.1,
+    0.05
+   ],
+   "lente": 50,
+   "fstop": 8.0,
+   "clip": 0.01,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    0,
+    2
+   ],
+   "golpes": [
+    1.7
+   ],
+   "nota": " | mas lejos y fstop 8 (antes salia borrosa) | angulo corregido [-80, -70]->[-108, -100]: con el original el muro tapaba el auto (|angulo|>=100 queda del lado abierto)"
+  },
+  {
+   "id": "t10",
+   "dur": 2.84,
+   "frase": "You were going fifty-six kilometers an hour.",
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "velocimetro",
+   "dist": [
+    0.7,
+    0.6
+   ],
+   "angulo": [
+    158,
+    164
+   ],
+   "altura": [
+    0.08,
+    0.05
+   ],
+   "lente": 50,
+   "fstop": 8.0,
+   "clip": 0.01,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    0,
+    1
+   ],
+   "nota": "por encima del hombro derecho; aguja en 56"
+  },
+  {
+   "id": "t11",
+   "dur": 2.96,
+   "frase": "For your body, that's like falling four stories.",
+   "video": "graficos/g02_cuatro_pisos.mp4"
+  },
+  {
+   "id": "t12",
+   "dur": 2.76,
+   "frase": "The car has started to stop. You haven't.",
+   "lugar": "carretera",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "dist": [
+    1.3,
+    1.1
+   ],
+   "angulo": [
+    -25,
+    -20
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "lente": 65,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    0,
+    22
+   ],
+   "cara": "seco",
+   "nota": "por el parabrisas; el capó empieza a doblarse abajo"
+  },
+  {
+   "id": "t13",
+   "dur": 3.16,
+   "frase": "The quicker you're stopped, the harder the force on your body.",
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "campo",
+   "dist": [
+    8.5,
+    8.0
+   ],
+   "angulo": [
+    152,
+    148
+   ],
+   "altura": [
+    1.5,
+    1.5
+   ],
+   "lente": 50,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    22,
+    40
+   ],
+   "cameo": {
+    "donde": "campo",
+    "cara": "tonto",
+    "luz": 260
+   },
+   "nota": "CAMEO 1 (0:42-0:45) | la camara encuadra al Vecino (objetivo campo, lente 50, 7.5 m): ocupa ~1/3 del alto; el choque se ve detras a la derecha; relleno calido"
+  },
+  {
+   "id": "t14",
+   "dur": 3.64,
+   "frase": "Make the stop last twice as long, and the force is cut in half.",
+   "video": "graficos/g03_fuerza_tiempo.mp4"
+  },
+  {
+   "id": "t15",
+   "dur": 5.71,
+   "frase": "Drop an egg on concrete, and it breaks. Drop it on a pillow, and it doesn't. Same fall. Longer stop.",
+   "video": "graficos/g04_huevo.mp4"
+  },
+  {
+   "id": "t16",
+   "dur": 5.03,
+   "frase": "So the front of your car is built weak on purpose, to fold and make the stop last longer.",
+   "lugar": "carretera",
+   "tipo": "orbitar",
+   "objetivo": "larguero",
+   "dist": [
+    3.6,
+    3.2
+   ],
+   "angulo": [
+    -125,
+    -100
+   ],
+   "altura": [
+    1.4,
+    1.0
+   ],
+   "lente": 35,
+   "rayos_x": true,
+   "resaltar": [
+    "zona_deformacion"
+   ],
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    0,
+    70
+   ],
+   "nota": "primer interior del video | angulo corregido [-120, -60]->[-125, -100]: con el original el muro tapaba el auto (|angulo|>=100 queda del lado abierto)"
+  },
+  {
+   "id": "t17a",
+   "dur": 2.22,
+   "frase": "A car that doesn't fold stops in an instant,",
+   "lugar": "rigido",
+   "tipo": "fija",
+   "objetivo": "rigido",
+   "dist": [
+    7.5,
+    7.0
+   ],
+   "angulo": [
+    -70,
+    -66
+   ],
+   "altura": [
+    0.4,
+    0.4
+   ],
+   "lente": 40,
+   "acciones": [
+    "rigido_choque"
+   ],
+   "ms": [
+    -10,
+    14
+   ],
+   "golpes": [
+    0.9
+   ]
+  },
+  {
+   "id": "t17b",
+   "dur": 2.5,
+   "frase": "and hands the whole crash to you.",
+   "lugar": "rigido",
+   "tipo": "acercar",
+   "objetivo": "porcelana",
+   "dist": [
+    3.4,
+    3.0
+   ],
+   "angulo": [
+    -2,
+    -6
+   ],
+   "altura": [
+    1.2,
+    1.15
+   ],
+   "lente": 50,
+   "clip": 0.02,
+   "acciones": [
+    "rigido_choque"
+   ],
+   "ms": [
+    5,
+    60
+   ],
+   "nota": "el maniquí de porcelana se hace añicos; nada de cuerpos | altura 0.5..0.3: con 0.1 la puerta tapaba al maniqui"
+  },
+  {
+   "id": "t18a",
+   "dur": 2.5,
+   "frase": "Even while folding, for an instant the force stopping your car",
+   "lugar": "carretera",
+   "tipo": "desde_arriba",
+   "objetivo": "capo",
+   "dist": [
+    1.2,
+    1.0
+   ],
+   "angulo": [
+    0,
+    20
+   ],
+   "altura": [
+    4.5,
+    3.8
+   ],
+   "lente": 35,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    30,
+    46
+   ]
+  },
+  {
+   "id": "t18b",
+   "dur": 3.54,
+   "frase": "equals the weight of forty cars like yours.",
+   "video": "graficos/g05_cuarenta_autos.mp4"
+  },
+  {
+   "id": "t19",
+   "dur": 3.87,
+   "frase": "That's the car. Inside it, your body is still sliding forward.",
+   "lugar": "carretera",
+   "tipo": "acercar",
+   "objetivo": "cabeza",
+   "dist": [
+    0.9,
+    0.8
+   ],
+   "angulo": [
+    -120,
+    -100
+   ],
+   "altura": [
+    0.7,
+    0.6
+   ],
+   "lente": 28,
+   "clip": 0.02,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    20,
+    46
+   ]
+  },
+  {
+   "id": "t20",
+   "dur": 3.38,
+   "frase": "But how does your car know this is a crash, and not a pothole?",
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "bache",
+   "dist": [
+    3.4,
+    3.2
+   ],
+   "angulo": [
+    -55,
+    -50
+   ],
+   "altura": [
+    0.35,
+    0.35
+   ],
+   "lente": 22,
+   "acciones": [
+    "bache"
+   ],
+   "golpes": [
+    1.6
+   ],
+   "nota": "otro tramo de la carretera; el muro fuera de cuadro",
+   "bache_frac": 0.9
+  },
+  {
+   "id": "t21",
+   "dur": 5.12,
+   "frase": "A sensor feels how hard the car is slowing, and a small computer reads it, over and over.",
+   "lugar": "carretera",
+   "tipo": "acercar",
+   "objetivo": "sensor",
+   "dist": [
+    4.5,
+    2.4
+   ],
+   "angulo": [
+    -70,
+    -60
+   ],
+   "altura": [
+    2.2,
+    1.2
+   ],
+   "lente": 40,
+   "rayos_x": true,
+   "resaltar": [
+    "sensor"
+   ],
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    0,
+    12
+   ],
+   "nota": "camara inicial mas lejos y mas alta para ver el auto entero antes de entrar al modulo",
+   "fstop": 8.0
+  },
+  {
+   "id": "t22a",
+   "dur": 2.99,
+   "frase": "Fire too eagerly, and the airbag goes off in your face over a bump.",
+   "lugar": "carretera",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "dist": [
+    0.9,
+    0.8
+   ],
+   "angulo": [
+    60,
+    50
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "lente": 35,
+   "clip": 0.01,
+   "seguir": true,
+   "acciones": [
+    "bache_bolsa"
+   ],
+   "cara": "sorpresa",
+   "golpes": [
+    0.9
+   ]
+  },
+  {
+   "id": "t22b",
+   "dur": 3.34,
+   "frase": "Fire too late, and you get there before it does.",
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "cabeza",
+   "dist": [
+    1.15,
+    1.05
+   ],
+   "angulo": [
+    58,
+    52
+   ],
+   "altura": [
+    0.05,
+    0.05
+   ],
+   "lente": 55,
+   "clip": 0.02,
+   "acciones": [
+    "choque_bolsa_tarde"
+   ],
+   "ms": [
+    30,
+    52
+   ],
+   "cara": "pavor",
+   "nota": "corte antes del contacto"
+  },
+  {
+   "id": "t23a",
+   "dur": 2.76,
+   "frase": "If you're buckled, it holds off until the crash is harder,",
+   "lugar": "carretera",
+   "tipo": "desde_arriba",
+   "objetivo": "hebilla",
+   "dist": [
+    0.8,
+    0.7
+   ],
+   "angulo": [
+    60,
+    40
+   ],
+   "altura": [
+    0.45,
+    0.4
+   ],
+   "lente": 35,
+   "clip": 0.01,
+   "acciones": [
+    "abrochar"
+   ]
+  },
+  {
+   "id": "t23b",
+   "dur": 6.53,
+   "frase": "about like hitting a solid wall at twenty-five kilometers an hour. / Roughly the speed of a fast bicycle.",
+   "video": "graficos/g06_umbral_bici.mp4"
+  },
+  {
+   "id": "t25",
+   "dur": 2.72,
+   "frase": "Fifteen milliseconds. It has decided.",
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "sensor",
+   "dist": [
+    4.5,
+    3.6
+   ],
+   "angulo": [
+    -70,
+    -60
+   ],
+   "altura": [
+    2.2,
+    1.8
+   ],
+   "lente": 32,
+   "fstop": 11.0,
+   "clip": 0.01,
+   "rayos_x": true,
+   "resaltar": [
+    "sensor"
+   ],
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    13,
+    16
+   ],
+   "golpes": [
+    1.8
+   ]
+  },
+  {
+   "id": "t26",
+   "dur": 3.43,
+   "frase": "Your fastest blink would take about seven times longer.",
+   "video": "graficos/g07_parpadeo_x7.mp4"
+  },
+  {
+   "id": "t27",
+   "dur": 3.45,
+   "frase": "It fires two things. Both are small explosions.",
+   "lugar": "carretera",
+   "tipo": "alejar",
+   "objetivo": "cabina",
+   "dist": [
+    1.2,
+    3.6
+   ],
+   "angulo": [
+    70,
+    40
+   ],
+   "altura": [
+    0.6,
+    1.6
+   ],
+   "lente": 35,
+   "rayos_x": true,
+   "resaltar": [
+    "sensor",
+    "cables",
+    "pretensor",
+    "inflador"
+   ],
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "t28",
+   "dur": 2.34,
+   "frase": "The first is in your seat belt.",
+   "lugar": "carretera",
+   "tipo": "acercar",
+   "objetivo": "pecho",
+   "dist": [
+    1.5,
+    1.4
+   ],
+   "angulo": [
+    -80,
+    -72
+   ],
+   "altura": [
+    0.5,
+    0.45
+   ],
+   "lente": 35,
+   "clip": 0.01,
+   "nota": "desde el asiento de atrás: la cinta sube por el hombro al pilar",
+   "luz_cabina": 400.0,
+   "seguir": true
+  },
+  {
+   "id": "t29",
+   "dur": 4.86,
+   "frase": "On a normal drive, the belt has slack in it. A thick coat, a slouch, a loose strap.",
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "pecho",
+   "dist": [
+    2.6,
+    2.2
+   ],
+   "angulo": [
+    -12,
+    -5
+   ],
+   "altura": [
+    0.45,
+    0.4
+   ],
+   "lente": 40,
+   "seguir": true,
+   "acciones": [
+    "conducir",
+    "holgura"
+   ],
+   "cara": "confianza",
+   "nota": "por la ventanilla del conductor, sin vidrio (los reflejos tapaban al personaje)"
+  },
+  {
+   "id": "t30",
+   "dur": 3.75,
+   "frase": "Slack gives your body a running start before the belt catches it.",
+   "lugar": "carretera",
+   "tipo": "alejar",
+   "objetivo": "pecho",
+   "dist": [
+    1.1,
+    1.3
+   ],
+   "angulo": [
+    155,
+    160
+   ],
+   "altura": [
+    0.25,
+    0.3
+   ],
+   "lente": 35,
+   "clip": 0.02,
+   "acciones": [
+    "choque_holgura"
+   ],
+   "ms": [
+    0,
+    60
+   ],
+   "cara": "miedo"
+  },
+  {
+   "id": "t31a",
+   "dur": 2.92,
+   "frase": "So in the first few milliseconds, a charge fires inside the belt",
+   "lugar": "carretera",
+   "tipo": "acercar",
+   "objetivo": "pretensor",
+   "dist": [
+    3.4,
+    2.4
+   ],
+   "angulo": [
+    150,
+    135
+   ],
+   "altura": [
+    1.4,
+    1.0
+   ],
+   "lente": 38,
+   "clip": 0.01,
+   "rayos_x": true,
+   "resaltar": [
+    "pretensor"
+   ],
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    14,
+    26
+   ],
+   "fantasma": 2.5
+  },
+  {
+   "id": "t31b",
+   "dur": 3.62,
+   "frase": "and yanks the strap tight, pinning you to your seat.",
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "pecho",
+   "dist": [
+    0.9,
+    0.85
+   ],
+   "angulo": [
+    65,
+    70
+   ],
+   "altura": [
+    -0.15,
+    0.1
+   ],
+   "lente": 35,
+   "clip": 0.01,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    15,
+    32
+   ],
+   "cara": "sorpresa",
+   "sol": 0.1,
+   "luz_cabina": 90.0
+  },
+  {
+   "id": "t32",
+   "dur": 4.26,
+   "frase": "Now you're tied to the car, and the car is the thing that's stopping slowly.",
+   "lugar": "carretera",
+   "tipo": "subir",
+   "objetivo": "auto",
+   "dist": [
+    7.0,
+    7.0
+   ],
+   "angulo": [
+    70,
+    55
+   ],
+   "altura": [
+    0.5,
+    4.0
+   ],
+   "lente": 30,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    25,
+    70
+   ]
+  },
+  {
+   "id": "t33",
+   "dur": 2.85,
+   "frase": "The second charge is in your steering wheel.",
+   "lugar": "carretera",
+   "tipo": "acercar",
+   "objetivo": "volante",
+   "dist": [
+    1.0,
+    0.6
+   ],
+   "angulo": [
+    150,
+    155
+   ],
+   "altura": [
+    0.3,
+    0.2
+   ],
+   "lente": 40,
+   "clip": 0.01,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    14,
+    15
+   ],
+   "nota": "por encima del hombro derecho"
+  },
+  {
+   "id": "t34",
+   "dur": 4.43,
+   "frase": "A handful of chemical powder ignites and turns into a bag full of gas.",
+   "lugar": "carretera",
+   "tipo": "orbitar",
+   "objetivo": "volante",
+   "dist": [
+    2.4,
+    2.0
+   ],
+   "angulo": [
+    -120,
+    -60
+   ],
+   "altura": [
+    0.6,
+    0.5
+   ],
+   "lente": 40,
+   "clip": 0.01,
+   "rayos_x": true,
+   "resaltar": [
+    "inflador",
+    "bolsa"
+   ],
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    15,
+    34
+   ],
+   "fantasma": 3.0
+  },
+  {
+   "id": "t35",
+   "dur": 3.28,
+   "frase": "Thirty to fifty milliseconds. The airbag is full.",
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "bolsa",
+   "dist": [
+    1.3,
+    1.2
+   ],
+   "angulo": [
+    80,
+    70
+   ],
+   "altura": [
+    0.15,
+    0.1
+   ],
+   "lente": 35,
+   "clip": 0.01,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    32,
+    48
+   ],
+   "sol": 0.2,
+   "luz_cabina": 120.0
+  },
+  {
+   "id": "t36",
+   "dur": 2.41,
+   "frase": "In about half of your fastest blink.",
+   "video": "graficos/g08_medio_parpadeo.mp4"
+  },
+  {
+   "id": "t37",
+   "dur": 3.72,
+   "frase": "It can't be a moment later, because your head is already on its way.",
+   "lugar": "carretera",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "dist": [
+    1.0,
+    0.9
+   ],
+   "angulo": [
+    62,
+    56
+   ],
+   "altura": [
+    0.05,
+    0.0
+   ],
+   "lente": 50,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    36,
+    48
+   ],
+   "cara": "alerta",
+   "nota": "por la ventanilla delantera: la bolsa de perfil"
+  },
+  {
+   "id": "t38a",
+   "dur": 2.33,
+   "frase": "Fifty milliseconds. Your head reaches the bag,",
+   "lugar": "carretera",
+   "tipo": "orbitar",
+   "objetivo": "bolsa",
+   "dist": [
+    1.7,
+    1.5
+   ],
+   "angulo": [
+    120,
+    105
+   ],
+   "altura": [
+    0.2,
+    0.1
+   ],
+   "lente": 40,
+   "clip": 0.02,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    45,
+    52
+   ],
+   "golpes": [
+    1.6
+   ],
+   "sol": 0.6,
+   "luz_cabina": 250.0
+  },
+  {
+   "id": "t38b",
+   "dur": 2.19,
+   "frase": "just as it finishes filling.",
+   "video": "graficos/g09_carrera.mp4"
+  },
+  {
+   "id": "t39",
+   "dur": 2.68,
+   "frase": "Now the belt has the opposite problem.",
+   "lugar": "carretera",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "dist": [
+    1.0,
+    0.9
+   ],
+   "angulo": [
+    70,
+    60
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "lente": 50,
+   "clip": 0.01,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    54,
+    60
+   ],
+   "cara": "esfuerzo",
+   "sol": 0.6,
+   "luz_cabina": 250.0
+  },
+  {
+   "id": "t40",
+   "dur": 3.79,
+   "frase": "It's holding you so hard that the strap itself could hurt your chest.",
+   "lugar": "carretera",
+   "tipo": "acercar",
+   "objetivo": "pecho",
+   "dist": [
+    1.4,
+    0.7
+   ],
+   "angulo": [
+    60,
+    45
+   ],
+   "altura": [
+    0.3,
+    0.1
+   ],
+   "lente": 40,
+   "clip": 0.01,
+   "rayos_x": true,
+   "resaltar": [
+    "cinta"
+   ],
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    55,
+    62
+   ]
+  },
+  {
+   "id": "t41",
+   "dur": 5.29,
+   "frase": "So it gives a little. A limiter lets some strap spool back out before the force gets too high.",
+   "lugar": "carretera",
+   "tipo": "orbitar",
+   "objetivo": "limitador",
+   "dist": [
+    5.0,
+    4.2
+   ],
+   "angulo": [
+    120,
+    170
+   ],
+   "altura": [
+    2.2,
+    1.8
+   ],
+   "lente": 32,
+   "clip": 0.01,
+   "rayos_x": true,
+   "resaltar": [
+    "limitador"
+   ],
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    55,
+    85
+   ],
+   "fstop": 11.0
+  },
+  {
+   "id": "t42",
+   "dur": 4.49,
+   "frase": "You sink forward into the bag, and the belt and the bag share the stop between them.",
+   "lugar": "carretera",
+   "tipo": "alejar",
+   "objetivo": "cabina",
+   "dist": [
+    2.2,
+    3.2
+   ],
+   "angulo": [
+    70,
+    55
+   ],
+   "altura": [
+    0.9,
+    1.1
+   ],
+   "lente": 30,
+   "clip": 0.01,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    60,
+    92
+   ],
+   "nota": "desde el asiento de atrás, sale por la luneta"
+  },
+  {
+   "id": "t43a",
+   "dur": 2.66,
+   "frase": "Ninety to a hundred and thirteen milliseconds after the bumper touched the wall,",
+   "lugar": "carretera",
+   "tipo": "general",
+   "objetivo": "auto",
+   "dist": [
+    10.0,
+    9.5
+   ],
+   "angulo": [
+    -55,
+    -50
+   ],
+   "altura": [
+    1.6,
+    1.4
+   ],
+   "lente": 35,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    90,
+    112
+   ]
+  },
+  {
+   "id": "t43b",
+   "dur": 2.61,
+   "frase": "you stop moving.",
+   "lugar": "carretera",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "dist": [
+    1.2,
+    1.1
+   ],
+   "angulo": [
+    68,
+    62
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "lente": 50,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    112,
+    160
+   ],
+   "cara": "seco",
+   "nota": "la bolsa se desinfla delante; humor seco"
+  },
+  {
+   "id": "t44",
+   "dur": 3.92,
+   "frase": "By now, the front of your car is forty to seventy centimeters shorter.",
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "frente",
+   "dist": [
+    6.5,
+    6.0
+   ],
+   "angulo": [
+    88,
+    92
+   ],
+   "altura": [
+    2.4,
+    2.2
+   ],
+   "lente": 40,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    113,
+    113
+   ],
+   "cameo": {
+    "donde": "orilla",
+    "cara": "malvado"
+   },
+   "nota": "CAMEO 2 (2:52-2:56); cámara alta para que el Vecino se vea por encima del techo"
+  },
+  {
+   "id": "t45",
+   "dur": 3.4,
+   "frase": "Somewhere between the length of your forearm and your whole arm.",
+   "video": "graficos/g10_antebrazo_brazo.mp4"
+  },
+  {
+   "id": "t46",
+   "dur": 3.56,
+   "frase": "All of that in about one blink, in a car built to fold.",
+   "lugar": "carretera",
+   "tipo": "subir",
+   "objetivo": "auto",
+   "dist": [
+    8.0,
+    11.0
+   ],
+   "angulo": [
+    130,
+    150
+   ],
+   "altura": [
+    1.0,
+    7.0
+   ],
+   "lente": 30,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    0,
+    113
+   ],
+   "nota": "todo el choque en una toma"
+  },
+  {
+   "id": "t47",
+   "dur": 3.17,
+   "frase": "Now put the same crash in a car built like a tank.",
+   "lugar": "laboratorio",
+   "tipo": "acercar",
+   "objetivo": "belair",
+   "dist": [
+    7.0,
+    5.0
+   ],
+   "angulo": [
+    150,
+    140
+   ],
+   "altura": [
+    0.8,
+    0.5
+   ],
+   "lente": 35,
+   "nota": "tres cuartos por detrás: aletas"
+  },
+  {
+   "id": "t48",
+   "dur": 4.5,
+   "frase": "In two thousand nine, an American crash-test institute did exactly that.",
+   "lugar": "laboratorio",
+   "tipo": "general",
+   "objetivo": "laboratorio",
+   "dist": [
+    15.0,
+    14.5
+   ],
+   "angulo": [
+    75,
+    65
+   ],
+   "altura": [
+    3.5,
+    3.0
+   ],
+   "lente": 20
+  },
+  {
+   "id": "t49",
+   "dur": 5.2,
+   "frase": "The old car: a nineteen fifty-nine Chevrolet Bel Air, with no crumple zone at all.",
+   "lugar": "laboratorio",
+   "tipo": "orbitar",
+   "objetivo": "belair",
+   "dist": [
+    6.5,
+    6.0
+   ],
+   "angulo": [
+    -120,
+    -40
+   ],
+   "altura": [
+    1.8,
+    1.2
+   ],
+   "lente": 35,
+   "rayos_x": true,
+   "resaltar": [
+    "chasis_belair"
+   ],
+   "fantasma": 3.0
+  },
+  {
+   "id": "t50",
+   "dur": 4.33,
+   "frase": "That same year, Mercedes-Benz started selling the first car built with one.",
+   "video": "graficos/g11_mercedes_1959.mp4"
+  },
+  {
+   "id": "t51",
+   "dur": 4.19,
+   "frase": "The new one: a two thousand nine Chevrolet Malibu, fifty years younger.",
+   "lugar": "laboratorio",
+   "tipo": "orbitar",
+   "objetivo": "malibu",
+   "dist": [
+    5.5,
+    5.0
+   ],
+   "angulo": [
+    -45,
+    -130
+   ],
+   "altura": [
+    0.9,
+    0.8
+   ],
+   "lente": 35
+  },
+  {
+   "id": "t52a",
+   "dur": 3.12,
+   "frase": "Front to front, slightly offset, at sixty-four kilometers an hour.",
+   "lugar": "laboratorio",
+   "tipo": "desde_arriba",
+   "objetivo": "pista",
+   "dist": [
+    1.0,
+    1.0
+   ],
+   "angulo": [
+    0,
+    10
+   ],
+   "altura": [
+    13.0,
+    12.0
+   ],
+   "lente": 30,
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    -110,
+    -40
+   ]
+  },
+  {
+   "id": "t52b",
+   "dur": 2.55,
+   "frase": "Like falling five stories.",
+   "video": "graficos/g12_cinco_pisos.mp4"
+  },
+  {
+   "id": "t53",
+   "dur": 3.06,
+   "frase": "Each dummy sits exactly where you're sitting now.",
+   "lugar": "laboratorio",
+   "tipo": "acercar",
+   "objetivo": "maniqui_belair",
+   "dist": [
+    2.2,
+    1.0
+   ],
+   "angulo": [
+    80,
+    90
+   ],
+   "altura": [
+    0.1,
+    0.0
+   ],
+   "lente": 40,
+   "clip": 0.02,
+   "nota": "angulo espejado: el maniqui del Bel Air va del lado +X (lado abierto de la pista)"
+  },
+  {
+   "id": "t54",
+   "dur": 3.35,
+   "frase": "In the Bel Air, the crash has nowhere to go but the cabin.",
+   "lugar": "laboratorio",
+   "tipo": "fija",
+   "objetivo": "pista",
+   "dist": [
+    9.0,
+    8.5
+   ],
+   "angulo": [
+    -90,
+    -88
+   ],
+   "altura": [
+    0.4,
+    0.4
+   ],
+   "lente": 35,
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    -15,
+    80
+   ],
+   "golpes": [
+    0.5
+   ]
+  },
+  {
+   "id": "t55a",
+   "dur": 2.64,
+   "frase": "The floor at the dummy's feet is pushed back sixty-two centimeters.",
+   "lugar": "laboratorio",
+   "tipo": "acercar",
+   "objetivo": "pies_belair",
+   "dist": [
+    6.5,
+    5.5
+   ],
+   "angulo": [
+    80,
+    100
+   ],
+   "altura": [
+    2.6,
+    2.2
+   ],
+   "lente": 40,
+   "clip": 0.02,
+   "rayos_x": true,
+   "resaltar": [
+    "piso_belair"
+   ],
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    10,
+    90
+   ],
+   "nota": "lado +X y mas lejos: de cerca el piso llenaba el cuadro | altura 1.3..1.0: mirar el piso desde arriba para que se lea la estructura",
+   "fantasma": 3.0
+  },
+  {
+   "id": "t55b",
+   "dur": 2.71,
+   "frase": "Almost the length of your arm.",
+   "video": "graficos/g13_62cm_brazo.mp4"
+  },
+  {
+   "id": "t56a",
+   "dur": 2.09,
+   "frase": "In the Malibu, it moves seven centimeters.",
+   "lugar": "laboratorio",
+   "tipo": "fija",
+   "objetivo": "pies_malibu",
+   "dist": [
+    6.5,
+    5.5
+   ],
+   "angulo": [
+    -90,
+    -75
+   ],
+   "altura": [
+    2.6,
+    2.2
+   ],
+   "lente": 40,
+   "clip": 0.02,
+   "rayos_x": true,
+   "resaltar": [
+    "piso_malibu",
+    "jaula_malibu"
+   ],
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    10,
+    90
+   ],
+   "nota": "mas lejos: de cerca el piso llenaba el cuadro | altura 1.3..1.0: mirar el piso desde arriba para que se lea la estructura",
+   "fantasma": 3.0
+  },
+  {
+   "id": "t56b",
+   "dur": 1.91,
+   "frase": "The width of your palm.",
+   "video": "graficos/g14_7cm_palma.mp4"
+  },
+  {
+   "id": "t57",
+   "dur": 3.05,
+   "frase": "In the Bel Air, the dummy's head hits something hard.",
+   "lugar": "laboratorio",
+   "tipo": "fija",
+   "objetivo": "maniqui_belair",
+   "dist": [
+    1.4,
+    1.2
+   ],
+   "angulo": [
+    85,
+    95
+   ],
+   "altura": [
+    0.1,
+    0.05
+   ],
+   "lente": 40,
+   "clip": 0.02,
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    40,
+    75
+   ],
+   "golpes": [
+    2.2
+   ],
+   "nota": "corte en el contacto | angulo espejado: maniqui del Bel Air del lado +X"
+  },
+  {
+   "id": "t58",
+   "dur": 3.49,
+   "frase": "In the Malibu, the head never touches anything hard at all.",
+   "lugar": "laboratorio",
+   "tipo": "orbitar",
+   "objetivo": "maniqui_malibu",
+   "dist": [
+    2.7,
+    2.3
+   ],
+   "angulo": [
+    -100,
+    -80
+   ],
+   "altura": [
+    0.55,
+    0.5
+   ],
+   "lente": 35,
+   "clip": 0.02,
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    30,
+    80
+   ],
+   "corte_malibu": true
+  },
+  {
+   "id": "t59",
+   "dur": 3.77,
+   "frase": "And the force on the old dummy's chest is about twice as high.",
+   "video": "graficos/g15_pecho_doble.mp4"
+  },
+  {
+   "id": "t60",
+   "dur": 3.42,
+   "frase": "The tank is rated poor in every single category.",
+   "video": "graficos/g16_notas_iihs.mp4"
+  },
+  {
+   "id": "t61",
+   "dur": 2.58,
+   "frase": "But the Malibu isn't soft everywhere.",
+   "lugar": "laboratorio",
+   "tipo": "alejar",
+   "objetivo": "malibu",
+   "dist": [
+    3.5,
+    5.5
+   ],
+   "angulo": [
+    -150,
+    -130
+   ],
+   "altura": [
+    1.0,
+    1.4
+   ],
+   "lente": 35,
+   "acciones": [
+    "lab_choque"
+   ],
+   "ms": [
+    300,
+    320
+   ],
+   "nota": "frente destrozado, cabina entera"
+  },
+  {
+   "id": "t62",
+   "dur": 5.53,
+   "frase": "The cabin around you is reinforced, so the front can fold without the folding ever reaching you.",
+   "lugar": "carretera",
+   "tipo": "orbitar",
+   "objetivo": "cabina",
+   "dist": [
+    4.5,
+    4.2
+   ],
+   "angulo": [
+    -150,
+    -60
+   ],
+   "altura": [
+    2.0,
+    1.4
+   ],
+   "lente": 35,
+   "rayos_x": true,
+   "resaltar": [
+    "jaula"
+   ],
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    0,
+    90
+   ]
+  },
+  {
+   "id": "t63",
+   "dur": 4.82,
+   "frase": "Every millisecond of this is timed for one kind of driver: one wearing a belt.",
+   "lugar": "carretera",
+   "tipo": "alejar",
+   "objetivo": "auto",
+   "dist": [
+    3.0,
+    7.0
+   ],
+   "angulo": [
+    80,
+    110
+   ],
+   "altura": [
+    0.8,
+    2.5
+   ],
+   "lente": 35,
+   "rayos_x": true,
+   "resaltar": [
+    "zona_deformacion",
+    "sensor",
+    "pretensor",
+    "bolsa",
+    "limitador"
+   ],
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    0,
+    110
+   ]
+  },
+  {
+   "id": "t64",
+   "dur": 5.14,
+   "frase": "Without it, nothing holds you back before the bag fires, and you can be too close when it opens.",
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "cabeza",
+   "dist": [
+    1.5,
+    1.3
+   ],
+   "angulo": [
+    100,
+    90
+   ],
+   "altura": [
+    0.1,
+    0.05
+   ],
+   "lente": 35,
+   "clip": 0.02,
+   "acciones": [
+    "choque_sin_cinturon"
+   ],
+   "ms": [
+    0,
+    32
+   ],
+   "cara": "terror",
+   "nota": "corte cuando la bolsa empieza a abrirse; sin impacto"
+  },
+  {
+   "id": "t65",
+   "dur": 6.8,
+   "frase": "Of the people killed by the airbag itself, mostly in low-speed crashes, more than eight in ten weren't buckled properly.",
+   "video": "graficos/g17_ocho_de_diez.mp4"
+  },
+  {
+   "id": "t66",
+   "dur": 4.06,
+   "frase": "Buckled, your risk of dying in the front seat drops by almost half.",
+   "video": "graficos/g18_riesgo_mitad.mp4"
+  },
+  {
+   "id": "t67",
+   "dur": 4.04,
+   "frase": "The belt is the one part of all this that your car can't do for you.",
+   "lugar": "carretera",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "dist": [
+    0.9,
+    0.85
+   ],
+   "angulo": [
+    55,
+    50
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "lente": 40,
+   "clip": 0.01,
+   "seguir": true,
+   "acciones": [
+    "conducir"
+   ],
+   "cara": "seco",
+   "nota": "abrochado, conduciendo; mira a cámara"
+  },
+  {
+   "id": "t68",
+   "dur": 5.2,
+   "frase": "If you'd like to see what the next machine you trust is quietly doing to keep you alive, subscribe.",
+   "lugar": "carretera",
+   "tipo": "subir",
+   "objetivo": "auto",
+   "dist": [
+    8.0,
+    12.0
+   ],
+   "angulo": [
+    170,
+    180
+   ],
+   "altura": [
+    0.6,
+    6.0
+   ],
+   "lente": 30,
+   "acciones": [
+    "conducir"
+   ],
+   "nota": "el auto se aleja hacia el sol bajo; el muro fuera de cuadro"
+  }
+ ]
+}

@@ -33,6 +33,9 @@ Cada video tiene su archivo en render/miniaturas/<video>.json (no hay nada del v
                      cuadro sin pasar de `alto` (0.85 si no se dice), y se corre para que su centro caiga en (centro_x, centro_y). Sirve igual para
                      un camión que para una licuadora.
   encuadre "foco":   la cámara se pone a `desde` metros del foco y mira a foco + `mira`.
+                     Opcional: `pos_foco` [x, y] (0..1 desde arriba a la izquierda) pone el foco ahí en la foto
+                     sin cambiar el ángulo; `inclinar` (grados) gira la cámara sobre su eje.
+  marca:             objeto al que apuntan flecha y círculo (si no, el foco de la toma).
   perfil: "base" (la escena como está) o uno de render_camion_30s.PERFILES ("estudio": fondo liso).
   rayos: fuerza la propiedad de objeto "rayos" en ese cuadro (si la escena la usa).
   cara / mirada: solo si hay personaje MPFB (escenas/personaje.py).
@@ -49,7 +52,8 @@ import sys
 import time
 
 import bpy
-from mathutils import Vector
+import numpy as np
+from mathutils import Euler, Vector
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(AQUI)
@@ -64,6 +68,7 @@ def args():
     p.add_argument("--tomas", default="", help="nombres separados por espacio (vacío = todas)")
     p.add_argument("--muestras", type=int, default=64)
     p.add_argument("--porcentaje", type=int, default=100)
+    p.add_argument("--log", default="", help="archivo de log (termina en FIN OK / FIN ERROR; el Blender de la Store no devuelve salida)")
     return p.parse_args(argv)
 
 
@@ -76,7 +81,7 @@ def personaje_objs():
 def sujeto(cfg):
     """Lo que la miniatura no debe tapar."""
     col = bpy.data.collections.get("sujeto")
-    if col:
+    if col and not cfg.get("sujeto", {}).get("forzar"):   # "forzar": la regla manda aunque exista la colección
         objs = set(col.all_objects)
     else:
         regla = cfg.get("sujeto", {})
@@ -91,8 +96,14 @@ def sujeto(cfg):
         if prefijos:
             objs |= {o for o in bpy.data.objects if o.name.startswith(prefijos)}
         objs |= {bpy.data.objects[n] for n in regla.get("objetos", []) if n in bpy.data.objects}
+        for n in regla.get("hijos_de", []):   # un objeto raíz y todo lo que cuelga de él (un auto entero)
+            if n in bpy.data.objects:
+                objs |= {bpy.data.objects[n], *bpy.data.objects[n].children_recursive}
+            else:
+                print(f"aviso: no existe el objeto {n!r}", flush=True)
     for rig in (o for o in bpy.data.objects if o.type == "ARMATURE"):
         objs |= {rig, *rig.children_recursive}
+    objs = {o for o in objs if not o.name.startswith("telon")}  # el telón negro es fondo, no sujeto
     if not any(o.type == "MESH" for o in objs):
         raise SystemExit("El sujeto está vacío: pon los objetos en una colección 'sujeto' o llena "
                          "\"sujeto\" en la configuración del video.")
@@ -172,6 +183,12 @@ def encuadrar_foco(cam, toma, cfg):
     cam.location = foco + Vector(toma["desde"])
     mirar(cam, foco + Vector(toma.get("mira", (0, 0, 0))))
     cam.data.shift_x = cam.data.shift_y = 0.0
+    if toma.get("pos_foco"):  # dónde cae el foco en la foto, (x, y) de 0 a 1 desde arriba a la izquierda
+        cam.data.shift_x = 0.5 - toma["pos_foco"][0]
+        cam.data.shift_y = (toma["pos_foco"][1] - 0.5) * 9 / 16
+    if toma.get("inclinar"):  # giro de la cámara sobre su eje, en grados (fotos en diagonal)
+        cam.rotation_euler = (cam.rotation_euler.to_quaternion()
+                              @ Euler((0, 0, math.radians(toma["inclinar"]))).to_quaternion()).to_euler()
 
 
 # ---------------------------------------------------------------- ajustes de la escena
@@ -211,28 +228,60 @@ def mascara(sc, cfg, ruta):
     antes = dict(engine=r.engine, film=r.film_transparent, pct=r.resolution_percentage,
                  modo=r.image_settings.color_mode, ruta=r.filepath)
     mios = sujeto(cfg)
-    ocultos = [o for o in bpy.data.objects if o not in mios and not o.hide_render and o.type != "CAMERA"]
-    for o in ocultos:
+    # un telón oscuro de fondo tapa lo que hay detrás: se deja visible, pintado de negro, y se borra de la máscara
+    telones = [o for o in bpy.data.objects if o.name.startswith("telon") and not o.hide_render]
+    ocultos = [o for o in bpy.data.objects if o not in mios and o not in telones and not o.hide_render
+               and o.type != "CAMERA"]
+    colores = {o: tuple(o.color) for o in list(mios) + telones}
+    for o in mios:
+        o.color = (1, 1, 1, 1)
+    for o in telones:
+        o.color = (0, 0, 0, 1)
+    sh = sc.display.shading
+    shading = (sh.light, sh.color_type)
+    sh.light, sh.color_type = "FLAT", "OBJECT"
+    acciones = {}
+    for o in ocultos:  # la animación (ocultar/mostrar piezas) pisaría hide_render: se quita un momento
+        if o.animation_data and o.animation_data.action:
+            acciones[o] = o.animation_data.action
+            o.animation_data.action = None
         o.hide_render = True
+    comp = r.use_compositing  # el brillo (bloom) del compositor ensucia el alfa de la máscara
+    r.use_compositing = False
     r.engine = "BLENDER_WORKBENCH"
     r.film_transparent = True
     r.resolution_percentage = 50
     r.image_settings.color_mode = "RGBA"
     r.filepath = ruta
     bpy.ops.render.render(write_still=True)
+    sh.light, sh.color_type = shading
+    for o, c in colores.items():
+        o.color = c
+    if telones:
+        img = bpy.data.images.load(ruta)
+        px = np.array(img.pixels[:], dtype=np.float32).reshape(-1, 4)
+        px[:, 3] *= px[:, 0] > 0.5
+        img.pixels = px.ravel().tolist()
+        img.filepath_raw, img.file_format = ruta, "PNG"
+        img.save()
+        bpy.data.images.remove(img)
     for o in ocultos:
         o.hide_render = False
+        if o in acciones:
+            o.animation_data.action = acciones[o]
+    sc.frame_set(sc.frame_current)
     r.engine, r.film_transparent, r.resolution_percentage = antes["engine"], antes["film"], antes["pct"]
+    r.use_compositing = comp
     r.image_settings.color_mode, r.filepath = antes["modo"], antes["ruta"]
 
 
-def datos_toma(cam, cfg, ruta):
+def datos_toma(cam, cfg, ruta, sin_personaje=False):
     """Dónde caen el foco y el personaje en la foto (0..1, desde arriba a la izquierda)."""
     f = _proyectar(cam, [punto_foco(cfg)])[0]
     datos = dict(foco=[round(f.x, 4), round(1 - f.y, 4)],
                  foco_visible=bool(0 <= f.x <= 1 and 0 <= f.y <= 1 and f.z > 0))
     gente = personaje_objs()
-    if gente:
+    if gente and not sin_personaje:   # "sin_personaje": la miniatura apunta al foco, no al cuerpo entero
         pr = _proyectar(cam, [o.matrix_world @ Vector(c) for o in gente for c in o.bound_box])
         datos["personaje"] = [round(min(p.x for p in pr), 4), round(1 - max(p.y for p in pr), 4),
                               round(max(p.x for p in pr), 4), round(1 - min(p.y for p in pr), 4)]
@@ -303,21 +352,48 @@ def main():
         r.image_settings.color_mode = "RGBA" if trans else "RGB"
         for nombre_obj in ("domo_estudio", "piso_estudio"):
             o = bpy.data.objects.get(nombre_obj)
-            if o:
+            if o and toma.get("estudio", True):   # "estudio": false = la escena ya trae su propio lugar (no tocar el domo)
                 o.hide_render = trans
+        if toma.get("brillo_llamas"):  # sube la emisión de las llamas (materiales tf_llama*) solo en esta foto
+            for m in bpy.data.materials:
+                if m.node_tree and m.name.startswith("tf_llama"):
+                    for n in m.node_tree.nodes:
+                        if n.type == "EMISSION":
+                            n.inputs["Strength"].default_value *= toma["brillo_llamas"]
+            toma = {**toma, "brillo_llamas": 0}
         cam.data.lens = toma.get("lente", 35)
         encuadre = toma.get("encuadre", "sujeto")
         cfg_t = {**cfg, "foco": toma.get("foco", cfg.get("foco"))}  # cada toma puede apuntar a otro foco
+        cfg_m = {**cfg, "foco": toma.get("marca", cfg_t["foco"])}  # "marca": a qué apuntan flecha y círculo
+        cfg_u = cfg
+        if toma.get("sujeto"):   # la toma trae su propia regla de sujeto (p. ej. otro lugar de la escena)
+            cfg_u = {**cfg, "sujeto": toma["sujeto"]}
+            cfg_t, cfg_m = {**cfg_t, "sujeto": toma["sujeto"]}, {**cfg_m, "sujeto": toma["sujeto"]}
         (encuadrar_sujeto if encuadre == "sujeto" else encuadrar_foco)(cam, toma, cfg_t)
         base = os.path.join(os.path.abspath(a.salida), nombre)
         r.filepath = base + ".png"
         t1 = time.perf_counter()
         bpy.ops.render.render(write_still=True)
-        mascara(sc, cfg, base + "_mascara.png")
-        datos_toma(cam, cfg_t, base + ".json")
+        mascara(sc, cfg_u, base + "_mascara.png")
+        datos_toma(cam, cfg_m, base + ".json", toma.get("sin_personaje", False))
         print(f"Toma {nombre}: {time.perf_counter() - t1:.1f} s · cámara {tuple(round(v, 2) for v in cam.location)}",
               flush=True)
 
 
+def con_log():
+    ruta = args().log
+    if not ruta:
+        return main()
+    sys.stdout = sys.stderr = log = open(ruta, "w", encoding="utf-8")
+    try:
+        main()
+        print("FIN OK", flush=True)
+    except BaseException:
+        import traceback
+        traceback.print_exc()
+        print("FIN ERROR", flush=True)
+    log.close()
+
+
 if __name__ == "__main__":
-    main()
+    con_log()

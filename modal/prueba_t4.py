@@ -67,7 +67,8 @@ def _preparar():
 
 
 @app.function(image=imagen, gpu="T4", volumes={"/datos": datos}, timeout=4 * 3600,
-              max_containers=10, cpu=4, memory=16384)
+              max_containers=10, cpu=4, memory=16384,
+              scaledown_window=2)   # sin esto Modal deja (y cobra) cada contenedor encendido ~60 s al terminar
 def renderizar(inicio: int, fin: int, motor: str, muestras: int, fps: int = 30, perfil: str = "base",
                escena: str = "camion_30s", rangos: str = "", limite: int = 0):
     """Un contenedor, UNA armada de la escena y uno o varios rangos de cuadros ("a-b c-d"; vacío = inicio-fin).

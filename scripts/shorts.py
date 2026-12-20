@@ -10,6 +10,7 @@ shorts.json:
 
 Qué hace cada Short:
   - la imagen del video acercada (zoom) y encuadrada hacia `centro`, sobre el mismo video difuminado;
+  - en los gráficos 2D ("enteros": [[inicio, fin], ...]) se ve el cuadro completo, para no cortar las letras;
   - el título arriba en Roboto Black (como las miniaturas), los números en amarillo;
   - subtítulos grandes de 1 a 3 palabras, sacados del .srt del video largo: cada frase del .srt se reparte
     entre sus palabras según su largo. Números y palabras de "resaltar" van en amarillo;
@@ -189,10 +190,20 @@ def hacer_short(n, s, final, srt, zoom, salida, tmp):
     bw = int(W * zoom / 2) * 2
     bh = int(bw * 9 / 16 / 2) * 2
     cx = min(max(s.get("centro", 0.5) * bw - W / 2, 0), bw - W)
-    filtro = (f"[0:v]split[a][b];"
+    # "enteros" (shorts.json): momentos del video con gráfico 2D; ahí se ve el cuadro completo, sin acercar
+    marcas, base = [], 0.0
+    for a, z in s["tramos"]:
+        for g0, g1 in s.get("enteros", []):
+            if min(z, g1) > max(a, g0):
+                marcas.append(f"gte(t,{base + max(a, g0) - a - 0.004:.3f})*lt(t,{base + min(z, g1) - a - 0.004:.3f})")
+        base += z - a
+    enteros = "+".join(marcas) or "0"
+    filtro = (f"[0:v]split=3[a][b][g];"
               f"[a]scale=-2:{H},crop={W}:{H},boxblur=28:3,eq=brightness=-0.22[fondo];"
               f"[b]scale={bw}:{bh},crop={W}:{bh}:{cx:.0f}:0[banda];"
-              f"[fondo][banda]overlay=0:{BANDA_Y}[c1];"
+              f"[g]scale={W}:-2,pad={W}:{bh}:0:(oh-ih)/2:color=0x090B0F[entero];"
+              f"[fondo][banda]overlay=0:{BANDA_Y}[c0];"
+              f"[c0][entero]overlay=0:{BANDA_Y}:enable='{enteros}'[c1];"
               f"[c1][1:v]overlay=0:0[c2];"
               f"[2:v]format=rgba,fps=30[subs];[c2][subs]overlay=0:0:shortest=0,format=yuv420p[v]")
     ff("-i", tmp / f"s{n}.mp4", "-i", titulo, "-f", "concat", "-safe", "0", "-i", lista_sub,

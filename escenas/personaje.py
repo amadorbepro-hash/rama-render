@@ -22,7 +22,7 @@ from bl_ext.user_default.mpfb.services.humanservice import HumanService as H
 from bl_ext.user_default.mpfb.services.locationservice import LocationService as L
 from bl_ext.user_default.mpfb.services.targetservice import TargetService as T
 
-NARANJA = (1.0, 0.32, 0.03, 1.0)
+NARANJA = (0.78, 0.18, 0.0, 1.0)
 ESCALA_CABEZA = 1.22
 ESCALA_OJOS = 1.12
 
@@ -171,6 +171,11 @@ def _pintar_playera(obj):
         nt.links.new(origen, tinte.inputs["A"])
         nt.links.new(liso.outputs["Result"], tinte.inputs["B"])
         nt.links.new(tinte.outputs["Result"], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = 0.95      # tela mate: el sol no la lava hacia piel
+        for nom in ("Specular IOR Level", "Specular"):
+            if nom in bsdf.inputs:
+                bsdf.inputs[nom].default_value = 0.0
+                break
 
 
 def _ojos_y_piel(rig, humano):

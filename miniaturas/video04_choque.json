@@ -1,0 +1,128 @@
+{
+ "escena": "ficha:video04_miniaturas",
+ "fps": 24,
+ "foco": "ancla_cabina",
+ "sujeto": {},
+ "tomas": {
+  "A1": {
+   "t": 0.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "foco": "ancla_pista",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "belair_raiz",
+     "malibu_raiz"
+    ]
+   },
+   "desde": [
+    -7.0,
+    -1.0,
+    0.0
+   ],
+   "lente": 28,
+   "pos_foco": [
+    0.5,
+    0.72
+   ],
+   "estudio": false
+  },
+  "A2": {
+   "t": 1.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "foco": "ancla_pista",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "belair_raiz",
+     "malibu_raiz"
+    ]
+   },
+   "desde": [
+    7.5,
+    -1.5,
+    0.3
+   ],
+   "lente": 28,
+   "pos_foco": [
+    0.5,
+    0.72
+   ],
+   "estudio": false
+  },
+  "B1": {
+   "t": 2.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "desde": [
+    6.2,
+    2.6,
+    0.3
+   ],
+   "lente": 38,
+   "pos_foco": [
+    0.55,
+    0.62
+   ],
+   "estudio": false,
+   "marca": "ancla_bolsa",
+   "sin_personaje": true
+  },
+  "B2": {
+   "t": 3.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "desde": [
+    4.2,
+    3.2,
+    0.0
+   ],
+   "lente": 35,
+   "pos_foco": [
+    0.55,
+    0.62
+   ],
+   "estudio": false
+  },
+  "C1": {
+   "t": 4.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "desde": [
+    -4.2,
+    0.8,
+    0.6
+   ],
+   "lente": 35,
+   "pos_foco": [
+    0.45,
+    0.6
+   ],
+   "estudio": false
+  },
+  "C2": {
+   "t": 5.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "desde": [
+    -4.1,
+    3.0,
+    1.0
+   ],
+   "lente": 32,
+   "pos_foco": [
+    0.52,
+    0.62
+   ],
+   "estudio": false
+  }
+ }
+}

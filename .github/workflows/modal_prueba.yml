@@ -57,6 +57,9 @@ permissions:
 env:
   CLAVE_ASSETS: 'video01-assets-v2'
   CLAVE_MPFB: 'mpfb-2.0.18-system-skins02-v1'
+  # Video 4: Toyama XR, Biscayne 1959, Malibu 2009 y sedan rigido; cielo del atardecer.
+  EXTRA_SKETCHFAB: 'a161542c38ac44fca3b1c283f6d986bb 8757da46c69b471b8199ba9caa966bc5 a7ec5eb43b6b4c1f9458e749ac92d354 58c33766470d46e7b2aed542650494e5'
+  EXTRA_POLYHAVEN: 'hdri:bambanani_sunset:2k'
 
 jobs:
   modal:
@@ -78,6 +81,16 @@ jobs:
         with: { path: assets, key: '${{ env.CLAVE_ASSETS }}', fail-on-cache-miss: true }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
+      - name: Descargar modelos y HDRI extra (Sketchfab CC-BY, Poly Haven CC0)
+        env:
+          SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}
+        run: |
+          set -e
+          falta=""
+          for u in $EXTRA_SKETCHFAB; do [ -d "assets/sketchfab/$u" ] || falta="$falta $u"; done
+          if [ -n "$falta" ]; then python3 scripts/descargar_sketchfab.py assets/sketchfab $falta; fi
+          python3 scripts/descargar_polyhaven.py assets/polyhaven $EXTRA_POLYHAVEN
+          ls assets/sketchfab assets/polyhaven
       - name: Instalar Modal
         run: pip install modal
       - name: Subir datos al Volume privado

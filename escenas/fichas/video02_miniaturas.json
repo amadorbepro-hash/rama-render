@@ -2,53 +2,17 @@
  "nombre": "video02_miniaturas",
  "fps": 24,
  "maquina": "turbofan",
+ "config": {"estilo": "real"},
  "personaje": null,
  "tomas": [
-  {
-   "id": "m1",
-   "dur": 2,
-   "tipo": "general",
-   "objetivo": "motor",
-   "acciones": [
-    "corte_100",
-    "girar",
-    "flujo"
-   ]
-  },
-  {
-   "id": "m2",
-   "dur": 2,
-   "tipo": "fija",
-   "objetivo": "ventilador",
-   "acciones": [
-    "corte_0",
-    "girar"
-   ]
-  },
-  {
-   "id": "m3",
-   "dur": 2,
-   "tipo": "fija",
-   "objetivo": "aspa",
-   "luz": "roja",
-   "acciones": [
-    "mostrar_aspa",
-    "corte_100",
-    "girar",
-    "resaltar_turbina_alta"
-   ]
-  },
-  {
-   "id": "m4",
-   "dur": 2,
-   "tipo": "general",
-   "objetivo": "camara",
-   "luz": "calida",
-   "acciones": [
-    "corte_100",
-    "girar",
-    "resaltar_camara"
-   ]
-  }
+  {"id": "m_avion", "dur": 2, "tipo": "fija", "objetivo": "motor",
+   "acciones": ["avion", "corte_0", "girar"]},
+  {"id": "m_abierto", "dur": 2, "tipo": "fija", "objetivo": "motor",
+   "acciones": ["corte_100", "girar", "resaltar_turbina_alta", "resaltar_camara"]},
+  {"id": "m_sin", "dur": 2, "tipo": "fija", "objetivo": "motor",
+   "acciones": ["sin_carcasa", "girar", "resaltar_turbina_alta", "resaltar_camara"]},
+  {"id": "m_aspa", "dur": 2, "tipo": "fija", "objetivo": "aspa",
+   "config": {"transformacion": "Standard", "exposicion": -0.5},
+   "acciones": ["corte_0", "mostrar_aspa"]}
  ]
 }

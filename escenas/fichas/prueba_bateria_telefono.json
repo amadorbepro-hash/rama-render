@@ -1,0 +1,437 @@
+{
+ "nombre": "prueba_bateria_telefono",
+ "fps": 24,
+ "maquina": "bateria_telefono",
+ "personaje": {
+  "pos": [
+   -2.0,
+   1.55,
+   0.0
+  ],
+  "giro": 150
+ },
+ "tomas": [
+  {
+   "id": "a_cuarto",
+   "dur": 1.0,
+   "tipo": "general",
+   "objetivo": "cuarto",
+   "dist": 5.5
+  },
+  {
+   "id": "b_almohada",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "almohada",
+   "dist": 2.2
+  },
+  {
+   "id": "c_mesa",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "mesa",
+   "dist": 1.5,
+   "altura": 0.5
+  },
+  {
+   "id": "d_cable",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "cable",
+   "dist": 0.9,
+   "altura": 0.3
+  },
+  {
+   "id": "e_telefono",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": 0.35,
+   "altura": 0.22
+  },
+  {
+   "id": "f_carga",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "pantalla",
+   "dist": 0.3,
+   "altura": 0.2,
+   "acciones": [
+    "pantalla_cargando"
+   ]
+  },
+  {
+   "id": "g_corta",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "pantalla",
+   "dist": 0.3,
+   "altura": 0.2,
+   "acciones": [
+    "cortar_corriente"
+   ]
+  },
+  {
+   "id": "h_tapa",
+   "dur": 1.5,
+   "tipo": "fija",
+   "objetivo": "bateria_en_telefono",
+   "dist": 0.25,
+   "altura": 0.18,
+   "acciones": [
+    "abrir_tapa"
+   ]
+  },
+  {
+   "id": "i_bolsa",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "bolsa",
+   "dist": 0.14,
+   "altura": 0.1,
+   "angulo": -15
+  },
+  {
+   "id": "j_abrir",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "pila_en_telefono",
+   "dist": 0.18,
+   "altura": 0.13,
+   "angulo": -15,
+   "acciones": [
+    "abrir_capas"
+   ]
+  },
+  {
+   "id": "k_perfil",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "pila_en_telefono",
+   "dist": 0.14,
+   "altura": 0.012,
+   "angulo": 0
+  },
+  {
+   "id": "l_anodo",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "anodo",
+   "dist": 0.07,
+   "altura": 0.05,
+   "angulo": -30
+  },
+  {
+   "id": "m_separador",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "separador",
+   "dist": 0.05,
+   "altura": 0.04,
+   "angulo": -30
+  },
+  {
+   "id": "n_catodo",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "catodo",
+   "dist": 0.05,
+   "altura": 0.04,
+   "angulo": -30
+  },
+  {
+   "id": "o_iones_carga",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "pila_en_telefono",
+   "dist": 0.16,
+   "altura": 0.1,
+   "angulo": -15,
+   "acciones": [
+    "iones_carga"
+   ]
+  },
+  {
+   "id": "p_iones_uso",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "pila_en_telefono",
+   "dist": 0.16,
+   "altura": 0.1,
+   "angulo": -15,
+   "acciones": [
+    "iones_uso"
+   ]
+  },
+  {
+   "id": "q_pelo",
+   "dur": 1.5,
+   "tipo": "fija",
+   "objetivo": "pelo",
+   "dist": 0.17,
+   "altura": 0.09,
+   "acciones": [
+    "mostrar_pelo"
+   ],
+   "angulo": -25
+  },
+  {
+   "id": "r_poro",
+   "dur": 1.5,
+   "tipo": "fija",
+   "objetivo": "poro",
+   "dist": 0.06,
+   "altura": 0.04,
+   "angulo": -20,
+   "acciones": [
+    "poro_chispa"
+   ]
+  },
+  {
+   "id": "s_pelicula",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "anodo",
+   "dist": 0.08,
+   "altura": 0.05,
+   "angulo": -30,
+   "acciones": [
+    "pelicula_anodo_rompe"
+   ]
+  },
+  {
+   "id": "t_calor90",
+   "dur": 1.5,
+   "tipo": "fija",
+   "objetivo": "pila_en_telefono",
+   "dist": 0.18,
+   "altura": 0.13,
+   "angulo": -15,
+   "acciones": [
+    "calor_90"
+   ]
+  },
+  {
+   "id": "u_calor110",
+   "dur": 1.5,
+   "tipo": "fija",
+   "objetivo": "pila_en_telefono",
+   "dist": 0.18,
+   "altura": 0.13,
+   "angulo": -15,
+   "acciones": [
+    "calor_110"
+   ]
+  },
+  {
+   "id": "v_calor130",
+   "dur": 1.5,
+   "tipo": "fija",
+   "objetivo": "pila_en_telefono",
+   "dist": 0.18,
+   "altura": 0.13,
+   "angulo": -15,
+   "acciones": [
+    "calor_130"
+   ]
+  },
+  {
+   "id": "w_calor200",
+   "dur": 1.5,
+   "tipo": "fija",
+   "objetivo": "pila_en_telefono",
+   "dist": 0.18,
+   "altura": 0.13,
+   "angulo": -15,
+   "acciones": [
+    "calor_200"
+   ]
+  },
+  {
+   "id": "x_derrite",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "separador",
+   "dist": 0.07,
+   "altura": 0.05,
+   "angulo": -30,
+   "acciones": [
+    "separador_derrite"
+   ]
+  },
+  {
+   "id": "y_fuga",
+   "dur": 2.5,
+   "tipo": "fija",
+   "objetivo": "pila_en_telefono",
+   "dist": 0.2,
+   "altura": 0.14,
+   "angulo": -15,
+   "acciones": [
+    "fuga"
+   ]
+  },
+  {
+   "id": "ya_fuga_fin",
+   "dur": 0.5,
+   "tipo": "fija",
+   "objetivo": "pila_en_telefono",
+   "dist": 0.2,
+   "altura": 0.14,
+   "angulo": -15
+  },
+  {
+   "id": "yb_hinchar",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": 0.3,
+   "altura": 0.12,
+   "acciones": [
+    "hinchar"
+   ]
+  },
+  {
+   "id": "yc_hinchado",
+   "dur": 0.5,
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": 0.3,
+   "altura": 0.12
+  },
+  {
+   "id": "za_sano",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": 0.35,
+   "altura": 0.22,
+   "acciones": [
+    "telefono_sano"
+   ]
+  },
+  {
+   "id": "zb_tel_calor",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": 0.3,
+   "altura": 0.14,
+   "acciones": [
+    "telefono_calor"
+   ]
+  },
+  {
+   "id": "zc_tel_fuga",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": 0.3,
+   "altura": 0.14,
+   "acciones": [
+    "telefono_fuga"
+   ]
+  },
+  {
+   "id": "zd_tel_fuga_fin",
+   "dur": 0.5,
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": 0.3,
+   "altura": 0.14
+  },
+  {
+   "id": "ze_rayos",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "bateria_en_telefono",
+   "dist": 0.25,
+   "altura": 0.15,
+   "rayos_x": true
+  },
+  {
+   "id": "zf_cabina",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "cabina",
+   "dist": 5.0,
+   "altura": 0.4
+  },
+  {
+   "id": "zg_pasillo",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "pasillo",
+   "dist": 3.5,
+   "altura": 0.2
+  },
+  {
+   "id": "zh_ventanilla",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "ventanilla",
+   "dist": 2.2,
+   "altura": 0.2,
+   "angulo": -75
+  },
+  {
+   "id": "zi_asiento",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "asiento_humo",
+   "dist": 0.6,
+   "altura": 0.35,
+   "angulo": 55
+  },
+  {
+   "id": "zj_humo",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "asiento_humo",
+   "dist": 0.7,
+   "altura": 0.35,
+   "angulo": 55,
+   "acciones": [
+    "humo_cabina"
+   ]
+  },
+  {
+   "id": "zk_puerta",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "puerta_cabina",
+   "dist": 3.8,
+   "altura": 0.6,
+   "angulo": 70
+  },
+  {
+   "id": "zl_puerta2",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "puerta_cabina",
+   "dist": 2.0,
+   "altura": 0.2,
+   "angulo": -30
+  },
+  {
+   "id": "zm_tel_sano_cierre",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": 0.3,
+   "altura": 0.14,
+   "acciones": [
+    "telefono_sano"
+   ]
+  },
+  {
+   "id": "zn_persona",
+   "dur": 1.0,
+   "tipo": "fija",
+   "objetivo": "mesa",
+   "dist": 2.6,
+   "altura": 0.8,
+   "angulo": 25
+  }
+ ]
+}

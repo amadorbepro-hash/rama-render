@@ -1,0 +1,419 @@
+{
+"nombre": "prueba_viaje_piezas",
+"fps": 24,
+"maquina": "bateria_telefono",
+"maquinas_extra": [
+"bateria_viaje"
+],
+"personaje": null,
+"tomas": [
+{
+"id": "p01",
+"dur": 2.33,
+"tipo": "fija",
+"objetivo": "micro_perfora",
+"dist": [
+6.5,
+4.6
+],
+"altura": [
+0.7,
+0.7
+],
+"angulo": [
+-32,
+-26
+],
+"lente": 36,
+"fstop": 2.4,
+"clip": 0.05,
+"acciones": [
+"micro_perfora"
+]
+},
+{
+"id": "p02",
+"dur": 1.89,
+"tipo": "fija",
+"objetivo": "micro_poros_calientes",
+"dist": [
+8.0,
+7.0
+],
+"altura": [
+0.6,
+0.6
+],
+"angulo": [
+-32,
+-32
+],
+"lente": 36,
+"fstop": 2.6,
+"clip": 0.05,
+"acciones": [
+"micro_poros_calientes"
+]
+},
+{
+"id": "p03",
+"dur": 1.75,
+"tipo": "fija",
+"objetivo": "micro_poros_cierran",
+"dist": [
+8.0,
+7.0
+],
+"altura": [
+0.6,
+0.6
+],
+"angulo": [
+-32,
+-32
+],
+"lente": 36,
+"fstop": 2.6,
+"clip": 0.05,
+"acciones": [
+"micro_poros_cierran"
+]
+},
+{
+"id": "p04",
+"dur": 3.05,
+"tipo": "fija",
+"objetivo": "micro_poros_juntan",
+"dist": [
+8.0,
+7.0
+],
+"altura": [
+0.6,
+0.6
+],
+"angulo": [
+-32,
+-32
+],
+"lente": 36,
+"fstop": 2.6,
+"clip": 0.05,
+"acciones": [
+"micro_poros_juntan"
+]
+},
+{
+"id": "p05",
+"dur": 3.28,
+"tipo": "fija",
+"objetivo": "micro_arco",
+"dist": [
+2.0,
+1.7
+],
+"altura": [
+0.0,
+0.0
+],
+"angulo": [
+0,
+0
+],
+"lente": 70,
+"fstop": 2.8,
+"clip": 0.05,
+"acciones": [
+"micro_arco"
+]
+},
+{
+"id": "p06",
+"dur": 5.38,
+"tipo": "fija",
+"objetivo": "micro_pila_engorda",
+"dist": [
+5.5,
+7.5
+],
+"altura": [
+0.5,
+1.5
+],
+"angulo": [
+10,
+10
+],
+"lente": 36,
+"fstop": 3.0,
+"clip": 0.05,
+"acciones": [
+"micro_pila_engorda"
+]
+},
+{
+"id": "p07",
+"dur": 3.55,
+"tipo": "fija",
+"objetivo": "micro_ola",
+"dist": [
+5.5,
+5.5
+],
+"altura": [
+0.3,
+0.3
+],
+"angulo": [
+-25,
+25
+],
+"lente": 36,
+"fstop": 2.5,
+"clip": 0.05,
+"acciones": [
+"micro_ola"
+]
+},
+{
+"id": "p08",
+"dur": 3.69,
+"tipo": "fija",
+"objetivo": "micro_cadena",
+"dist": [
+5.5,
+6.5
+],
+"altura": [
+0.0,
+0.5
+],
+"angulo": [
+10,
+10
+],
+"lente": 36,
+"fstop": 2.5,
+"clip": 0.05,
+"acciones": [
+"micro_cadena"
+]
+},
+{
+"id": "p09",
+"dur": 2.4,
+"tipo": "fija",
+"objetivo": "micro_pila_blanca",
+"dist": [
+5.5,
+7.5
+],
+"altura": [
+0.3,
+0.3
+],
+"angulo": [
+0,
+0
+],
+"lente": 36,
+"fstop": 2.5,
+"clip": 0.05,
+"acciones": [
+"micro_pila_blanca"
+]
+},
+{
+"id": "p10",
+"dur": 3.1,
+"tipo": "fija",
+"objetivo": "micro_tocarse",
+"dist": [
+2.4,
+2.0
+],
+"altura": [
+0.0,
+0.0
+],
+"angulo": [
+0,
+0
+],
+"lente": 70,
+"fstop": 2.8,
+"clip": 0.05,
+"acciones": [
+"micro_tocarse"
+]
+},
+{
+"id": "p11",
+"dur": 4.05,
+"tipo": "fija",
+"objetivo": "micro_meter_separador",
+"dist": [
+8,
+8
+],
+"altura": [
+0.8,
+0.8
+],
+"angulo": [
+-32,
+-32
+],
+"lente": 36,
+"fstop": 2.6,
+"clip": 0.05,
+"acciones": [
+"micro_meter_separador"
+]
+},
+{
+"id": "p12",
+"dur": 3.53,
+"tipo": "fija",
+"objetivo": "micro_liquido",
+"dist": [
+5.5,
+4.5
+],
+"altura": [
+0.0,
+0.0
+],
+"angulo": [
+0,
+0
+],
+"lente": 45,
+"fstop": 4.0,
+"clip": 0.05,
+"acciones": [
+"micro_liquido"
+]
+},
+{
+"id": "p13",
+"dur": 2.4,
+"tipo": "fija",
+"objetivo": "micro_liquido_separador",
+"dist": [
+5.5,
+4.5
+],
+"altura": [
+0.0,
+0.0
+],
+"angulo": [
+0,
+0
+],
+"lente": 45,
+"fstop": 4.0,
+"clip": 0.05,
+"acciones": [
+"micro_liquido_separador"
+]
+},
+{
+"id": "p14",
+"dur": 3.6,
+"tipo": "fija",
+"objetivo": "micro_sei_entra",
+"dist": [
+5.0,
+4.0
+],
+"altura": [
+2.2,
+1.4
+],
+"angulo": [
+0,
+0
+],
+"lente": 36,
+"fstop": 1.6,
+"clip": 0.05,
+"acciones": [
+"micro_sei_entra"
+]
+},
+{
+"id": "p15",
+"dur": 4.61,
+"tipo": "fija",
+"objetivo": "micro_sei_grieta",
+"dist": [
+4.5,
+3.0
+],
+"altura": [
+1.8,
+1.2
+],
+"angulo": [
+0,
+15
+],
+"lente": 36,
+"fstop": 1.6,
+"clip": 0.05,
+"acciones": [
+"micro_sei_grieta"
+]
+},
+{
+"id": "p16",
+"dur": 1.79,
+"tipo": "fija",
+"objetivo": "micro_catodo",
+"dist": [
+4.6,
+3.8
+],
+"altura": [
+0.8,
+0.6
+],
+"angulo": [
+-20,
+-5
+],
+"lente": 36,
+"fstop": 2.2,
+"clip": 0.05,
+"acciones": [
+"micro_catodo"
+]
+},
+{
+"id": "p17",
+"dur": 3.36,
+"tipo": "fija",
+"objetivo": "micro_oxigeno",
+"dist": [
+4.6,
+3.8
+],
+"altura": [
+0.8,
+0.6
+],
+"angulo": [
+-20,
+-5
+],
+"lente": 36,
+"fstop": 2.2,
+"clip": 0.05,
+"acciones": [
+"micro_oxigeno"
+]
+}
+]
+}

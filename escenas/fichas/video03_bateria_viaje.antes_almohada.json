@@ -1,0 +1,2310 @@
+{
+ "nombre": "video03_bateria_viaje",
+ "fps": 24,
+ "maquina": "bateria_telefono",
+ "maquinas_extra": [
+  "bateria_viaje",
+  "bateria_macro"
+ ],
+ "personaje": {
+  "pos": [
+   -2.0,
+   1.55,
+   0.0
+  ],
+  "giro": 150
+ },
+ "nota": "v2 solo piezas buenas (director, 2026-12-14). Mismas frases y dur que video03_bateria.json (t28 partida en t28a+t28b = 2.98 s). 'calor_nivel' [inicio, fin] es un parámetro NUEVO (0 azul frío, 0.3 = 90 °C ámbar, 0.45 = 110, 0.65 = 130 naranja, 0.85-1.0 = 200 ámbar blanco sin quemar, KE <= 0.3); hasta que exista se ignora. Zonas micro: la acción va en UNA toma; las demás tomas del mismo lugar van sin acción. Render por grupos de 2-4 tomas en las zonas de membrana (t10, t28a, t34, t35, t39, t42, t43, t58, t59). Ver viaje_mapa.md, sección v2.",
+ "tomas": [
+  {
+   "id": "t01",
+   "dur": 2.6,
+   "frase": "Your phone is on the pillow next to you,",
+   "tipo": "acercar",
+   "objetivo": "telefono",
+   "dist": [
+    0.8,
+    0.6
+   ],
+   "altura": [
+    0.3,
+    0.25
+   ],
+   "angulo": [
+    -10,
+    5
+   ],
+   "acciones": [
+    "telefono_fuga"
+   ],
+   "golpes": [
+    1.8
+   ],
+   "lente": 70,
+   "fstop": 5.6,
+   "clip": 0.005
+  },
+  {
+   "id": "t02",
+   "dur": 1.98,
+   "frase": "plugged in for the night.",
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": [
+    0.308,
+    0.224
+   ],
+   "altura": [
+    0.084,
+    0.056
+   ],
+   "angulo": [
+    -35,
+    -20
+   ],
+   "lente": 70,
+   "fstop": 11,
+   "clip": 0.005,
+   "luz": "azul",
+   "acciones": [
+    "telefono_sano"
+   ],
+   "nota": "conector USB-C enchufado en primer plano"
+  },
+  {
+   "id": "t03",
+   "dur": 4.75,
+   "frase": "Inside it, a flat battery holds all the energy for your whole day.",
+   "tipo": "acercar",
+   "objetivo": "telefono",
+   "dist": [
+    0.84,
+    0.448
+   ],
+   "altura": [
+    0.326,
+    0.179
+   ],
+   "angulo": [
+    10,
+    0
+   ],
+   "lente": 70,
+   "fstop": 5.6,
+   "clip": 0.005,
+   "luz": "azul"
+  },
+  {
+   "id": "t04",
+   "dur": 3.64,
+   "frase": "What keeps that energy from coming out all at once?",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "dormido",
+   "dist": [
+    1.4,
+    1.2
+   ],
+   "angulo": [
+    145,
+    155
+   ],
+   "lente": 65,
+   "luz": "azul",
+   "nota": "CARA 1 de 3"
+  },
+  {
+   "id": "t05",
+   "dur": 3.42,
+   "frase": "If it ever did, how much warning would you get?",
+   "tipo": "general",
+   "objetivo": "cuarto",
+   "dist": [
+    5.5,
+    5.0
+   ],
+   "altura": [
+    1.8,
+    1.6
+   ],
+   "angulo": [
+    20,
+    10
+   ],
+   "luz": "azul"
+  },
+  {
+   "id": "t06",
+   "dur": 2.61,
+   "frase": "And what actually happens inside that battery",
+   "tipo": "orbitar",
+   "objetivo": "bateria_en_telefono",
+   "dist": [
+    0.498,
+    0.389
+   ],
+   "altura": [
+    0.19,
+    0.156
+   ],
+   "angulo": [
+    -30,
+    10
+   ],
+   "lente": 70,
+   "acciones": [
+    "abrir_tapa"
+   ],
+   "fstop": 5.6,
+   "clip": 0.005
+  },
+  {
+   "id": "t07",
+   "dur": 2.82,
+   "frase": "in the seconds before it explodes?",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "alerta",
+   "dist": [
+    1.3,
+    1.15
+   ],
+   "angulo": [
+    148,
+    155
+   ],
+   "lente": 65,
+   "luz": "azul",
+   "acciones": [
+    "cerrar_tapa"
+   ],
+   "golpes": [
+    2.2
+   ],
+   "nota": "CARA 2 de 3; la tapa se cierra fuera de cuadro"
+  },
+  {
+   "id": "t08",
+   "dur": 2.55,
+   "frase": "It almost never happens.",
+   "tipo": "alejar",
+   "objetivo": "mesa",
+   "dist": [
+    1.5,
+    2.6
+   ],
+   "altura": [
+    0.5,
+    0.8
+   ],
+   "angulo": [
+    10,
+    25
+   ],
+   "luz": "azul"
+  },
+  {
+   "id": "t09",
+   "dur": 5.22,
+   "frase": "But when it does, the heat climbs a ladder, and every rung wakes a new reaction.",
+   "tipo": "subir",
+   "objetivo": "almohada",
+   "dist": [
+    1.8,
+    1.8
+   ],
+   "altura": [
+    0.4,
+    0.9
+   ],
+   "angulo": [
+    35,
+    50
+   ],
+   "luz": "roja",
+   "golpes": [
+    1.5,
+    3.6
+   ],
+   "foco": {
+    "w": 30,
+    "pos": [
+     0.3,
+     0.3,
+     0
+    ],
+    "color": [
+     1,
+     0.8,
+     0.6
+    ]
+   }
+  },
+  {
+   "id": "t10",
+   "dur": 3.82,
+   "frase": "You'll see the wall, thinner than a hair, that holds it all back.",
+   "tipo": "fija",
+   "objetivo": "micro_grafito",
+   "dist": [
+    6.0,
+    5.0
+   ],
+   "altura": [
+    0.5,
+    0.9
+   ],
+   "angulo": [
+    -75,
+    -60
+   ],
+   "lente": 36,
+   "fstop": 2.4,
+   "clip": 0.05,
+   "nota": "zona de t27 sin acción, encuadre lateral (la membrana tipo tabla queda solo en t34, t35 y t42)"
+  },
+  {
+   "id": "t11",
+   "dur": 3.43,
+   "frase": "The temperature where it can no longer be stopped.",
+   "video": "graficos/g01_termometro_avance.mp4"
+  },
+  {
+   "id": "t12",
+   "dur": 4.61,
+   "frase": "And a plane full of people who had to get off, because of one phone.",
+   "tipo": "fija",
+   "objetivo": "macro_puerta_avion",
+   "dist": [
+    10,
+    22
+   ],
+   "altura": [
+    1.0,
+    4.0
+   ],
+   "angulo": [
+    -60,
+    -45
+   ],
+   "lente": 35,
+   "fstop": 1.8,
+   "clip": 0.1,
+   "acciones": [
+    "macro_estrobo"
+   ],
+   "nota": "avión en la puerta, vista exterior (cámara de g12); sin manga en primer plano"
+  },
+  {
+   "id": "t13",
+   "dur": 3.34,
+   "frase": "Most people think the danger is the cable.",
+   "tipo": "fija",
+   "objetivo": "macro_corte",
+   "dist": [
+    8,
+    3.2
+   ],
+   "altura": [
+    0.3,
+    0.1
+   ],
+   "angulo": [
+    -90,
+    -90
+   ],
+   "lente": 26,
+   "fstop": 2.4,
+   "clip": 0.05,
+   "acciones": [
+    "macro_cable_puerto"
+   ],
+   "nota": "c1: cable cortado con sus cobres"
+  },
+  {
+   "id": "t14",
+   "dur": 4.34,
+   "frase": "Leave your phone charging all night, and one day it blows up.",
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": [
+    0.85,
+    0.8
+   ],
+   "altura": [
+    0.42,
+    0.4
+   ],
+   "angulo": [
+    8,
+    2
+   ],
+   "lente": 40,
+   "luz": "azul",
+   "golpes": [
+    3.3
+   ],
+   "nota": "el mito: teléfono cargando en la mesa, cable al enchufe; golpe en 'blows up'"
+  },
+  {
+   "id": "t15",
+   "dur": 5.12,
+   "frase": "Follow your battery to full, at three in the morning, with the charger still plugged in.",
+   "tipo": "fija",
+   "objetivo": "macro_cable_pulso",
+   "dist": [
+    4.0,
+    -48.0
+   ],
+   "altura": [
+    1.0,
+    -0.4
+   ],
+   "angulo": [
+    -90,
+    -90
+   ],
+   "lente": 24,
+   "fstop": 2.0,
+   "clip": 0.05,
+   "acciones": [
+    "macro_cable_sigue"
+   ],
+   "nota": "c3: sigue al pulso del cable a las pistas (cambio de escala)",
+   "foco": {
+    "w": 2500,
+    "pos": [
+     0,
+     0.6,
+     0.4
+    ],
+    "color": [
+     1,
+     0.85,
+     0.6
+    ]
+   }
+  },
+  {
+   "id": "t16",
+   "dur": 3.79,
+   "frase": "A lithium battery can't absorb extra charge.",
+   "tipo": "fija",
+   "objetivo": "macro_conector",
+   "dist": [
+    9,
+    7
+   ],
+   "altura": [
+    3.0,
+    2.2
+   ],
+   "angulo": [
+    -50,
+    -30
+   ],
+   "lente": 32,
+   "fstop": 2.4,
+   "clip": 0.1,
+   "acciones": [
+    "macro_conector_rebote"
+   ],
+   "foco": {
+    "w": 400,
+    "pos": [
+     0,
+     1,
+     0.5
+    ],
+    "color": [
+     1,
+     0.88,
+     0.7
+    ]
+   }
+  },
+  {
+   "id": "t17",
+   "dur": 3.76,
+   "frase": "Forced past full, it grows metal lithium inside.",
+   "video": "graficos/g10_litio_metalico.mp4"
+  },
+  {
+   "id": "t18",
+   "dur": 2.91,
+   "frase": "So your phone doesn't let that happen.",
+   "tipo": "fija",
+   "objetivo": "macro_chip",
+   "dist": [
+    20,
+    14
+   ],
+   "altura": [
+    1.0,
+    12
+   ],
+   "angulo": [
+    -35,
+    -35
+   ],
+   "lente": 30,
+   "fstop": 3.0,
+   "clip": 0.1,
+   "acciones": [
+    "macro_chip_enciende"
+   ]
+  },
+  {
+   "id": "t19",
+   "dur": 5.05,
+   "frase": "A small circuit watches the battery, and the moment it's full, it cuts the current.",
+   "tipo": "fija",
+   "objetivo": "macro_compuerta",
+   "dist": [
+    16,
+    9
+   ],
+   "altura": [
+    4,
+    3
+   ],
+   "angulo": [
+    -40,
+    -25
+   ],
+   "lente": 36,
+   "fstop": 2.8,
+   "clip": 0.1,
+   "acciones": [
+    "macro_compuerta_cierra"
+   ]
+  },
+  {
+   "id": "t20",
+   "dur": 3.63,
+   "frase": "Most of the night, your phone isn't charging at all.",
+   "video": "graficos/g11_noche_carga.mp4"
+  },
+  {
+   "id": "t21",
+   "dur": 4.76,
+   "frase": "The real danger is already inside it, right next to your cheek.",
+   "tipo": "acercar",
+   "objetivo": "telefono",
+   "dist": [
+    1.8,
+    1.4
+   ],
+   "altura": [
+    0.5,
+    0.4
+   ],
+   "angulo": [
+    15,
+    15
+   ],
+   "luz": "calida",
+   "lente": 40,
+   "fstop": 2.0,
+   "clip": 0.01,
+   "nota": "punto de vista de quien duerme: la almohada desenfocada en primer plano, el teléfono nítido"
+  },
+  {
+   "id": "t22",
+   "dur": 3.28,
+   "frase": "Every phone maker has the same problem.",
+   "tipo": "fija",
+   "objetivo": "macro_rodillos",
+   "dist": [
+    14,
+    11
+   ],
+   "altura": [
+    3.5,
+    3.0
+   ],
+   "angulo": [
+    40,
+    55
+   ],
+   "lente": 36,
+   "fstop": 2.0,
+   "clip": 0.05,
+   "acciones": [
+    "macro_laminar"
+   ],
+   "mota": false,
+   "nota": "fábrica amplia: la línea de rodillos. Pide 'mota': false (falta en código); si no está, encuadrar lejos de la mota",
+   "foco": {
+    "w": 1500,
+    "pos": [
+     0,
+     3,
+     2
+    ],
+    "radio": 1,
+    "color": [
+     0.8,
+     0.9,
+     1
+    ]
+   }
+  },
+  {
+   "id": "t23",
+   "dur": 5.45,
+   "frase": "You want a battery that lasts all day, inside something that fits in your pocket.",
+   "tipo": "orbitar",
+   "objetivo": "bateria_en_telefono",
+   "dist": [
+    0.467,
+    0.389
+   ],
+   "altura": [
+    0.187,
+    0.153
+   ],
+   "angulo": [
+    -40,
+    -5
+   ],
+   "lente": 70,
+   "acciones": [
+    "abrir_tapa"
+   ],
+   "fstop": 5.6,
+   "clip": 0.005
+  },
+  {
+   "id": "t24",
+   "dur": 2.74,
+   "frase": "So the energy is packed tight.",
+   "tipo": "subir",
+   "objetivo": "bateria_en_telefono",
+   "dist": [
+    0.595,
+    0.595
+   ],
+   "altura": [
+    0.119,
+    0.238
+   ],
+   "angulo": [
+    -20,
+    -30
+   ],
+   "acciones": [
+    "sacar_bolsa"
+   ],
+   "lente": 70,
+   "fstop": 5.6,
+   "clip": 0.005
+  },
+  {
+   "id": "t25",
+   "dur": 2.08,
+   "frase": "A lithium battery keeps it in two layers,",
+   "tipo": "acercar",
+   "objetivo": "bolsa_fuera",
+   "dist": [
+    0.311,
+    0.249
+   ],
+   "altura": [
+    0.116,
+    0.1
+   ],
+   "angulo": [
+    -15,
+    -5
+   ],
+   "lente": 70,
+   "clip": 0.005,
+   "nota": "como la prueba aprobada t25"
+  },
+  {
+   "id": "t26",
+   "dur": 2.64,
+   "frase": "the anode and the cathode.",
+   "tipo": "fija",
+   "objetivo": "micro_laminas",
+   "dist": [
+    9.5,
+    8.6
+   ],
+   "altura": [
+    1.5,
+    0.9
+   ],
+   "angulo": [
+    8,
+    8
+   ],
+   "lente": 50,
+   "fstop": 0.12,
+   "clip": 0.05,
+   "acciones": [
+    "micro_laminas",
+    "meter_bolsa",
+    "cerrar_tapa"
+   ],
+   "nota": "meter_bolsa y cerrar_tapa pasan fuera de cuadro en el cuarto: el teléfono queda cerrado"
+  },
+  {
+   "id": "t27",
+   "dur": 2.66,
+   "frase": "Charging pushes lithium into the anode.",
+   "tipo": "fija",
+   "objetivo": "micro_grafito",
+   "dist": [
+    4.6,
+    4.6
+   ],
+   "altura": [
+    0.3,
+    2.0
+   ],
+   "angulo": [
+    -35,
+    35
+   ],
+   "lente": 30,
+   "fstop": 1.6,
+   "clip": 0.05,
+   "acciones": [
+    "micro_grafito"
+   ]
+  },
+  {
+   "id": "t28a",
+   "dur": 1.5,
+   "frase": "Using your phone lets it flow back.",
+   "tipo": "fija",
+   "objetivo": "micro_membrana",
+   "dist": [
+    6.0,
+    4.5
+   ],
+   "altura": [
+    1.0,
+    0.8
+   ],
+   "angulo": [
+    -10,
+    10
+   ],
+   "lente": 36,
+   "fstop": 1.2,
+   "clip": 0.05,
+   "acciones": [
+    "micro_membrana"
+   ]
+  },
+  {
+   "id": "t28b",
+   "dur": 1.48,
+   "frase": "(sigue t28)",
+   "tipo": "fija",
+   "objetivo": "micro_chip",
+   "dist": [
+    3.0,
+    2.6
+   ],
+   "altura": [
+    1.1,
+    0.9
+   ],
+   "angulo": [
+    -15,
+    15
+   ],
+   "lente": 36,
+   "fstop": 1.2,
+   "clip": 0.05,
+   "nota": "sin acción: el chip se enciende por la acción de t28a"
+  },
+  {
+   "id": "t29",
+   "dur": 2.96,
+   "frase": "More surface means more energy.",
+   "video": "graficos/grafico_viaje_t29.mp4",
+   "nota": "sacar el mp4 con render/scripts/grafico_viaje_t29.py (Pillow, sin costo)"
+  },
+  {
+   "id": "t30",
+   "dur": 4.57,
+   "frase": "So the layers are made paper-thin and folded into a flat stack.",
+   "tipo": "fija",
+   "objetivo": "micro_pila",
+   "dist": [
+    7.0,
+    7.0
+   ],
+   "altura": [
+    3.0,
+    3.4
+   ],
+   "angulo": [
+    -25,
+    5
+   ],
+   "lente": 38,
+   "fstop": 2.4,
+   "clip": 0.05,
+   "acciones": [
+    "micro_pila"
+   ]
+  },
+  {
+   "id": "t31",
+   "dur": 3.79,
+   "frase": "Which puts the anode and the cathode almost touching.",
+   "tipo": "fija",
+   "objetivo": "micro_corte",
+   "dist": [
+    2.0,
+    2.0
+   ],
+   "altura": [
+    0.03,
+    -0.02
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "lente": 70,
+   "fstop": 2.0,
+   "clip": 0.05,
+   "acciones": [
+    "micro_corte"
+   ]
+  },
+  {
+   "id": "t32",
+   "dur": 3.1,
+   "frase": "If they ever touch, the energy you stored rushes straight across, all at once.",
+   "tipo": "general",
+   "objetivo": "mesa",
+   "dist": [
+    3.2,
+    2.8
+   ],
+   "altura": [
+    1.2,
+    1.0
+   ],
+   "angulo": [
+    45,
+    35
+   ],
+   "lente": 35,
+   "luz": "roja",
+   "golpes": [
+    1.2
+   ],
+   "nota": "cuarto desde el otro lado: destello sobre cama y mesa"
+  },
+  {
+   "id": "t33",
+   "dur": 3.28,
+   "frase": "A short circuit.",
+   "tipo": "fija",
+   "objetivo": "micro_arco",
+   "dist": [
+    2.0,
+    1.7
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "lente": 70,
+   "fstop": 2.8,
+   "clip": 0.05,
+   "acciones": [
+    "micro_arco"
+   ],
+   "nota": "p05"
+  },
+  {
+   "id": "t34",
+   "dur": 4.05,
+   "frase": "So between them goes one more layer: the separator.",
+   "tipo": "fija",
+   "objetivo": "micro_meter_separador",
+   "dist": [
+    8,
+    8
+   ],
+   "altura": [
+    0.8,
+    0.8
+   ],
+   "angulo": [
+    -32,
+    -32
+   ],
+   "lente": 36,
+   "fstop": 2.6,
+   "clip": 0.05,
+   "acciones": [
+    "micro_meter_separador"
+   ],
+   "nota": "p11"
+  },
+  {
+   "id": "t35",
+   "dur": 2.77,
+   "frase": "A plastic film full of tiny pores. Lithium slips through,",
+   "tipo": "fija",
+   "objetivo": "micro_membrana_b",
+   "dist": [
+    5.0,
+    3.2
+   ],
+   "altura": [
+    0.9,
+    0.7
+   ],
+   "angulo": [
+    -20,
+    -5
+   ],
+   "lente": 36,
+   "fstop": 1.2,
+   "clip": 0.05,
+   "acciones": [
+    "micro_membrana_b"
+   ],
+   "nota": "FALTA EN CÓDIGO: segunda zona igual a t28 (litio que cruza los poros). Respaldo si no llega: objetivo micro_meter_separador sin acción, dist [6.5, 4.5], ángulo [-36, -28]"
+  },
+  {
+   "id": "t36",
+   "dur": 3.06,
+   "frase": "and the layers can't touch.",
+   "tipo": "fija",
+   "objetivo": "micro_corte",
+   "dist": [
+    1.6,
+    3.0
+   ],
+   "altura": [
+    0.05,
+    0.2
+   ],
+   "angulo": [
+    -20,
+    -10
+   ],
+   "lente": 70,
+   "fstop": 2.0,
+   "clip": 0.05,
+   "nota": "zona de t31 sin acción: la rendija azul mantiene las capas separadas; aleja"
+  },
+  {
+   "id": "t37",
+   "dur": 5.38,
+   "frase": "And every bit of thickness you give the separator is room you can't give to energy.",
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": [
+    0.364,
+    0.336
+   ],
+   "altura": [
+    0.042,
+    0.042
+   ],
+   "angulo": [
+    -10,
+    -5
+   ],
+   "lente": 70,
+   "fstop": 11,
+   "clip": 0.005,
+   "nota": "teléfono cerrado de perfil, muy bajo: lo delgado"
+  },
+  {
+   "id": "t38",
+   "dur": 8.7,
+   "frase": "So it's thin. About twenty-five microns. Lay a hair from your head beside it, and the separator is about a third as thick.",
+   "video": "graficos/g02_separador_vs_pelo.mp4"
+  },
+  {
+   "id": "t39",
+   "dur": 4.3,
+   "frase": "So what does it take to tear a wall that thin, inside your phone?",
+   "tipo": "fija",
+   "objetivo": "micro_corte",
+   "dist": [
+    8,
+    6.5
+   ],
+   "altura": [
+    1.4,
+    1.0
+   ],
+   "angulo": [
+    -45,
+    -30
+   ],
+   "lente": 36,
+   "fstop": 2.6,
+   "clip": 0.05,
+   "nota": "zona de t31 sin acción: rendija azul vista desde lejos"
+  },
+  {
+   "id": "t40",
+   "dur": 3.35,
+   "frase": "A tiny flaw left behind at the factory.",
+   "tipo": "fija",
+   "objetivo": "macro_rodillos",
+   "dist": [
+    6.5,
+    4.5
+   ],
+   "altura": [
+    1.6,
+    1.2
+   ],
+   "angulo": [
+    72,
+    60
+   ],
+   "lente": 40,
+   "fstop": 1.6,
+   "clip": 0.05,
+   "acciones": [
+    "macro_laminar"
+   ],
+   "nota": "f1: la mota que se calienta"
+  },
+  {
+   "id": "t41",
+   "dur": 3.38,
+   "frase": "Damage the phone took long before tonight.",
+   "tipo": "orbitar",
+   "objetivo": "telefono",
+   "dist": [
+    0.622,
+    0.544
+   ],
+   "altura": [
+    0.131,
+    0.218
+   ],
+   "angulo": [
+    60,
+    30
+   ],
+   "lente": 70,
+   "golpes": [
+    0.4
+   ],
+   "fstop": 5.6,
+   "clip": 0.005,
+   "nota": "teléfono cerrado en la mesa; el golpe sugiere el daño"
+  },
+  {
+   "id": "t42",
+   "dur": 2.33,
+   "frase": "Either one can open a pinhole,",
+   "tipo": "fija",
+   "objetivo": "micro_perfora",
+   "dist": [
+    6.5,
+    4.6
+   ],
+   "altura": [
+    0.7,
+    0.7
+   ],
+   "angulo": [
+    -32,
+    -26
+   ],
+   "lente": 36,
+   "fstop": 2.4,
+   "clip": 0.05,
+   "acciones": [
+    "micro_perfora"
+   ],
+   "nota": "p01"
+  },
+  {
+   "id": "t43",
+   "dur": 3.42,
+   "frase": "a single spot where the anode reaches the cathode.",
+   "tipo": "fija",
+   "objetivo": "micro_arco",
+   "dist": [
+    4.5,
+    3.0
+   ],
+   "altura": [
+    0.5,
+    0.3
+   ],
+   "angulo": [
+    -35,
+    -25
+   ],
+   "lente": 50,
+   "fstop": 2.8,
+   "clip": 0.05,
+   "nota": "zona de t33 sin acción: antes del arco"
+  },
+  {
+   "id": "t44",
+   "dur": 5.67,
+   "frase": "Current starts to flow through that spot, and the spot under your cheek starts to heat up.",
+   "tipo": "subir",
+   "objetivo": "telefono",
+   "dist": [
+    0.612,
+    0.612
+   ],
+   "altura": [
+    0.098,
+    0.245
+   ],
+   "angulo": [
+    -30,
+    -20
+   ],
+   "luz": "calida",
+   "acciones": [
+    "telefono_calor"
+   ],
+   "calor_nivel": [
+    0.0,
+    0.25
+   ],
+   "lente": 70,
+   "fstop": 5.6,
+   "clip": 0.005
+  },
+  {
+   "id": "t45",
+   "dur": 4.93,
+   "frase": "In lab tests on a single battery cell, this is how the heat climbs.",
+   "video": "graficos/g12_celda_laboratorio.mp4"
+  },
+  {
+   "id": "t46",
+   "dur": 3.6,
+   "frase": "Ninety degrees Celsius. Close to boiling.",
+   "tipo": "fija",
+   "objetivo": "micro_sei_entra",
+   "dist": [
+    5.0,
+    4.0
+   ],
+   "altura": [
+    2.2,
+    1.4
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "lente": 36,
+   "fstop": 1.6,
+   "clip": 0.05,
+   "acciones": [
+    "micro_sei_entra"
+   ],
+   "nota": "p14"
+  },
+  {
+   "id": "t47",
+   "dur": 4.61,
+   "frase": "A microscopic protective film on the anode starts to break down.",
+   "tipo": "fija",
+   "objetivo": "micro_sei_grieta",
+   "dist": [
+    4.5,
+    3.0
+   ],
+   "altura": [
+    1.8,
+    1.2
+   ],
+   "angulo": [
+    0,
+    15
+   ],
+   "lente": 36,
+   "fstop": 1.6,
+   "clip": 0.05,
+   "acciones": [
+    "micro_sei_grieta"
+   ],
+   "nota": "p15"
+  },
+  {
+   "id": "t48",
+   "dur": 5.41,
+   "frase": "Breaking down gives off heat, so now the battery in your phone is warming itself.",
+   "tipo": "orbitar",
+   "objetivo": "mesa",
+   "dist": [
+    1.3,
+    1.1
+   ],
+   "altura": [
+    0.45,
+    0.38
+   ],
+   "angulo": [
+    2,
+    16
+   ],
+   "luz": "calida",
+   "acciones": [
+    "telefono_calor"
+   ],
+   "calor_nivel": [
+    0.25,
+    0.32
+   ]
+  },
+  {
+   "id": "t49",
+   "dur": 2.4,
+   "frase": "Can it still be stopped?",
+   "tipo": "fija",
+   "objetivo": "micro_grafito",
+   "dist": [
+    6.5,
+    8.0
+   ],
+   "altura": [
+    1.4,
+    2.6
+   ],
+   "angulo": [
+    60,
+    80
+   ],
+   "lente": 30,
+   "fstop": 1.6,
+   "clip": 0.05,
+   "calor_nivel": [
+    0.3,
+    0.12
+   ],
+   "nota": "zona de t27 sin acción: panal amplio, el ámbar se enfría hacia azul"
+  },
+  {
+   "id": "t50",
+   "dur": 3.91,
+   "frase": "Here, yes. The heat is still slow enough to leak away.",
+   "video": "graficos/g03_termometro_90.mp4"
+  },
+  {
+   "id": "t51",
+   "dur": 4.02,
+   "frase": "A hundred and ten degrees. Hotter than boiling water.",
+   "tipo": "fija",
+   "objetivo": "micro_corte",
+   "dist": [
+    2.4,
+    1.9
+   ],
+   "altura": [
+    0.1,
+    0.02
+   ],
+   "angulo": [
+    20,
+    10
+   ],
+   "lente": 70,
+   "fstop": 4.0,
+   "clip": 0.05,
+   "calor_nivel": [
+    0.2,
+    0.45
+   ],
+   "nota": "zona de t31 sin acción: el corte con rendija pasa de azul a naranja",
+   "calor_k": 1.0,
+   "foco": {
+    "w": 40,
+    "pos": [
+     0,
+     0.4,
+     0.3
+    ],
+    "color": [
+     0.5,
+     0.7,
+     1
+    ]
+   },
+   "calor_bordes": true
+  },
+  {
+   "id": "t52",
+   "dur": 3.03,
+   "frase": "The lithium packed into the anode starts reacting",
+   "tipo": "fija",
+   "objetivo": "micro_grafito",
+   "dist": [
+    6.0,
+    5.0
+   ],
+   "altura": [
+    1.0,
+    0.7
+   ],
+   "angulo": [
+    -60,
+    -45
+   ],
+   "lente": 30,
+   "fstop": 3.5,
+   "clip": 0.05,
+   "calor_nivel": [
+    0.35,
+    0.5
+   ],
+   "nota": "zona de t27 sin acción: el litio en el panal, caliente",
+   "calor_k": 0.5,
+   "calor_bordes": true
+  },
+  {
+   "id": "t53",
+   "dur": 3.53,
+   "frase": "with the liquid the layers soak in, the electrolyte.",
+   "tipo": "fija",
+   "objetivo": "micro_liquido",
+   "dist": [
+    5.5,
+    4.5
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "lente": 45,
+   "fstop": 4.0,
+   "clip": 0.05,
+   "acciones": [
+    "micro_liquido"
+   ],
+   "nota": "p12"
+  },
+  {
+   "id": "t54",
+   "dur": 4.58,
+   "frase": "That reaction makes heat, and the heat makes the reaction faster.",
+   "video": "graficos/g13_bucle_calor.mp4"
+  },
+  {
+   "id": "t55",
+   "dur": 4.57,
+   "frase": "It also makes gas, and your battery's soft pouch starts to swell.",
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": [
+    0.467,
+    0.436
+   ],
+   "altura": [
+    0.187,
+    0.171
+   ],
+   "angulo": [
+    -5,
+    5
+   ],
+   "acciones": [
+    "hinchar"
+   ],
+   "calor_nivel": [
+    0.4,
+    0.45
+   ],
+   "lente": 70,
+   "fstop": 5.6,
+   "clip": 0.005
+  },
+  {
+   "id": "t56",
+   "dur": 2.4,
+   "frase": "Can it still be stopped?",
+   "tipo": "fija",
+   "objetivo": "micro_liquido_separador",
+   "dist": [
+    5.5,
+    4.5
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "lente": 45,
+   "fstop": 4.0,
+   "clip": 0.05,
+   "acciones": [
+    "micro_liquido_separador"
+   ],
+   "nota": "p13: el separador entero entre burbujas"
+  },
+  {
+   "id": "t57",
+   "dur": 3.03,
+   "frase": "Barely. The wall is still standing.",
+   "video": "graficos/g04_termometro_110.mp4"
+  },
+  {
+   "id": "t58",
+   "dur": 1.89,
+   "frase": "A hundred and thirty degrees.",
+   "tipo": "fija",
+   "objetivo": "micro_corte",
+   "dist": [
+    6,
+    5
+   ],
+   "altura": [
+    0.9,
+    0.6
+   ],
+   "angulo": [
+    -45,
+    -35
+   ],
+   "lente": 36,
+   "fstop": 3.0,
+   "clip": 0.05,
+   "calor_nivel": [
+    0.45,
+    0.65
+   ],
+   "nota": "zona de t31 sin acción: la rendija pasa de azul a naranja moderado"
+  },
+  {
+   "id": "t59",
+   "dur": 1.75,
+   "frase": "The separator melts.",
+   "tipo": "fija",
+   "objetivo": "micro_sei_grieta",
+   "dist": [
+    5,
+    4
+   ],
+   "altura": [
+    0.9,
+    0.6
+   ],
+   "angulo": [
+    -30,
+    -10
+   ],
+   "lente": 36,
+   "fstop": 3.5,
+   "clip": 0.05,
+   "calor_nivel": [
+    0.65,
+    0.8
+   ],
+   "nota": "zona de t47 sin acción: la capa agrietada se pinta naranja",
+   "calor_bordes": true,
+   "calor_k": 0.35
+  },
+  {
+   "id": "t60",
+   "dur": 3.05,
+   "frase": "Anode touches cathode everywhere at once,",
+   "tipo": "fija",
+   "objetivo": "micro_arco",
+   "dist": [
+    1.6,
+    2.6
+   ],
+   "altura": [
+    0.0,
+    0.15
+   ],
+   "angulo": [
+    -10,
+    -20
+   ],
+   "lente": 70,
+   "fstop": 4.0,
+   "clip": 0.05,
+   "golpes": [
+    0.4
+   ],
+   "calor_nivel": [
+    0.65,
+    0.85
+   ],
+   "nota": "zona de t33 sin acción: la rendija cerrada, línea de contacto caliente en todo el ancho; aleja",
+   "calor_k": 0.8,
+   "foco": {
+    "w": 40,
+    "pos": [
+     0,
+     0.4,
+     0.3
+    ],
+    "color": [
+     0.5,
+     0.7,
+     1
+    ]
+   },
+   "calor_bordes": true
+  },
+  {
+   "id": "t61",
+   "dur": 3.55,
+   "frase": "and the charge you gave it last night pours out as heat.",
+   "tipo": "fija",
+   "objetivo": "micro_pila",
+   "dist": [
+    6.0,
+    7.5
+   ],
+   "altura": [
+    1.2,
+    2.0
+   ],
+   "angulo": [
+    30,
+    55
+   ],
+   "lente": 38,
+   "fstop": 2.4,
+   "clip": 0.05,
+   "calor_nivel": [
+    0.2,
+    0.8
+   ],
+   "nota": "zona de t30 sin acción: la pila pasa de azul a naranja (ideal: barrido de un extremo al otro)"
+  },
+  {
+   "id": "t62",
+   "dur": 2.4,
+   "frase": "Can it still be stopped?",
+   "tipo": "subir",
+   "objetivo": "telefono",
+   "dist": [
+    0.6,
+    0.6
+   ],
+   "altura": [
+    0.25,
+    0.4
+   ],
+   "angulo": [
+    35,
+    45
+   ],
+   "lente": 50,
+   "fstop": 5.6,
+   "clip": 0.005,
+   "acciones": [
+    "telefono_calor"
+   ],
+   "calor_nivel": [
+    0.6,
+    0.7
+   ],
+   "nota": "tres cuartos alto: teléfono hinchado (de t55), luz naranja por la rendija, cable enchufado"
+  },
+  {
+   "id": "t63",
+   "dur": 4.06,
+   "frase": "The last thing built to keep those layers apart is gone.",
+   "video": "graficos/g05_termometro_130.mp4"
+  },
+  {
+   "id": "t64",
+   "dur": 1.79,
+   "frase": "Two hundred degrees.",
+   "tipo": "fija",
+   "objetivo": "micro_catodo",
+   "dist": [
+    4.6,
+    3.8
+   ],
+   "altura": [
+    0.8,
+    0.6
+   ],
+   "angulo": [
+    -20,
+    -5
+   ],
+   "lente": 36,
+   "fstop": 2.2,
+   "clip": 0.05,
+   "acciones": [
+    "micro_catodo"
+   ],
+   "nota": "p16"
+  },
+  {
+   "id": "t65",
+   "dur": 2.34,
+   "frase": "As hot as your oven baking bread.",
+   "video": "graficos/g06_horno_200.mp4"
+  },
+  {
+   "id": "t66",
+   "dur": 3.36,
+   "frase": "Now the cathode itself reacts with the electrolyte,",
+   "tipo": "fija",
+   "objetivo": "micro_oxigeno",
+   "dist": [
+    4.6,
+    3.8
+   ],
+   "altura": [
+    0.8,
+    0.6
+   ],
+   "angulo": [
+    -20,
+    -5
+   ],
+   "lente": 36,
+   "fstop": 2.2,
+   "clip": 0.05,
+   "acciones": [
+    "micro_oxigeno"
+   ],
+   "nota": "p17"
+  },
+  {
+   "id": "t67",
+   "dur": 3.69,
+   "frase": "and every reaction in the cell feeds heat into the next.",
+   "tipo": "fija",
+   "objetivo": "micro_oxigeno",
+   "dist": [
+    3.4,
+    4.6
+   ],
+   "altura": [
+    0.3,
+    1.2
+   ],
+   "angulo": [
+    5,
+    15
+   ],
+   "lente": 36,
+   "fstop": 2.2,
+   "clip": 0.05,
+   "calor_nivel": [
+    0.8,
+    0.95
+   ],
+   "nota": "zona de t66 sin acción, del otro lado; sube por las capas",
+   "calor_bordes": true
+  },
+  {
+   "id": "t68",
+   "dur": 2.57,
+   "frase": "This is thermal runaway.",
+   "tipo": "acercar",
+   "objetivo": "mesa",
+   "dist": [
+    1.6,
+    1.1
+   ],
+   "altura": [
+    0.55,
+    0.4
+   ],
+   "angulo": [
+    15,
+    5
+   ],
+   "acciones": [
+    "fuga",
+    "telefono_fuga",
+    "ocultar_corte"
+   ],
+   "golpes": [
+    0.5
+   ],
+   "sin_corte": true
+  },
+  {
+   "id": "t69",
+   "dur": 6.2,
+   "frase": "In the fastest cell tested, the temperature climbed more than a hundred degrees every second.",
+   "video": "graficos/g07_100_por_segundo.mp4"
+  },
+  {
+   "id": "t70",
+   "dur": 3.14,
+   "frase": "Faster than you could wake up and reach for it.",
+   "tipo": "cara",
+   "objetivo": "cabeza",
+   "cara": "dormido",
+   "dist": [
+    1.4,
+    1.2
+   ],
+   "angulo": [
+    150,
+    156
+   ],
+   "lente": 65,
+   "luz": "roja",
+   "nota": "CARA 3 de 3: duerme con luz naranja parpadeante"
+  },
+  {
+   "id": "t71",
+   "dur": 2.4,
+   "frase": "Can it still be stopped?",
+   "tipo": "fija",
+   "objetivo": "micro_catodo",
+   "dist": [
+    3.2,
+    5.2
+   ],
+   "altura": [
+    0.5,
+    0.9
+   ],
+   "angulo": [
+    -5,
+    -25
+   ],
+   "lente": 36,
+   "fstop": 2.2,
+   "clip": 0.05,
+   "calor_nivel": [
+    0.9,
+    1.0
+   ],
+   "nota": "zona de t64 sin acción: ámbar blanco, ya no queda azul; intenta alejarse",
+   "calor_bordes": true
+  },
+  {
+   "id": "t72",
+   "dur": 4.73,
+   "frase": "No. It now heats itself faster than you, or anything else, could cool it.",
+   "tipo": "orbitar",
+   "objetivo": "telefono",
+   "dist": [
+    0.75,
+    0.65
+   ],
+   "altura": [
+    0.3,
+    0.25
+   ],
+   "angulo": [
+    50,
+    25
+   ],
+   "lente": 50,
+   "fstop": 5.6,
+   "clip": 0.005,
+   "acciones": [
+    "fuga",
+    "telefono_fuga",
+    "ocultar_corte"
+   ],
+   "nota": "el teléfono arde; la luna azul no lo toca",
+   "sin_corte": true
+  },
+  {
+   "id": "t73",
+   "dur": 3.97,
+   "frase": "From the outside, all you see is smoke, sparks, and soot.",
+   "tipo": "alejar",
+   "objetivo": "telefono",
+   "dist": [
+    0.5,
+    0.9
+   ],
+   "altura": [
+    0.2,
+    0.35
+   ],
+   "angulo": [
+    -15,
+    8
+   ],
+   "acciones": [
+    "fuga",
+    "telefono_fuga",
+    "ocultar_corte"
+   ],
+   "golpes": [
+    1.0
+   ],
+   "lente": 67,
+   "fstop": 5.6,
+   "clip": 0.005,
+   "sin_corte": true
+  },
+  {
+   "id": "t74",
+   "dur": 4.6,
+   "frase": "In two thousand sixteen, Samsung recalled its new Galaxy Note seven after batteries kept overheating,",
+   "video": "graficos/g08_note7_retiro.mp4"
+  },
+  {
+   "id": "t75",
+   "dur": 4.45,
+   "frase": "and handed out replacements.",
+   "tipo": "acercar",
+   "objetivo": "telefono",
+   "dist": [
+    0.7,
+    0.448
+   ],
+   "altura": [
+    0.244,
+    0.179
+   ],
+   "angulo": [
+    15,
+    5
+   ],
+   "acciones": [
+    "telefono_sano"
+   ],
+   "lente": 70,
+   "fstop": 5.6,
+   "clip": 0.005
+  },
+  {
+   "id": "t76",
+   "dur": 5.47,
+   "frase": "On October fifth, Southwest flight nine forty-four is at the gate in Louisville.",
+   "tipo": "fija",
+   "objetivo": "macro_avion",
+   "dist": [
+    44,
+    32
+   ],
+   "altura": [
+    24,
+    14
+   ],
+   "angulo": [
+    -32,
+    -26
+   ],
+   "lente": 28,
+   "fstop": 4.0,
+   "clip": 0.1,
+   "acciones": [
+    "macro_estrobo"
+   ],
+   "nota": "g76"
+  },
+  {
+   "id": "t77",
+   "dur": 4.55,
+   "frase": "This really happened. You are in that cabin, buckled into your seat.",
+   "tipo": "acercar",
+   "objetivo": "macro_avion",
+   "dist": [
+    22,
+    17
+   ],
+   "altura": [
+    3,
+    4
+   ],
+   "angulo": [
+    -60,
+    -45
+   ],
+   "lente": 35,
+   "nota": "avión exterior de noche, ventanillas encendidas",
+   "fstop": 4.0,
+   "clip": 0.1
+  },
+  {
+   "id": "t78",
+   "dur": 4.42,
+   "frase": "On board, a passenger is carrying one of those replacements.",
+   "tipo": "fija",
+   "objetivo": "macro_avion",
+   "dist": [
+    24,
+    20
+   ],
+   "altura": [
+    6,
+    5
+   ],
+   "angulo": [
+    -62,
+    -52
+   ],
+   "lente": 60,
+   "fstop": 4.0,
+   "clip": 0.1,
+   "nota": "en la puerta de Louisville (no en vuelo): ventanillas encendidas"
+  },
+  {
+   "id": "t79",
+   "dur": 3.38,
+   "frase": "Then smoke starts rising from that phone.",
+   "tipo": "acercar",
+   "objetivo": "asiento_humo",
+   "dist": [
+    0.8,
+    0.6
+   ],
+   "altura": [
+    0.35,
+    0.3
+   ],
+   "angulo": [
+    60,
+    50
+   ],
+   "lente": 45,
+   "acciones": [
+    "humo_cabina"
+   ],
+   "golpes": [
+    2.0
+   ],
+   "nota": "CABINA 2 de 3"
+  },
+  {
+   "id": "t80",
+   "dur": 3.62,
+   "frase": "The crew gets everyone off the plane, you included.",
+   "tipo": "fija",
+   "objetivo": "macro_puerta_avion",
+   "dist": [
+    10,
+    8
+   ],
+   "altura": [
+    2,
+    2.5
+   ],
+   "angulo": [
+    -35,
+    -20
+   ],
+   "nota": "puerta abierta con humo, desde fuera",
+   "lente": 40,
+   "fstop": 3.0,
+   "clip": 0.1
+  },
+  {
+   "id": "t81",
+   "dur": 2.25,
+   "frase": "Nobody is hurt.",
+   "tipo": "fija",
+   "objetivo": "macro_avion",
+   "dist": [
+    38,
+    45
+   ],
+   "altura": [
+    12,
+    16
+   ],
+   "angulo": [
+    -47,
+    -55
+   ],
+   "lente": 28,
+   "fstop": 4.0,
+   "clip": 0.1,
+   "acciones": [
+    "macro_estrobo"
+   ],
+   "nota": "plataforma amplia y tranquila, grúa que sube"
+  },
+  {
+   "id": "t82",
+   "dur": 2.16,
+   "frase": "At the gate, you have a door to walk out of.",
+   "tipo": "fija",
+   "objetivo": "macro_puerta_avion",
+   "dist": [
+    22,
+    12
+   ],
+   "altura": [
+    3.0,
+    1.5
+   ],
+   "angulo": [
+    -50,
+    -40
+   ],
+   "lente": 35,
+   "fstop": 2.4,
+   "clip": 0.1,
+   "acciones": [
+    "macro_estrobo"
+   ],
+   "nota": "la puerta abierta vista desde fuera en diagonal; NO el encuadre frontal de g82"
+  },
+  {
+   "id": "t83",
+   "dur": 2.13,
+   "frase": "In the air, you don't.",
+   "tipo": "fija",
+   "objetivo": "macro_vuelo",
+   "dist": [
+    40,
+    28
+   ],
+   "altura": [
+    -2,
+    4
+   ],
+   "angulo": [
+    -50,
+    -25
+   ],
+   "lente": 35,
+   "fstop": 4.0,
+   "clip": 0.1,
+   "acciones": [
+    "macro_vuelo_viaja"
+   ],
+   "nota": "v83"
+  },
+  {
+   "id": "t84",
+   "dur": 10.14,
+   "frase": "By mid-October, there were ninety-six reports of these batteries overheating in the U S. From October fifteenth, the phone was banned from U S flights.",
+   "video": "graficos/g09_note7_reportes_prohibicion.mp4"
+  },
+  {
+   "id": "t85",
+   "dur": 4.25,
+   "frase": "Not in your bag. Not in your pocket. Not in your checked luggage.",
+   "tipo": "fija",
+   "objetivo": "macro_vuelo",
+   "dist": [
+    26,
+    34
+   ],
+   "altura": [
+    6,
+    2
+   ],
+   "angulo": [
+    20,
+    40
+   ],
+   "lente": 35,
+   "fstop": 4.0,
+   "clip": 0.1,
+   "acciones": [
+    "macro_vuelo_viaja"
+   ],
+   "nota": "el avión del otro lado, la ciudad abajo"
+  },
+  {
+   "id": "t86",
+   "dur": 3.7,
+   "frase": "Months later, Samsung explained what had gone wrong.",
+   "tipo": "general",
+   "objetivo": "cuarto",
+   "dist": [
+    5.6,
+    5.0
+   ],
+   "altura": [
+    1.8,
+    1.5
+   ],
+   "angulo": [
+    -10,
+    5
+   ],
+   "acciones": [
+    "telefono_sano"
+   ]
+  },
+  {
+   "id": "t87",
+   "dur": 2.83,
+   "frase": "There were two different battery flaws.",
+   "tipo": "orbitar",
+   "objetivo": "bateria_en_telefono",
+   "dist": [
+    0.55,
+    0.45
+   ],
+   "altura": [
+    0.25,
+    0.2
+   ],
+   "angulo": [
+    20,
+    45
+   ],
+   "lente": 60,
+   "fstop": 5.6,
+   "clip": 0.005,
+   "luz": "azul",
+   "acciones": [
+    "abrir_tapa"
+   ],
+   "nota": "teléfono abierto: la batería, desde el lado contrario a t06/t23"
+  },
+  {
+   "id": "t88",
+   "dur": 4.51,
+   "frase": "In the replacements, the flaw was in the welding inside the battery.",
+   "tipo": "fija",
+   "objetivo": "macro_pico",
+   "dist": [
+    6,
+    5
+   ],
+   "altura": [
+    1.2,
+    1.0
+   ],
+   "angulo": [
+    -15,
+    -5
+   ],
+   "lente": 45,
+   "fstop": 2.0,
+   "clip": 0.05,
+   "acciones": [
+    "macro_soldar",
+    "cerrar_tapa"
+   ],
+   "nota": "f2; cerrar_tapa pasa fuera de cuadro en el cuarto",
+   "foco": {
+    "w": 300,
+    "pos": [
+     0.5,
+     1,
+     0.5
+    ],
+    "radio": 0.4,
+    "color": [
+     1,
+     0.9,
+     0.8
+    ]
+   }
+  },
+  {
+   "id": "t89",
+   "dur": 5.3,
+   "frase": "In the first phones, the case was simply too small for the layers packed inside it.",
+   "tipo": "subir",
+   "objetivo": "telefono",
+   "dist": [
+    0.3,
+    0.3
+   ],
+   "altura": [
+    0.02,
+    0.06
+   ],
+   "angulo": [
+    175,
+    170
+   ],
+   "lente": 50,
+   "luz": "azul",
+   "nota": "teléfono cerrado de perfil desde el otro lado: la caja delgada"
+  },
+  {
+   "id": "t90",
+   "dur": 2.84,
+   "frase": "With no room to spare, the layers were pressed",
+   "tipo": "fija",
+   "objetivo": "micro_pila",
+   "dist": [
+    4,
+    3.2
+   ],
+   "altura": [
+    0.8,
+    0.6
+   ],
+   "angulo": [
+    35,
+    50
+   ],
+   "lente": 30,
+   "fstop": 2.4,
+   "clip": 0.05,
+   "calor_nivel": [
+    0.0,
+    0.0
+   ],
+   "nota": "zona de t30 sin acción, fría: la pila plegada y apretada, empuje lento"
+  },
+  {
+   "id": "t91",
+   "dur": 3.07,
+   "frase": "until, in some phones, anode met cathode.",
+   "tipo": "fija",
+   "objetivo": "micro_arco",
+   "dist": [
+    2.2,
+    1.8
+   ],
+   "altura": [
+    0.05,
+    0.0
+   ],
+   "angulo": [
+    15,
+    5
+   ],
+   "lente": 70,
+   "fstop": 2.8,
+   "clip": 0.05,
+   "calor_nivel": [
+    0.0,
+    0.5
+   ],
+   "nota": "zona de t33 sin acción: la línea de contacto vuelve a encenderse"
+  },
+  {
+   "id": "t92",
+   "dur": 3.58,
+   "frase": "Too much energy, squeezed into too little space.",
+   "tipo": "fija",
+   "objetivo": "telefono",
+   "dist": [
+    0.9,
+    0.8
+   ],
+   "altura": [
+    0.36,
+    0.33
+   ],
+   "angulo": [
+    35,
+    45
+   ],
+   "lente": 40,
+   "luz": "azul",
+   "nota": "teléfono sano y frío, sin humo",
+   "fstop": 5.6,
+   "clip": 0.005,
+   "acciones": [
+    "telefono_sano"
+   ]
+  },
+  {
+   "id": "t93",
+   "dur": 4.72,
+   "frase": "The very first problem every phone maker has, pushed a step too far.",
+   "tipo": "fija",
+   "objetivo": "macro_rodillos",
+   "dist": [
+    15,
+    16
+   ],
+   "altura": [
+    4,
+    5
+   ],
+   "angulo": [
+    -30,
+    -50
+   ],
+   "lente": 32,
+   "fstop": 2.4,
+   "clip": 0.05,
+   "acciones": [
+    "macro_laminar"
+   ],
+   "mota": false,
+   "nota": "eco de t22 desde el otro lado de la línea",
+   "foco": {
+    "w": 1500,
+    "pos": [
+     0,
+     3,
+     2
+    ],
+    "radio": 1,
+    "color": [
+     0.8,
+     0.9,
+     1
+    ]
+   }
+  },
+  {
+   "id": "t94",
+   "dur": 3.72,
+   "frase": "Almost every night, the thin wall in your phone wins.",
+   "tipo": "acercar",
+   "objetivo": "mesa",
+   "dist": [
+    1.6,
+    1.3
+   ],
+   "altura": [
+    0.6,
+    0.45
+   ],
+   "angulo": [
+    -8,
+    4
+   ],
+   "luz": "calida",
+   "nota": "la pared gana: teléfono sano, sin humo",
+   "acciones": [
+    "telefono_sano"
+   ]
+  },
+  {
+   "id": "t95",
+   "dur": 5.02,
+   "frase": "If you'd like to see inside the next machine you trust without thinking, subscribe.",
+   "tipo": "alejar",
+   "objetivo": "mesa",
+   "dist": [
+    1.2,
+    2.8
+   ],
+   "altura": [
+    0.45,
+    0.9
+   ],
+   "angulo": [
+    0,
+    20
+   ],
+   "luz": "azul",
+   "acciones": [
+    "telefono_sano"
+   ]
+  }
+ ]
+}

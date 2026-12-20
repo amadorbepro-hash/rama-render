@@ -1,177 +1,109 @@
 {
  "escena": "ficha:video03_miniaturas",
  "fps": 24,
- "foco": "a_pila",
+ "foco": "a_h_a",
  "sujeto": {},
  "tomas": {
   "A1": {
-   "t": 14.4,
+   "t": 0.5,
    "perfil": "base",
    "transparente": false,
    "encuadre": "foco",
-   "foco": "a_pila",
+   "foco": "a_h_a",
    "desde": [
-    1.7,
-    -2.85,
-    1.04
+    0.14,
+    -0.3,
+    0.12
    ],
-   "lente": 40,
+   "lente": 50,
    "pos_foco": [
     0.66,
-    0.5
+    0.7
    ]
   },
   "A2": {
-   "t": 15.0,
+   "t": 0.5,
    "perfil": "base",
    "transparente": false,
    "encuadre": "foco",
-   "foco": "a_pila",
+   "foco": "a_h_a",
    "desde": [
-    1.4,
-    -2.45,
-    0.74
+    -0.12,
+    -0.3,
+    0.1
    ],
-   "lente": 40,
+   "lente": 50,
    "pos_foco": [
-    0.68,
-    0.5
-   ]
-  },
-  "A3": {
-   "t": 14.0,
-   "perfil": "base",
-   "transparente": false,
-   "encuadre": "foco",
-   "foco": "a_pila",
-   "desde": [
-    0.9,
-    -2.25,
-    0.54
-   ],
-   "lente": 35,
-   "pos_foco": [
-    0.66,
-    0.52
+    0.64,
+    0.72
    ]
   },
   "B1": {
-   "t": 3.6,
+   "t": 1.5,
    "perfil": "base",
    "transparente": false,
    "encuadre": "foco",
-   "foco": "a_telefono",
+   "foco": "a_h_b",
    "desde": [
-    0.26,
-    -0.35,
-    0.32
-   ],
-   "lente": 50,
-   "pos_foco": [
-    0.64,
-    0.55
-   ]
-  },
-  "B2": {
-   "t": 3.6,
-   "perfil": "base",
-   "transparente": false,
-   "encuadre": "foco",
-   "foco": "a_telefono",
-   "desde": [
-    0.36,
-    -0.5,
-    0.32
-   ],
-   "lente": 50,
-   "pos_foco": [
-    0.66,
-    0.55
-   ]
-  },
-  "B3": {
-   "t": 3.6,
-   "perfil": "base",
-   "transparente": false,
-   "encuadre": "foco",
-   "foco": "a_telefono",
-   "desde": [
-    0.16,
-    -0.3,
-    0.27
+    0.1,
+    -0.22,
+    0.3
    ],
    "lente": 45,
    "pos_foco": [
-    0.62,
+    0.58,
     0.58
    ]
   },
-  "C1": {
-   "t": 5.5,
+  "B2": {
+   "t": 1.5,
    "perfil": "base",
    "transparente": false,
    "encuadre": "foco",
-   "foco": "a_asiento_humo",
+   "foco": "a_h_b",
    "desde": [
-    1.0,
-    1.15,
-    0.42
+    0.0,
+    -0.3,
+    0.24
    ],
-   "lente": 30,
+   "lente": 45,
    "pos_foco": [
-    0.66,
-    0.74
+    0.58,
+    0.6
+   ]
+  },
+  "C1": {
+   "t": 2.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "foco": "a_h_c",
+   "desde": [
+    0.3,
+    -0.46,
+    0.2
+   ],
+   "lente": 32,
+   "pos_foco": [
+    0.55,
+    0.68
    ]
   },
   "C2": {
-   "t": 5.5,
+   "t": 2.5,
    "perfil": "base",
    "transparente": false,
    "encuadre": "foco",
-   "foco": "a_asiento_humo",
+   "foco": "a_h_c",
    "desde": [
-    1.2,
-    0.05,
-    0.38
-   ],
-   "lente": 35,
-   "pos_foco": [
-    0.6,
-    0.6
-   ]
-  },
-  "C3": {
-   "t": 5.5,
-   "perfil": "base",
-   "transparente": false,
-   "encuadre": "foco",
-   "foco": "a_asiento_humo",
-   "desde": [
-    0.9,
     0.45,
-    0.88
-   ],
-   "lente": 35,
-   "pos_foco": [
-    0.6,
-    0.6
-   ]
-  },
-  "C4": {
-   "t": 5.5,
-   "perfil": "base",
-   "transparente": false,
-   "encuadre": "foco",
-   "foco": "a_asiento_humo",
-   "desde": [
-    1.2,
-    1.5,
-    0.55
+    -0.4,
+    0.14
    ],
    "lente": 30,
    "pos_foco": [
-    0.64,
-    0.76
+    0.6,
+    0.7
    ]
   }
  }

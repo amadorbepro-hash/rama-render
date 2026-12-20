@@ -1,0 +1,9 @@
+{"nombre": "prueba_viaje_micro", "fps": 24, "maquina": "bateria_telefono", "maquinas_extra": ["bateria_viaje"], "personaje": null,
+ "tomas": [
+  {"id": "m1", "dur": 2.64, "tipo": "fija", "objetivo": "micro_laminas", "dist": [9.5, 8.6], "altura": [1.5, 0.9], "angulo": [8, 8], "lente": 50, "fstop": 0.12, "clip": 0.05, "acciones": ["micro_laminas"]},
+  {"id": "m2", "dur": 2.66, "tipo": "fija", "objetivo": "micro_grafito", "dist": [4.6, 4.6], "altura": [0.3, 2.0], "angulo": [-35, 35], "lente": 30, "fstop": 1.6, "clip": 0.05, "acciones": ["micro_grafito"]},
+  {"id": "m3", "dur": 1.5, "tipo": "fija", "objetivo": "micro_membrana", "dist": [6.0, 4.5], "altura": [1.0, 0.8], "angulo": [-10, 10], "lente": 36, "fstop": 1.2, "clip": 0.05, "acciones": ["micro_membrana"]},
+  {"id": "m4", "dur": 1.5, "tipo": "fija", "objetivo": "micro_chip", "dist": [3.0, 2.6], "altura": [1.1, 0.9], "angulo": [-15, 15], "lente": 36, "fstop": 1.2, "clip": 0.05},
+  {"id": "m5", "dur": 3.0, "tipo": "fija", "objetivo": "micro_pila", "dist": [7.0, 7.0], "altura": [3.0, 3.4], "angulo": [-25, 5], "lente": 38, "fstop": 2.4, "clip": 0.05, "acciones": ["micro_pila"]},
+  {"id": "m6", "dur": 2.0, "tipo": "fija", "objetivo": "micro_corte", "dist": [2.0, 2.0], "altura": [0.03, -0.02], "angulo": [0, 0], "lente": 70, "fstop": 2.0, "clip": 0.05, "acciones": ["micro_corte"]}
+ ]}

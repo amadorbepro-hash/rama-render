@@ -3,139 +3,38 @@
  "fps": 24,
  "maquina": "bateria_telefono",
  "config": {
-  "manana": true
+  "telefono_heroe": true
  },
  "personaje": null,
  "tomas": [
   {
-   "id": "m_carga",
-   "dur": 2,
+   "id": "h_a",
+   "dur": 1,
    "tipo": "fija",
-   "objetivo": "telefono",
-   "dist": 0.6,
-   "altura": 0.35,
-   "acciones": [
-    "pantalla_cargando"
-   ],
+   "objetivo": "h_a",
+   "dist": 1.0,
    "config": {
-    "exposicion": -0.9
+    "exposicion": -1.3
    }
   },
   {
-   "id": "m_calor",
-   "dur": 2,
+   "id": "h_b",
+   "dur": 1,
    "tipo": "fija",
-   "objetivo": "telefono",
-   "dist": 0.6,
-   "altura": 0.3,
-   "acciones": [
-    "telefono_calor"
-   ],
+   "objetivo": "h_b",
+   "dist": 1.0,
    "config": {
-    "exposicion": -0.9
+    "exposicion": -0.5
    }
   },
   {
-   "id": "m_cabina",
-   "dur": 3,
+   "id": "h_c",
+   "dur": 1,
    "tipo": "fija",
-   "objetivo": "asiento_humo",
-   "dist": 0.7,
-   "angulo": 80,
-   "altura": 0.6,
-   "acciones": [
-    "humo_cabina"
-   ]
-  },
-  {
-   "id": "m_capas",
-   "dur": 2,
-   "tipo": "fija",
-   "objetivo": "pila",
-   "dist": 3,
-   "acciones": [
-    "abrir_capas"
-   ],
+   "objetivo": "h_c",
+   "dist": 1.0,
    "config": {
-    "exposicion": -1.2
-   }
-  },
-  {
-   "id": "m_c90",
-   "dur": 0.6,
-   "tipo": "fija",
-   "objetivo": "pila",
-   "dist": 3,
-   "acciones": [
-    "calor_90"
-   ],
-   "config": {
-    "exposicion": -1.2
-   }
-  },
-  {
-   "id": "m_c110",
-   "dur": 0.6,
-   "tipo": "fija",
-   "objetivo": "pila",
-   "dist": 3,
-   "acciones": [
-    "calor_110"
-   ],
-   "config": {
-    "exposicion": -1.2
-   }
-  },
-  {
-   "id": "m_c130",
-   "dur": 0.6,
-   "tipo": "fija",
-   "objetivo": "pila",
-   "dist": 3,
-   "acciones": [
-    "calor_130"
-   ],
-   "config": {
-    "exposicion": -1.2
-   }
-  },
-  {
-   "id": "m_sep",
-   "dur": 1.5,
-   "tipo": "fija",
-   "objetivo": "pila",
-   "dist": 3,
-   "acciones": [
-    "separador_derrite"
-   ],
-   "config": {
-    "exposicion": -1.2
-   }
-  },
-  {
-   "id": "m_c200",
-   "dur": 0.6,
-   "tipo": "fija",
-   "objetivo": "pila",
-   "dist": 3,
-   "acciones": [
-    "calor_200"
-   ],
-   "config": {
-    "exposicion": -1.2
-   }
-  },
-  {
-   "id": "m_fuga",
-   "dur": 3,
-   "tipo": "fija",
-   "objetivo": "pila",
-   "dist": 3,
-   "acciones": [
-    "fuga"
-   ],
-   "config": {
-    "exposicion": -1.2
+    "exposicion": -0.6
    }
   }
  ]

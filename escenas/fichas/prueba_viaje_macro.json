@@ -1,0 +1,535 @@
+{
+ "nombre": "prueba_viaje_macro",
+ "fps": 24,
+ "maquina": "bateria_telefono",
+ "maquinas_extra": [
+  "bateria_macro"
+ ],
+ "personaje": null,
+ "tomas": [
+  {
+   "id": "c1",
+   "dur": 2.61,
+   "tipo": "fija",
+   "objetivo": "macro_corte",
+   "dist": [
+    8,
+    3.2
+   ],
+   "altura": [
+    0.3,
+    0.1
+   ],
+   "angulo": [
+    -90,
+    -90
+   ],
+   "lente": 26,
+   "fstop": 2.4,
+   "clip": 0.05,
+   "acciones": [
+    "macro_cable_puerto"
+   ]
+  },
+  {
+   "id": "c2",
+   "dur": 4.34,
+   "tipo": "fija",
+   "objetivo": "macro_cable_interior",
+   "dist": [
+    7,
+    4.5
+   ],
+   "altura": [
+    0.2,
+    0.2
+   ],
+   "angulo": [
+    -90,
+    -90
+   ],
+   "lente": 24,
+   "fstop": 2.0,
+   "clip": 0.05,
+   "acciones": [
+    "macro_cable_pulsos"
+   ]
+  },
+  {
+   "id": "c3",
+   "dur": 5.12,
+   "tipo": "fija",
+   "objetivo": "macro_cable_pulso",
+   "dist": [
+    4.0,
+    -48.0
+   ],
+   "altura": [
+    1.0,
+    -0.4
+   ],
+   "angulo": [
+    -90,
+    -90
+   ],
+   "lente": 24,
+   "fstop": 2.0,
+   "clip": 0.05,
+   "acciones": [
+    "macro_cable_sigue"
+   ]
+  },
+  {
+   "id": "c4",
+   "dur": 2.0,
+   "tipo": "fija",
+   "objetivo": "macro_pistas",
+   "dist": [
+    22,
+    22
+   ],
+   "altura": [
+    9,
+    9
+   ],
+   "angulo": [
+    -40,
+    -40
+   ],
+   "lente": 30,
+   "clip": 0.1,
+   "acciones": [
+    "macro_cable_pulsos"
+   ]
+  },
+  {
+   "id": "p1",
+   "dur": 3.79,
+   "tipo": "fija",
+   "objetivo": "macro_conector",
+   "dist": [
+    13,
+    10
+   ],
+   "altura": [
+    5,
+    3
+   ],
+   "angulo": [
+    -15,
+    40
+   ],
+   "lente": 32,
+   "fstop": 2.4,
+   "clip": 0.1,
+   "acciones": [
+    "macro_conector_rebote"
+   ]
+  },
+  {
+   "id": "p2",
+   "dur": 2.91,
+   "tipo": "fija",
+   "objetivo": "macro_chip",
+   "dist": [
+    20,
+    14
+   ],
+   "altura": [
+    1.0,
+    12
+   ],
+   "angulo": [
+    -35,
+    -35
+   ],
+   "lente": 30,
+   "fstop": 3.0,
+   "clip": 0.1,
+   "acciones": [
+    "macro_chip_enciende"
+   ]
+  },
+  {
+   "id": "p3",
+   "dur": 5.05,
+   "tipo": "fija",
+   "objetivo": "macro_compuerta",
+   "dist": [
+    16,
+    9
+   ],
+   "altura": [
+    4,
+    3
+   ],
+   "angulo": [
+    -40,
+    -25
+   ],
+   "lente": 36,
+   "fstop": 2.8,
+   "clip": 0.1,
+   "acciones": [
+    "macro_compuerta_cierra"
+   ]
+  },
+  {
+   "id": "f1",
+   "dur": 3.35,
+   "tipo": "fija",
+   "objetivo": "macro_rodillos",
+   "dist": [
+    6.5,
+    4.5
+   ],
+   "altura": [
+    1.6,
+    1.2
+   ],
+   "angulo": [
+    72,
+    60
+   ],
+   "lente": 40,
+   "fstop": 1.6,
+   "clip": 0.05,
+   "acciones": [
+    "macro_laminar"
+   ]
+  },
+  {
+   "id": "f2",
+   "dur": 4.51,
+   "tipo": "fija",
+   "objetivo": "macro_pico",
+   "dist": [
+    6,
+    2.4
+   ],
+   "altura": [
+    2.6,
+    0.7
+   ],
+   "angulo": [
+    -35,
+    -25
+   ],
+   "lente": 50,
+   "fstop": 2.0,
+   "clip": 0.05,
+   "acciones": [
+    "macro_soldar"
+   ]
+  },
+  {
+   "id": "i1",
+   "dur": 4.76,
+   "tipo": "fija",
+   "objetivo": "macro_techo",
+   "dist": [
+    9,
+    6
+   ],
+   "altura": [
+    -3.4,
+    -3.0
+   ],
+   "angulo": [
+    -95,
+    -85
+   ],
+   "lente": 28,
+   "fstop": 2.0,
+   "clip": 0.05,
+   "acciones": [
+    "macro_interior_flota"
+   ]
+  },
+  {
+   "id": "i2",
+   "dur": 2.84,
+   "tipo": "fija",
+   "objetivo": "macro_esquina",
+   "dist": [
+    9,
+    6.5
+   ],
+   "altura": [
+    2.4,
+    1.6
+   ],
+   "angulo": [
+    -125,
+    -110
+   ],
+   "lente": 32,
+   "fstop": 2.4,
+   "clip": 0.05,
+   "acciones": [
+    "macro_prensa_baja"
+   ]
+  },
+  {
+   "id": "i3",
+   "dur": 3.07,
+   "tipo": "fija",
+   "objetivo": "macro_techo",
+   "dist": [
+    7,
+    4.5
+   ],
+   "altura": [
+    -3.3,
+    -3.1
+   ],
+   "angulo": [
+    -100,
+    -90
+   ],
+   "lente": 40,
+   "fstop": 1.8,
+   "clip": 0.05,
+   "acciones": [
+    "macro_prensa_pliega"
+   ]
+  },
+  {
+   "id": "i4",
+   "dur": 3.58,
+   "tipo": "fija",
+   "objetivo": "macro_interior",
+   "dist": [
+    9,
+    20
+   ],
+   "altura": [
+    2.5,
+    10
+   ],
+   "angulo": [
+    -125,
+    -100
+   ],
+   "lente": 30,
+   "fstop": 4.0,
+   "clip": 0.05,
+   "acciones": [
+    "macro_interior_llena"
+   ]
+  },
+  {
+   "id": "d1",
+   "dur": 2.83,
+   "tipo": "fija",
+   "objetivo": "macro_bolsas",
+   "dist": [
+    3.6,
+    3.0
+   ],
+   "altura": [
+    1.6,
+    1.4
+   ],
+   "angulo": [
+    -70,
+    -110
+   ],
+   "lente": 35,
+   "fstop": 2.8,
+   "clip": 0.05,
+   "acciones": [
+    "macro_despiece_ciclo"
+   ]
+  },
+  {
+   "id": "d2",
+   "dur": 5.3,
+   "tipo": "fija",
+   "objetivo": "macro_nocabe",
+   "dist": [
+    3.2,
+    2.4
+   ],
+   "altura": [
+    2.4,
+    1.8
+   ],
+   "angulo": [
+    -70,
+    -40
+   ],
+   "lente": 40,
+   "fstop": 2.8,
+   "clip": 0.05,
+   "acciones": [
+    "macro_no_cabe"
+   ]
+  },
+  {
+   "id": "d3",
+   "dur": 4.72,
+   "tipo": "fija",
+   "objetivo": "macro_despiece",
+   "dist": [
+    4.2,
+    3.4
+   ],
+   "altura": [
+    1.8,
+    1.6
+   ],
+   "angulo": [
+    -70,
+    10
+   ],
+   "lente": 35,
+   "fstop": 3.5,
+   "clip": 0.05,
+   "acciones": [
+    "macro_despiece_ciclo"
+   ]
+  },
+  {
+   "id": "g76",
+   "dur": 5.47,
+   "tipo": "fija",
+   "objetivo": "macro_avion",
+   "dist": [
+    40,
+    18
+   ],
+   "altura": [
+    26,
+    3
+   ],
+   "angulo": [
+    -30,
+    -15
+   ],
+   "lente": 28,
+   "fstop": 4.0,
+   "clip": 0.1,
+   "acciones": [
+    "macro_estrobo"
+   ]
+  },
+  {
+   "id": "g78",
+   "dur": 4.42,
+   "tipo": "fija",
+   "objetivo": "macro_ventanillas",
+   "dist": [
+    4.0,
+    4.0
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "angulo": [
+    -40,
+    25
+   ],
+   "lente": 55,
+   "fstop": 2.4,
+   "clip": 0.1
+  },
+  {
+   "id": "g81",
+   "dur": 2.25,
+   "tipo": "fija",
+   "objetivo": "macro_manga",
+   "dist": [
+    9,
+    20
+   ],
+   "altura": [
+    0.0,
+    1.0
+   ],
+   "angulo": [
+    -88,
+    -80
+   ],
+   "lente": 32,
+   "fstop": 1.8,
+   "clip": 0.1,
+   "acciones": [
+    "macro_puente_camina"
+   ]
+  },
+  {
+   "id": "g82",
+   "dur": 2.16,
+   "tipo": "fija",
+   "objetivo": "macro_puerta_avion",
+   "dist": [
+    9,
+    3.5
+   ],
+   "altura": [
+    0.2,
+    0.2
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "lente": 30,
+   "fstop": 2.8,
+   "clip": 0.1,
+   "acciones": [
+    "macro_estrobo"
+   ]
+  },
+  {
+   "id": "g12",
+   "dur": 4.61,
+   "tipo": "fija",
+   "objetivo": "macro_puerta_avion",
+   "dist": [
+    10,
+    22
+   ],
+   "altura": [
+    1.0,
+    4.0
+   ],
+   "angulo": [
+    -60,
+    -45
+   ],
+   "lente": 35,
+   "fstop": 1.8,
+   "clip": 0.1,
+   "acciones": [
+    "macro_puente_camina"
+   ]
+  },
+  {
+   "id": "v83",
+   "dur": 2.13,
+   "tipo": "fija",
+   "objetivo": "macro_vuelo",
+   "dist": [
+    40,
+    28
+   ],
+   "altura": [
+    -2,
+    4
+   ],
+   "angulo": [
+    -50,
+    -25
+   ],
+   "lente": 35,
+   "fstop": 4.0,
+   "clip": 0.1,
+   "acciones": [
+    "macro_vuelo_viaja"
+   ]
+  }
+ ]
+}
