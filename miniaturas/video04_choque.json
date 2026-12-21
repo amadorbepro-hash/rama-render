@@ -163,6 +163,46 @@
    "estudio": false,
    "marca": "ancla_frente",
    "sin_personaje": true
+  },
+  "C5": {
+   "t": 6.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "marca": "ancla_frente",
+   "sin_personaje": true,
+   "foco": "ancla_capo",
+   "desde": [
+    4.2,
+    -3.2,
+    1.4
+   ],
+   "lente": 30,
+   "pos_foco": [
+    0.52,
+    0.68
+   ]
+  },
+  "C6": {
+   "t": 6.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "marca": "ancla_frente",
+   "sin_personaje": true,
+   "foco": "ancla_capo",
+   "desde": [
+    3.2,
+    -2.6,
+    2.4
+   ],
+   "lente": 28,
+   "pos_foco": [
+    0.5,
+    0.7
+   ]
   }
  }
 }
