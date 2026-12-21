@@ -182,6 +182,33 @@
     1.0,
     1.0
    ]
+  },
+  {
+   "id": "mC3",
+   "dur": 1,
+   "lugar": "carretera",
+   "tipo": "fija",
+   "objetivo": "cabina",
+   "dist": [
+    5.0,
+    5.0
+   ],
+   "lente": 35,
+   "acciones": [
+    "choque"
+   ],
+   "ms": [
+    110,
+    110
+   ],
+   "angulo": [
+    0,
+    0
+   ],
+   "altura": [
+    1.0,
+    1.0
+   ]
   }
  ]
 }
