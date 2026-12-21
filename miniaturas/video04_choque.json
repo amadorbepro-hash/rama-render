@@ -203,6 +203,46 @@
     0.5,
     0.7
    ]
+  },
+  "C7": {
+   "t": 6.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "marca": "ancla_frente",
+   "sin_personaje": true,
+   "foco": "ancla_frente",
+   "desde": [
+    6.5,
+    0.0,
+    2.4
+   ],
+   "lente": 40,
+   "pos_foco": [
+    0.45,
+    0.66
+   ]
+  },
+  "C8": {
+   "t": 6.5,
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "marca": "ancla_frente",
+   "sin_personaje": true,
+   "foco": "ancla_frente",
+   "desde": [
+    6.4,
+    1.13,
+    1.0
+   ],
+   "lente": 35,
+   "pos_foco": [
+    0.42,
+    0.68
+   ]
   }
  }
 }
