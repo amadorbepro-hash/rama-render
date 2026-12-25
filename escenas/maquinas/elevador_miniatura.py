@@ -4,7 +4,9 @@ Jared Owen) con Betty Lou dentro, flotando mientras cae.
 Va en la ficha como "maquinas_extra": ["elevador_miniatura"] y suma una acción:
   "cabina_abierta": esconde el cuerpo cerrado de la cabina del hueco y muestra la cabina abierta con su interior
                     de nogal, la luz del techo y a Betty Lou dentro, de frente a la cámara (-Y).
-                    Opcional en la toma: "flotar_z" (m sobre el piso, 0.18), "brazos" (grados, 30), "giro" (grados).
+                    Opcional en la toma: "flotar_z" (m sobre el piso, 0.18), "brazos" (grados, 30), "giro" (grados),
+                    "manos_cabeza": true (se agarra la cabeza: IK de la muñeca a las sienes, codos afuera).
+Suma también la cara "grito" (boca muy abierta, ojos y cejas de terror) a personaje.CARAS.
 No toca elevador.py (las firmas del video 5 no cambian).
 """
 import math
@@ -18,6 +20,32 @@ from maquinas import elevador_hueco as HM
 from maquinas import elevador_piso80 as PM
 
 S = {}
+
+import personaje  # noqa: E402  (antes de que desde_ficha arme al personaje: la cara nueva carga sus formas)
+personaje.CARAS.setdefault("grito", {
+    "eye-left-opened-up": 1.8, "eye-right-opened-up": 1.8,
+    "eyebrows-left-inner-up": 1.9, "eyebrows-right-inner-up": 1.9, "eyebrows-left-down": 0.6, "eyebrows-right-down": 0.6,
+    "mouth-open": 1.1, "mouth-depression-retraction": 0.6, "neck-platysma": 1.0,
+    "nose-left-dilatation": 1.0, "nose-right-dilatation": 1.0})
+CABEZA = (0.0, -0.038, 1.353)   # base del hueso head en ejes del rig (medido en la variante mujer_1945)
+
+
+def _manos_a_la_cabeza(rig):
+    """IK de la muñeca (lowerarm02, cadena de 4) a las sienes; el polo saca los codos hacia afuera y adelante."""
+    import bpy
+    if S.get("ik"):
+        return
+    col = rig.users_collection[0]
+    for lado, sx in (("L", 1), ("R", -1)):
+        obj = bpy.data.objects.new("hm_ik_" + lado, None)
+        polo = bpy.data.objects.new("hm_polo_" + lado, None)
+        for e, off in ((obj, (sx * 0.10, -0.05, 0.05)), (polo, (sx * 0.7, -0.25, -0.1))):
+            col.objects.link(e)
+            e.parent = rig
+            e.location = Vector(CABEZA) + Vector(off)
+        ik = rig.pose.bones["lowerarm02." + lado].constraints.new("IK")
+        ik.target, ik.pole_target, ik.chain_count, ik.pole_angle = obj, polo, 4, math.radians(-90)
+    S["ik"] = True
 
 
 def _abierta(col, H):
@@ -91,6 +119,8 @@ def _acc_cabina_abierta(f0, f1):
     EL._k(rig, "location", f0, pos, "CONSTANT")
     EL._k(rig, "rotation_euler", f0, (0, 0, math.radians(float(toma.get("giro", 0)))), "CONSTANT")
     EL._brazos(rig, f0, float(toma.get("brazos", 30)))
+    if toma.get("manos_cabeza"):
+        _manos_a_la_cabeza(rig)
 
 
 def construir(assets, col):

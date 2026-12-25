@@ -24,7 +24,7 @@
     ]
    },
    "cara": [
-    "miedo",
+    "grito",
     1.0
    ],
    "mira": [
@@ -57,7 +57,7 @@
     ]
    },
    "cara": [
-    "pavor",
+    "grito",
     1.0
    ],
    "mira": [
@@ -90,7 +90,7 @@
     ]
    },
    "cara": [
-    "pavor",
+    "grito",
     1.0
    ],
    "pos_foco": [
@@ -148,7 +148,7 @@
     ]
    },
    "cara": [
-    "pavor",
+    "grito",
     1.0
    ],
    "mira": [

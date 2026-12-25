@@ -54,7 +54,8 @@
    },
    "resaltar": [
     "cuerdas"
-   ]
+   ],
+   "manos_cabeza": true
   },
   {
    "lugar": "hueco",
@@ -94,7 +95,8 @@
    },
    "resaltar": [
     "cuerdas"
-   ]
+   ],
+   "manos_cabeza": true
   },
   {
    "id": "mT",
