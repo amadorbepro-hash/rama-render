@@ -1,0 +1,1124 @@
+{
+ "nombre": "video05_miniaturas3",
+ "fps": 24,
+ "maquina": "elevador",
+ "maquinas_extra": [
+  "elevador_miniatura"
+ ],
+ "personaje": {
+  "pos": [
+   1200,
+   30,
+   -20
+  ],
+  "giro": 0,
+  "variante": "mujer_1945"
+ },
+ "nota": "Miniaturas v4 del video 5: primer plano del instante de la caida (Betty grande, gorra volando, cables cortados encima, cabina abierta). Fotos en render/miniaturas/video05_elevador.json.",
+ "tomas": [
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ1",
+   "dist": [
+    2.326,
+    2.326
+   ],
+   "angulo": [
+    8.65,
+    8.65
+   ],
+   "altura": [
+    -0.6,
+    -0.6
+   ],
+   "lente": 20,
+   "sin_techo": true,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ2",
+   "dist": [
+    1.97,
+    1.97
+   ],
+   "angulo": [
+    23.96,
+    23.96
+   ],
+   "altura": [
+    -1.0,
+    -1.0
+   ],
+   "lente": 18,
+   "sin_techo": true,
+   "piso_en": {
+    "n": 9,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ3",
+   "dist": [
+    1.458,
+    1.458
+   ],
+   "angulo": [
+    5.91,
+    5.91
+   ],
+   "altura": [
+    0.35,
+    0.35
+   ],
+   "lente": 24,
+   "luz_dentro": 2.0,
+   "piso_en": {
+    "n": 60,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ4",
+   "dist": [
+    1.513,
+    1.513
+   ],
+   "angulo": [
+    7.59,
+    7.59
+   ],
+   "altura": [
+    -0.35,
+    -0.35
+   ],
+   "lente": 16,
+   "sin_techo": true,
+   "luz_dentro": 1.6,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ5",
+   "dist": [
+    1.285,
+    1.285
+   ],
+   "angulo": [
+    13.5,
+    13.5
+   ],
+   "altura": [
+    -0.6,
+    -0.6
+   ],
+   "lente": 14,
+   "sin_techo": true,
+   "luz_dentro": 1.6,
+   "piso_en": {
+    "n": 40,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ6",
+   "dist": [
+    1.358,
+    1.358
+   ],
+   "angulo": [
+    6.34,
+    6.34
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "lente": 20,
+   "luz_dentro": 2.0,
+   "piso_en": {
+    "n": 60,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ7",
+   "dist": [
+    2.016,
+    2.016
+   ],
+   "angulo": [
+    7.13,
+    7.13
+   ],
+   "altura": [
+    -0.5,
+    -0.5
+   ],
+   "lente": 22,
+   "sin_techo": true,
+   "luz_dentro": 1.6,
+   "adelante": 0.45,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ8",
+   "dist": [
+    2.202,
+    2.202
+   ],
+   "angulo": [
+    2.6,
+    2.6
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "lente": 26,
+   "sin_techo": true,
+   "luz_dentro": 1.6,
+   "adelante": 0.45,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ9",
+   "dist": [
+    2.002,
+    2.002
+   ],
+   "angulo": [
+    2.86,
+    2.86
+   ],
+   "altura": [
+    0.1,
+    0.1
+   ],
+   "lente": 28,
+   "luz_dentro": 2.2,
+   "adelante": 0.45,
+   "piso_en": {
+    "n": 60,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ10",
+   "dist": [
+    3.319,
+    3.319
+   ],
+   "angulo": [
+    6.05,
+    6.05
+   ],
+   "altura": [
+    -0.4,
+    -0.4
+   ],
+   "lente": 28,
+   "sin_techo": true,
+   "luz_dentro": 1.6,
+   "adelante": 0.3,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ11",
+   "dist": [
+    3.081,
+    3.081
+   ],
+   "angulo": [
+    13.13,
+    13.13
+   ],
+   "altura": [
+    -1.0,
+    -1.0
+   ],
+   "lente": 26,
+   "sin_techo": true,
+   "luz_dentro": 1.6,
+   "adelante": 0.3,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ12",
+   "dist": [
+    3.01,
+    3.01
+   ],
+   "angulo": [
+    4.76,
+    4.76
+   ],
+   "altura": [
+    0.2,
+    0.2
+   ],
+   "lente": 30,
+   "luz_dentro": 2.2,
+   "adelante": 0.3,
+   "piso_en": {
+    "n": 60,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ13",
+   "dist": [
+    3.319,
+    3.319
+   ],
+   "angulo": [
+    6.05,
+    6.05
+   ],
+   "altura": [
+    -0.2,
+    -0.2
+   ],
+   "lente": 45,
+   "sin_techo": true,
+   "luz_dentro": 1.6,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ14",
+   "dist": [
+    3.314,
+    3.314
+   ],
+   "angulo": [
+    5.19,
+    5.19
+   ],
+   "altura": [
+    0.3,
+    0.3
+   ],
+   "lente": 42,
+   "sin_techo": true,
+   "luz_dentro": 2.6,
+   "piso_en": {
+    "n": 60,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ15",
+   "dist": [
+    3.256,
+    3.256
+   ],
+   "angulo": [
+    10.62,
+    10.62
+   ],
+   "altura": [
+    -1.2,
+    -1.2
+   ],
+   "lente": 40,
+   "sin_techo": true,
+   "luz_dentro": 1.6,
+   "piso_en": {
+    "n": 9,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ16",
+   "dist": [
+    3.423,
+    3.423
+   ],
+   "angulo": [
+    6.71,
+    6.71
+   ],
+   "altura": [
+    -0.6,
+    -0.6
+   ],
+   "lente": 30,
+   "sin_techo": true,
+   "luz_dentro": 1.6,
+   "flotar_z": 0.6,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ17",
+   "dist": [
+    3.413,
+    3.413
+   ],
+   "angulo": [
+    5.04,
+    5.04
+   ],
+   "altura": [
+    0.2,
+    0.2
+   ],
+   "lente": 30,
+   "sin_techo": true,
+   "luz_dentro": 2.6,
+   "flotar_z": 0.6,
+   "piso_en": {
+    "n": 60,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ18",
+   "dist": [
+    3.256,
+    3.256
+   ],
+   "angulo": [
+    10.62,
+    10.62
+   ],
+   "altura": [
+    -1.3,
+    -1.3
+   ],
+   "lente": 28,
+   "sin_techo": true,
+   "luz_dentro": 1.6,
+   "flotar_z": 0.6,
+   "piso_en": {
+    "n": 9,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ19",
+   "dist": [
+    1.603,
+    1.603
+   ],
+   "angulo": [
+    3.58,
+    3.58
+   ],
+   "altura": [
+    -0.5,
+    -0.5
+   ],
+   "lente": 20,
+   "sin_techo": true,
+   "luz_dentro": 1.8,
+   "flotar_z": 0.65,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ20",
+   "dist": [
+    1.916,
+    1.916
+   ],
+   "angulo": [
+    7.5,
+    7.5
+   ],
+   "altura": [
+    -0.9,
+    -0.9
+   ],
+   "lente": 22,
+   "sin_techo": true,
+   "luz_dentro": 1.8,
+   "flotar_z": 0.65,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 4.0,
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "id": "mQ21",
+   "dist": [
+    1.703,
+    1.703
+   ],
+   "angulo": [
+    3.37,
+    3.37
+   ],
+   "altura": [
+    -0.2,
+    -0.2
+   ],
+   "lente": 22,
+   "sin_techo": true,
+   "luz_dentro": 3.2,
+   "flotar_z": 0.65,
+   "piso_en": {
+    "n": 60,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "luces_x": 3.0,
+   "id": "mQ22",
+   "dist": [
+    1.005,
+    1.005
+   ],
+   "angulo": [
+    5.71,
+    5.71
+   ],
+   "altura": [
+    -0.5,
+    -0.5
+   ],
+   "lente": 18,
+   "sin_techo": true,
+   "luz_dentro": 1.8,
+   "flotar_z": 0.65,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "luces_x": 3.0,
+   "id": "mQ23",
+   "dist": [
+    0.912,
+    0.912
+   ],
+   "angulo": [
+    9.46,
+    9.46
+   ],
+   "altura": [
+    -0.8,
+    -0.8
+   ],
+   "lente": 16,
+   "sin_techo": true,
+   "luz_dentro": 1.8,
+   "flotar_z": 0.65,
+   "piso_en": {
+    "n": 75,
+    "z": 1.0
+   }
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "manos_cabeza": true,
+   "gorra_vuela": [
+    0.28,
+    25
+   ],
+   "resaltar": [
+    "cuerdas"
+   ],
+   "dur": 3.0,
+   "luces_x": 4.0,
+   "id": "mQ24",
+   "dist": [
+    1.005,
+    1.005
+   ],
+   "angulo": [
+    5.71,
+    5.71
+   ],
+   "altura": [
+    -0.5,
+    -0.5
+   ],
+   "lente": 18,
+   "sin_techo": true,
+   "luz_dentro": 3.2,
+   "flotar_z": 0.65,
+   "piso_en": {
+    "n": 60,
+    "z": 1.0
+   }
+  }
+ ]
+}

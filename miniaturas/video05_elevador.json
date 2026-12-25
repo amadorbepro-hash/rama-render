@@ -1,22 +1,15 @@
 {
- "escena": "ficha:video05_miniaturas2",
+ "escena": "ficha:video05_miniaturas3",
  "fps": 24,
  "foco": "ancla_cabina_ext",
  "sujeto": {},
  "tomas": {
-  "P1": {
+  "Q1": {
    "perfil": "base",
    "transparente": false,
    "encuadre": "foco",
    "estudio": false,
-   "t": 1.5,
    "foco": "ancla_cabina_ext",
-   "desde": [
-    1.0,
-    -3.6,
-    1.7
-   ],
-   "lente": 20,
    "sujeto": {
     "forzar": true,
     "hijos_de": [
@@ -26,30 +19,657 @@
    "cara": [
     "grito",
     1.0
+   ],
+   "t": 1.5,
+   "desde": [
+    0.35,
+    -2.3,
+    -0.6
+   ],
+   "mira": [
+    0,
+    0,
+    0.75
+   ],
+   "lente": 20,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q2": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 4.5,
+   "desde": [
+    0.8,
+    -1.8,
+    -1.0
+   ],
+   "mira": [
+    0,
+    0,
+    0.65
+   ],
+   "lente": 18,
+   "pos_foco": [
+    0.62,
+    0.5
+   ]
+  },
+  "Q3": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 7.5,
+   "desde": [
+    0.15,
+    -1.45,
+    0.35
+   ],
+   "mira": [
+    0,
+    0,
+    0.55
+   ],
+   "lente": 24,
+   "pos_foco": [
+    0.62,
+    0.5
+   ]
+  },
+  "Q4": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 10.5,
+   "desde": [
+    0.2,
+    -1.5,
+    -0.35
+   ],
+   "mira": [
+    0,
+    0,
+    0.6
+   ],
+   "lente": 16,
+   "pos_foco": [
+    0.6,
+    0.55
+   ]
+  },
+  "Q5": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 13.5,
+   "desde": [
+    0.3,
+    -1.25,
+    -0.6
+   ],
+   "mira": [
+    0,
+    0,
+    0.6
+   ],
+   "lente": 14,
+   "pos_foco": [
+    0.6,
+    0.55
+   ]
+  },
+  "Q6": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 16.5,
+   "desde": [
+    0.15,
+    -1.35,
+    0.0
+   ],
+   "mira": [
+    0,
+    0,
+    0.5
+   ],
+   "lente": 20,
+   "pos_foco": [
+    0.6,
+    0.55
+   ]
+  },
+  "Q7": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 19.5,
+   "desde": [
+    0.25,
+    -2.0,
+    -0.5
+   ],
+   "mira": [
+    0,
+    -0.45,
+    0.95
+   ],
+   "lente": 22,
+   "pos_foco": [
+    0.6,
+    0.45
+   ]
+  },
+  "Q8": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 22.5,
+   "desde": [
+    0.1,
+    -2.2,
+    0.0
+   ],
+   "mira": [
+    0,
+    -0.45,
+    0.95
+   ],
+   "lente": 26,
+   "pos_foco": [
+    0.6,
+    0.45
+   ]
+  },
+  "Q9": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 25.5,
+   "desde": [
+    0.1,
+    -2.0,
+    0.1
+   ],
+   "mira": [
+    0,
+    -0.45,
+    0.85
+   ],
+   "lente": 28,
+   "pos_foco": [
+    0.6,
+    0.45
+   ]
+  },
+  "Q10": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 28.5,
+   "desde": [
+    0.35,
+    -3.3,
+    -0.4
+   ],
+   "mira": [
+    0,
+    -0.3,
+    0.75
+   ],
+   "lente": 28,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q11": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 31.5,
+   "desde": [
+    0.7,
+    -3.0,
+    -1.0
+   ],
+   "mira": [
+    0,
+    -0.3,
+    0.9
+   ],
+   "lente": 26,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q12": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 34.5,
+   "desde": [
+    0.25,
+    -3.0,
+    0.2
+   ],
+   "mira": [
+    0,
+    -0.3,
+    0.6
+   ],
+   "lente": 30,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q13": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 37.5,
+   "desde": [
+    0.35,
+    -3.3,
+    -0.2
+   ],
+   "mira": [
+    0,
+    -0.2,
+    1.0
+   ],
+   "lente": 45,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q14": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 40.5,
+   "desde": [
+    0.3,
+    -3.3,
+    0.3
+   ],
+   "mira": [
+    0,
+    -0.2,
+    0.95
+   ],
+   "lente": 42,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q15": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 43.5,
+   "desde": [
+    0.6,
+    -3.2,
+    -1.2
+   ],
+   "mira": [
+    0,
+    -0.2,
+    1.1
+   ],
+   "lente": 40,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q16": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 46.5,
+   "desde": [
+    0.4,
+    -3.4,
+    -0.6
+   ],
+   "mira": [
+    0,
+    -0.2,
+    0.55
+   ],
+   "lente": 30,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q17": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 49.5,
+   "desde": [
+    0.3,
+    -3.4,
+    0.2
+   ],
+   "mira": [
+    0,
+    -0.2,
+    0.55
+   ],
+   "lente": 30,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q18": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 52.5,
+   "desde": [
+    0.6,
+    -3.2,
+    -1.3
+   ],
+   "mira": [
+    0,
+    -0.2,
+    0.8
+   ],
+   "lente": 28,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q19": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 55.5,
+   "desde": [
+    0.1,
+    -1.6,
+    -0.5
+   ],
+   "mira": [
+    0,
+    0,
+    1.0
+   ],
+   "lente": 20,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q20": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 58.5,
+   "desde": [
+    0.25,
+    -1.9,
+    -0.9
    ],
    "mira": [
     0,
     0,
     1.1
    ],
+   "lente": 22,
    "pos_foco": [
-    0.62,
+    0.6,
     0.5
    ]
   },
-  "P2": {
+  "Q21": {
    "perfil": "base",
    "transparente": false,
    "encuadre": "foco",
    "estudio": false,
-   "t": 2.0,
    "foco": "ancla_cabina_ext",
-   "desde": [
-    0.6,
-    -2.6,
-    1.2
-   ],
-   "lente": 20,
    "sujeto": {
     "forzar": true,
     "hijos_de": [
@@ -60,104 +680,218 @@
     "grito",
     1.0
    ],
-   "mira": [
-    0,
-    0,
-    0.7
-   ],
-   "pos_foco": [
-    0.62,
-    0.55
-   ]
-  },
-  "P3": {
-   "perfil": "base",
-   "transparente": false,
-   "encuadre": "foco",
-   "estudio": false,
-   "t": 4.5,
-   "foco": "ancla_cabina_ext",
+   "t": 61.5,
    "desde": [
-    0.469,
-    -2.659,
-    -2.0
-   ],
-   "lente": 18,
-   "sujeto": {
-    "forzar": true,
-    "hijos_de": [
-     "h_cabina"
-    ]
-   },
-   "cara": [
-    "grito",
-    1.0
-   ],
-   "pos_foco": [
-    0.62,
-    0.45
-   ]
-  },
-  "T1": {
-   "perfil": "base",
-   "transparente": false,
-   "encuadre": "foco",
-   "estudio": false,
-   "t": 7.5,
-   "foco": "ancla_torre",
-   "desde": [
-    13.0,
-    -22.517,
-    -4
-   ],
-   "mira": [
-    0,
-    0,
-    9
-   ],
-   "lente": 24,
-   "pos_foco": [
-    0.66,
-    0.62
-   ],
-   "sujeto": {
-    "forzar": true,
-    "prefijos": [
-     "e_"
-    ]
-   },
-   "sin_personaje": true
-  },
-  "P4": {
-   "perfil": "base",
-   "transparente": false,
-   "encuadre": "foco",
-   "estudio": false,
-   "t": 1.8,
-   "foco": "ancla_cabina_ext",
-   "desde": [
-    1.4,
-    -5.6,
-    1.3
-   ],
-   "lente": 24,
-   "sujeto": {
-    "forzar": true,
-    "hijos_de": [
-     "h_cabina"
-    ]
-   },
-   "cara": [
-    "grito",
-    1.0
+    0.1,
+    -1.7,
+    -0.2
    ],
    "mira": [
     0,
     0,
     0.9
    ],
+   "lente": 22,
    "pos_foco": [
-    0.5,
+    0.6,
+    0.5
+   ]
+  },
+  "F1": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 58.5,
+   "desde": [
+    0.25,
+    -1.9,
+    -0.9
+   ],
+   "mira": [
+    0,
+    0,
+    1.1
+   ],
+   "lente": 22,
+   "pos_foco": [
+    0.7,
+    0.5
+   ]
+  },
+  "F2": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 55.5,
+   "desde": [
+    0.1,
+    -1.6,
+    -0.5
+   ],
+   "mira": [
+    0,
+    0,
+    1.0
+   ],
+   "lente": 20,
+   "pos_foco": [
+    0.7,
+    0.5
+   ]
+  },
+  "F3": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 61.5,
+   "desde": [
+    0.1,
+    -1.7,
+    -0.2
+   ],
+   "mira": [
+    0,
+    0,
+    0.9
+   ],
+   "lente": 22,
+   "pos_foco": [
+    0.7,
+    0.5
+   ]
+  },
+  "Q22": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 64.5,
+   "desde": [
+    0.1,
+    -1.0,
+    -0.5
+   ],
+   "mira": [
+    0,
+    0,
+    1.3
+   ],
+   "lente": 18,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q23": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 67.5,
+   "desde": [
+    0.15,
+    -0.9,
+    -0.8
+   ],
+   "mira": [
+    0,
+    0,
+    1.5
+   ],
+   "lente": 16,
+   "pos_foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "Q24": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "foco": "ancla_cabina_ext",
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "cara": [
+    "grito",
+    1.0
+   ],
+   "t": 70.5,
+   "desde": [
+    0.1,
+    -1.0,
+    -0.5
+   ],
+   "mira": [
+    0,
+    0,
+    1.3
+   ],
+   "lente": 18,
+   "pos_foco": [
+    0.6,
     0.5
    ]
   }

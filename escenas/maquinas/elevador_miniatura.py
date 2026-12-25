@@ -5,7 +5,8 @@ Va en la ficha como "maquinas_extra": ["elevador_miniatura"] y suma una acción:
   "cabina_abierta": esconde el cuerpo cerrado de la cabina del hueco y muestra la cabina abierta con su interior
                     de nogal, la luz del techo y a Betty Lou dentro, de frente a la cámara (-Y).
                     Opcional en la toma: "flotar_z" (m sobre el piso, 0.18), "brazos" (grados, 30), "giro" (grados),
-                    "manos_cabeza": true (se agarra la cabeza: IK de la muñeca a las sienes, codos afuera).
+                    "manos_cabeza": true (se agarra la cabeza: IK de la muñeca a las sienes, codos afuera),
+                    "sin_techo": true (abierta también por arriba), "adelante": m hacia el frente abierto, "gorra_vuela": [subida m, giro grados].
 Suma también la cara "grito" (boca muy abierta, ojos y cejas de terror) a personaje.CARAS.
 No toca elevador.py (las firmas del video 5 no cambian).
 """
@@ -59,12 +60,13 @@ def _abierta(col, H):
         for j in range(4):   # costillas de los lados, como la cabina cerrada
             yy = y0 + 0.15 + j * (y1 - y0 - 0.3) / 3
             bms.append(E.bm_caja((sx * (x + 0.012), yy, (z0 + z1) / 2), (0.03, 0.05, z1 - z0 - 0.12), bisel=0.006, seg=1))
-    bms.append(E.bm_caja((0, (y0 + y1) / 2, z1 + 0.02), (2 * x + 0.04, y1 - y0 + 0.04, 0.05), bisel=0.012, seg=1))
     bms.append(E.bm_caja((0, (y0 + y1) / 2, z0 + 0.03), (2 * x + 0.04, y1 - y0 + 0.04, 0.07), bisel=0.01, seg=1))
     for xx in (-0.5, 0, 0.5):
         bms.append(E.bm_caja((xx, (y0 + y1) / 2, z0 - 0.04), (0.08, y1 - y0, 0.09), bisel=0.008, seg=1))
     cuerpo = E.desde_bmesh("hm_cuerpo_abierto", E.unir(*bms), col, [M["carro"]], padre=cab, suave=False)
     cuerpo.location = (0, 0, 0)
+    techo_ext = PM._caja("hm_techo_ext", col, (0, (y0 + y1) / 2, z1 + 0.02), (2 * x + 0.04, y1 - y0 + 0.04, 0.05),
+                         M["carro"], cab, bisel=0.012)
     # canto del corte en naranja suave: se lee como "corte" y separa la cabina del hueco oscuro
     m_canto = E.emisivo("hm_canto", (1.0, 0.45, 0.12), 2.5)
     bms = [E.bm_caja((sx * (x - g / 2), y0, (z0 + z1) / 2), (g + 0.01, 0.012, z1 - z0 + 0.1), seg=1) for sx in (-1, 1)]
@@ -78,7 +80,7 @@ def _abierta(col, H):
     luzm = E.emisivo("hm_techo_luz", E.kelvin(3000), 2.5)
     laton = E.laton("hm_laton", rug=0.2)
     a0, a1, b0, b1, c0, c1 = -(x - g), x - g, y0 + 0.01, y1 - g, z0 + 0.066, z1 - 0.03
-    objs = [cuerpo, canto,
+    objs = [cuerpo, canto, techo_ext,
             PM._caja("hm_fondo", col, (0, b1 - 0.006, (c0 + c1) / 2), (2 * a1, 0.012, c1 - c0), nogal, cab, bisel=0.0),
             PM._caja("hm_izq", col, (a0 + 0.006, (b0 + b1) / 2, (c0 + c1) / 2), (0.012, b1 - b0, c1 - c0), nogal_h, cab, bisel=0.0),
             PM._caja("hm_der", col, (a1 - 0.006, (b0 + b1) / 2, (c0 + c1) / 2), (0.012, b1 - b0, c1 - c0), nogal_h, cab, bisel=0.0),
@@ -115,12 +117,25 @@ def _acc_cabina_abierta(f0, f1):
     rig = EL.S.get("rig")
     if rig is None:
         return
-    pos = H["cab"].matrix_world.translation + Vector((0.05, 0.0, float(toma.get("flotar_z", 0.18))))
+    pos = H["cab"].matrix_world.translation + Vector((0.05, -float(toma.get("adelante", 0.0)), float(toma.get("flotar_z", 0.18))))
     EL._k(rig, "location", f0, pos, "CONSTANT")
     EL._k(rig, "rotation_euler", f0, (0, 0, math.radians(float(toma.get("giro", 0)))), "CONSTANT")
     EL._brazos(rig, f0, float(toma.get("brazos", 30)))
     if toma.get("manos_cabeza"):
         _manos_a_la_cabeza(rig)
+    # "sin_techo": la cabina abierta también por arriba (se ven los cables cortados justo sobre ella)
+    techo = [o for o in S["objs"] if o.name.startswith(("hm_techo", "hm_luz_panel"))]
+    techo += [H["P"][k] for k in ("bombilla", "jaula", "caja") if k in H["P"]]
+    E.ocultar(techo, f0, bool(toma.get("sin_techo")))
+    # "gorra_vuela": [subida en m, giro en grados] — la gorra se le sale volando hacia arriba
+    g = EL.S.get("gorra")
+    if g is not None:
+        if "gorra_base" not in S:
+            S["gorra_base"] = (g.location.copy(), g.rotation_euler.copy())
+        loc, rot = S["gorra_base"]
+        sub, gr = toma.get("gorra_vuela", (0.0, 0.0))
+        EL._k(g, "location", f0, loc + Vector((0, sub, 0)), "CONSTANT")   # eje Y del hueso head = hacia arriba
+        EL._k(g, "rotation_euler", f0, (rot.x + math.radians(gr), rot.y, rot.z + math.radians(gr * 0.6)), "CONSTANT")
 
 
 def construir(assets, col):
