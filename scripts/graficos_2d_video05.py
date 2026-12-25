@@ -15,10 +15,10 @@ import sys
 from multiprocessing import Pool
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from graficos_2d_video04 import (BLANCO, FPS, FS, FT, GRIS, GRIS_OSC, H, HIELO, NAR, W, Lienzo, ent, esc, lerp,  # noqa: E402
+from graficos_2d_video04 import (BLANCO, FONDO, FPS, FS, FT, GRIS, GRIS_OSC, H, HIELO, NAR, W, Lienzo, ent, esc, lerp,  # noqa: E402
                                  mez, persona, sal, suave, tramo)
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -100,28 +100,62 @@ def titulo(c, t, s, y=110, t0=0.0, col=BLANCO, tam=58):
 
 
 # ---------------------------------------------------------------- g01 · 75 pisos ≈ Torre Eiffel
+# v2 (2026-12-25, a pedido del usuario): el gráfico ya no arranca vacío tras la toma 3D del gancho.
+# El primer cuadro es el último de t01 (graficos/g01_fondo_t01.png), que se desenfoca y oscurece en ~0.9 s
+# mientras las siluetas se dibujan encima; la cabina naranja cae durante toda la frase y aterriza con un pulso.
+# Misma duración que antes: la voz y el resto del video no se mueven. La v1 quedó en g01_eiffel_v1.mp4.
+_G01_FONDO = {}
+
+
+def _g01_fondo():
+    if not _G01_FONDO:
+        p = VIDEO / "graficos" / "g01_fondo_t01.png"
+        im = Image.open(p).convert("RGB").resize((W, H), Image.LANCZOS) if p.exists() else Image.new("RGB", (W, H))
+        _G01_FONDO["nitida"] = im
+        _G01_FONDO["borrosa"] = im.filter(ImageFilter.GaussianBlur(26))
+    return _G01_FONDO["nitida"], _G01_FONDO["borrosa"]
+
+
 def g01(t):
     c = Lienzo()
     dur = DUR["g01"]
-    c.linea([(240, SUELO), (1680, SUELO)], GRIS, 3)
     alto = 720
     s = alto / 381.0
-    torre(c, 720, SUELO, alto, BLANCO, 4, k=ent(t, 0.0, 0.8))
-    eiffel(c, 1220, SUELO, 300 * s * 1.0, BLANCO, 4, k=ent(t, 0.4, 0.8))
-    # la caida: de unos 300 m al fondo, en naranja
-    k = suave(tramo(t, 1.0, 2.2))
     y75 = SUELO - 300 * s
-    if k > 0:
-        c.linea([(720, y75), (720, lerp(y75, SUELO, k))], NAR, 8, 1.0)
-        cabina(c, 720, lerp(y75, SUELO, k) - 34, 30, 34, NAR, 4)
-    c.punteada((640, y75), (1380, y75), mez(HIELO, ent(t, 1.8)), 3)
-    if t > 1.8:
-        c.texto((1400, y75), "≈ 300 m · 1,000 ft", FS, 44, "Medium", mez(HIELO, ent(t, 1.8)), ancla="lm")
-    if t > 0.2:
-        c.texto((720, SUELO + 50), "75 floors", FT, 52, "Bold", mez(NAR, ent(t, 0.2)), ancla="mm")
-    if t > 0.6:
-        c.texto((1220, SUELO + 50), "Eiffel Tower", FS, 44, "Medium", mez(BLANCO, ent(t, 0.6)), ancla="mm")
-    return c.salida(t, dur)
+    c.linea([(240, SUELO), (1680, SUELO)], GRIS, 3, 0, ent(t, 0.15, 0.4))
+    torre(c, 720, SUELO, alto, BLANCO, 4, k=ent(t, 0.1, 0.55))
+    eiffel(c, 1220, SUELO, 300 * s, BLANCO, 4, k=ent(t, 0.45, 0.55))
+    if t > 0.25:
+        c.texto((720, SUELO + 50), "75 floors", FT, 52, "Bold", mez(NAR, ent(t, 0.25)), ancla="mm")
+    if t > 1.0:
+        c.texto((1220, SUELO + 50), "Eiffel Tower", FS, 44, "Medium", mez(BLANCO, ent(t, 1.0)), ancla="mm")
+    # la caída: la cabina aparece arriba y baja durante toda la frase (sin prisa), en naranja
+    a = ent(t, 0.35, 0.3)
+    k = suave(tramo(t, 0.6, 2.75))
+    if a > 0:
+        yk = lerp(y75, SUELO, k)
+        if k > 0:
+            c.linea([(720, y75), (720, yk)], mez(NAR, a), 8, 1.0)
+        cabina(c, 720, yk - 34, 30, 34, mez(NAR, a), 4)
+    # aterriza: un pulso naranja que se abre en la base
+    p = tramo(t, 2.75, 3.35)
+    if 0 < p < 1:
+        r = 20 + 90 * sal(p)
+        c.elipse(720, SUELO, r, r * 0.32, out=mez(NAR, 1 - p), w=4, glow=0.6 * (1 - p))
+    c.punteada((640, y75), (1380, y75), mez(HIELO, ent(t, 1.55)), 3)
+    if t > 1.55:
+        c.texto((1400, y75), "≈ 300 m · 1,000 ft", FS, 44, "Medium", mez(HIELO, ent(t, 1.55)), ancla="lm")
+    im = c.salida(t, dur)
+    # fundido desde la toma 3D: nítida -> borrosa y de brillo 1.0 -> 0.16
+    nit, bor = _g01_fondo()
+    u = sal(tramo(t, 0.0, 0.9))
+    fondo = Image.blend(nit, bor, min(1.0, u * 1.6))
+    brillo = lerp(1.0, 0.16, u)
+    fondo = Image.eval(fondo, lambda v, b=brillo: int(v * b))
+    # al principio no se suma el azul de fondo del gráfico (evita un destello al cortar desde el 3D)
+    base = Image.new("RGB", (W, H), tuple(int(v * (1 - u)) for v in FONDO))
+    im = ImageChops.add(ImageChops.subtract(im, base), fondo)
+    return im
 
 
 # ---------------------------------------------------------------- g02 · el primer motor atraviesa el edificio
