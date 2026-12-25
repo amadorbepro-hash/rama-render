@@ -1021,7 +1021,7 @@ AL_TOMA = {"hueco": _hueco_al_toma, "fosa": _fosa_al_toma, "piso80": _piso80_al_
 # nombres de anclas, acciones y grupos de cada lugar (para registrar los de lugares que este trabajo no arma)
 NOMBRES = {
     "hueco": (["cabina_ext", "techo", "cuerdas", "frenos", "bajo_cabina", "gob_cable", "aire", "hueco_arriba",
-               "hueco_abajo", "pared_num", "motor"], ["caida", "arranca", "bajar", "motor_cae", "aire"],
+               "hueco_abajo", "pared_num", "motor"], ["caida", "arranca", "bajar", "motor_cae", "aire", "chispas"],
               ["frenos", "cuerdas", "gobernador_cable", "bastidor"]),
     "fosa": (["fosa_piso", "pila", "fosa_arriba", "amortiguador", "soplete", "cabina_fosa"],
              ["fosa_baja", "aterriza", "cuerdas_caen", "soplete"], ["espiral"]),
