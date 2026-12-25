@@ -1,0 +1,131 @@
+{
+ "nombre": "video05_miniaturas2",
+ "fps": 24,
+ "maquina": "elevador",
+ "maquinas_extra": [
+  "elevador_miniatura"
+ ],
+ "personaje": {
+  "pos": [
+   1200,
+   30,
+   -20
+  ],
+  "giro": 0,
+  "variante": "mujer_1945"
+ },
+ "nota": "Miniaturas v2 del video 5 (2026-12-25): la cabina del hueco abierta por el frente con Betty Lou dentro (maquinas/elevador_miniatura.py) y la torre a pleno dia para la clara. Fotos en render/miniaturas/video05_elevador.json.",
+ "tomas": [
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.35,
+   "brazos": -60,
+   "dur": 3.0,
+   "id": "mP1",
+   "dist": [
+    3.2,
+    3.2
+   ],
+   "angulo": [
+    16,
+    16
+   ],
+   "altura": [
+    1.6,
+    1.6
+   ],
+   "lente": 22,
+   "piso_en": {
+    "n": 75,
+    "z": 1.4
+   },
+   "resaltar": [
+    "cuerdas"
+   ]
+  },
+  {
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "cabina_ext",
+   "estado": "cortado",
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas",
+    "cabina_abierta"
+   ],
+   "luces_x": 3.0,
+   "flotar_z": 0.3,
+   "brazos": 5,
+   "dur": 3.0,
+   "id": "mP3",
+   "dist": [
+    2.7,
+    2.7
+   ],
+   "angulo": [
+    10,
+    10
+   ],
+   "altura": [
+    -2.0,
+    -2.0
+   ],
+   "lente": 18,
+   "piso_en": {
+    "n": 6,
+    "z": 1.4
+   },
+   "resaltar": [
+    "cuerdas"
+   ]
+  },
+  {
+   "id": "mT",
+   "dur": 3.0,
+   "lugar": "edificio",
+   "tipo": "fija",
+   "objetivo": "torre",
+   "dist": [
+    26,
+    26
+   ],
+   "angulo": [
+    30,
+    30
+   ],
+   "altura": [
+    -4,
+    -4
+   ],
+   "lente": 24,
+   "acciones": [
+    "avion_choca"
+   ],
+   "avion": [
+    [
+     -7,
+     -12,
+     30.4
+    ]
+   ],
+   "impacto_u": 0.3
+  }
+ ]
+}
