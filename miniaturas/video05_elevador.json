@@ -170,6 +170,66 @@
     "sorpresa",
     0.9
    ]
+  },
+  "B3": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "t": 6.55,
+   "foco": "ancla_pila",
+   "desde": [
+    -2.6,
+    -4.4,
+    1.4
+   ],
+   "lente": 22,
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "f_cabina"
+    ],
+    "prefijos": [
+     "f_espiral_",
+     "f_amort"
+    ]
+   },
+   "sin_personaje": true,
+   "mira": [
+    0,
+    0,
+    0.9
+   ]
+  },
+  "B4": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "t": 6.62,
+   "foco": "ancla_pila",
+   "desde": [
+    -2.2,
+    -4.6,
+    0.6
+   ],
+   "lente": 22,
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "f_cabina"
+    ],
+    "prefijos": [
+     "f_espiral_",
+     "f_amort"
+    ]
+   },
+   "sin_personaje": true,
+   "mira": [
+    0,
+    0,
+    1.0
+   ]
   }
  }
 }
