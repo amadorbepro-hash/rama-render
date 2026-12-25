@@ -1,0 +1,175 @@
+{
+ "escena": "ficha:video05_miniaturas",
+ "fps": 24,
+ "foco": "ancla_techo",
+ "sujeto": {},
+ "tomas": {
+  "A1": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "t": 2.8,
+   "foco": "ancla_techo",
+   "desde": [
+    -0.355,
+    -3.381,
+    -1.85
+   ],
+   "lente": 18,
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "sin_personaje": true
+  },
+  "A2": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "t": 4.6,
+   "foco": "ancla_techo",
+   "desde": [
+    -0.355,
+    -3.381,
+    -1.85
+   ],
+   "lente": 18,
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "sin_personaje": true
+  },
+  "B1": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "t": 6.3,
+   "foco": "ancla_pila",
+   "desde": [
+    -1.545,
+    -2.572,
+    0.9
+   ],
+   "lente": 22,
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "f_cabina"
+    ],
+    "prefijos": [
+     "f_espiral_",
+     "f_amort"
+    ]
+   },
+   "sin_personaje": true
+  },
+  "B2": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "t": 6.55,
+   "foco": "ancla_pila",
+   "desde": [
+    -1.545,
+    -2.572,
+    0.9
+   ],
+   "lente": 22,
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "f_cabina"
+    ],
+    "prefijos": [
+     "f_espiral_",
+     "f_amort"
+    ]
+   },
+   "sin_personaje": true
+  },
+  "C1": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "t": 10.22,
+   "foco": "ancla_cabina_dentro",
+   "desde": [
+    0.277,
+    -0.761,
+    0.1
+   ],
+   "lente": 18,
+   "cara": [
+    "miedo",
+    0.9
+   ]
+  },
+  "C2": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "t": 13.45,
+   "foco": "ancla_cabina_dentro",
+   "desde": [
+    -0.27,
+    -0.742,
+    0.42
+   ],
+   "lente": 18,
+   "cara": [
+    "miedo",
+    0.9
+   ]
+  },
+  "A3": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "t": 3.6,
+   "foco": "ancla_techo",
+   "desde": [
+    -1.2,
+    -3.2,
+    -0.6
+   ],
+   "lente": 20,
+   "sujeto": {
+    "forzar": true,
+    "hijos_de": [
+     "h_cabina"
+    ]
+   },
+   "sin_personaje": true
+  },
+  "C3": {
+   "perfil": "base",
+   "transparente": false,
+   "encuadre": "foco",
+   "estudio": false,
+   "t": 17.11,
+   "foco": "ancla_cabina_dentro",
+   "desde": [
+    0.028,
+    -0.79,
+    0.0
+   ],
+   "lente": 18,
+   "cara": [
+    "sorpresa",
+    0.9
+   ]
+  }
+ }
+}

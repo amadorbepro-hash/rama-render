@@ -1,0 +1,169 @@
+{
+ "nombre": "video05_miniaturas",
+ "fps": 24,
+ "maquina": "elevador",
+ "personaje": {
+  "pos": [
+   1200,
+   30,
+   -20
+  ],
+  "giro": 0,
+  "variante": "mujer_1945"
+ },
+ "nota": "Fotos fijas para las miniaturas del video 5 (render/miniaturas/video05_elevador.json). Cada toma copia una del video (mA=t01, mB=t46, mC=t36b, mC2=t03, mC3=t26) con su duración, para que la acción quede igual; mC y mC2 con más luz.",
+ "tomas": [
+  {
+   "id": "mA",
+   "dur": 5.55,
+   "lugar": "hueco",
+   "tipo": "fija",
+   "objetivo": "techo",
+   "dist": [
+    3.5,
+    3.3
+   ],
+   "angulo": [
+    -8,
+    -4
+   ],
+   "altura": [
+    -1.9,
+    -1.8
+   ],
+   "lente": 18,
+   "luces_x": 5.0,
+   "estado": "cortado",
+   "piso_en": {
+    "n": 64,
+    "z": 1.8
+   },
+   "vel": [
+    10,
+    12
+   ],
+   "acciones": [
+    "caida",
+    "chispas"
+   ],
+   "luz_cabina": true
+  },
+  {
+   "id": "mB",
+   "dur": 3.37,
+   "lugar": "fosa",
+   "tipo": "fija",
+   "objetivo": "pila",
+   "dist": [
+    3.0,
+    3.0
+   ],
+   "angulo": [
+    -32,
+    -30
+   ],
+   "altura": [
+    0.9,
+    0.9
+   ],
+   "lente": 22,
+   "fosa": "pila",
+   "cabina_z": [
+    5,
+    0
+   ],
+   "impacto_u": 0.3,
+   "acciones": [
+    "aterriza"
+   ],
+   "golpes": [
+    0.95
+   ]
+  },
+  {
+   "id": "mC",
+   "dur": 2.53,
+   "lugar": "piso80",
+   "puerta_cab": "cerrada",
+   "tipo": "fija",
+   "objetivo": "cabina_dentro",
+   "dist": [
+    0.82,
+    0.8
+   ],
+   "angulo": [
+    18,
+    22
+   ],
+   "altura": [
+    0.1,
+    0.1
+   ],
+   "lente": 18,
+   "pose": "en_cabina",
+   "luces_x": 4.0,
+   "acciones": [
+    "cab_cae",
+    "agarrar"
+   ],
+   "temblor": 0.0,
+   "cara": "miedo"
+  },
+  {
+   "id": "mC2",
+   "dur": 4.06,
+   "lugar": "piso80",
+   "puerta_cab": "cerrada",
+   "tipo": "fija",
+   "objetivo": "cabina_dentro",
+   "dist": [
+    0.8,
+    0.78
+   ],
+   "angulo": [
+    -22,
+    -18
+   ],
+   "altura": [
+    0.42,
+    0.42
+   ],
+   "lente": 18,
+   "pose": "en_cabina",
+   "luces_x": 4.0,
+   "acciones": [
+    "cab_cae",
+    "agarrar"
+   ],
+   "cara": "miedo"
+  },
+  {
+   "id": "mC3",
+   "dur": 4.09,
+   "lugar": "piso80",
+   "puerta_cab": "cerrada",
+   "tipo": "fija",
+   "objetivo": "cabina_dentro",
+   "dist": [
+    0.8,
+    0.78
+   ],
+   "angulo": [
+    0,
+    4
+   ],
+   "altura": [
+    0.0,
+    0.0
+   ],
+   "lente": 18,
+   "pose": "en_cabina",
+   "luces_x": 4.0,
+   "acciones": [
+    "cab_cae",
+    "flotar"
+   ],
+   "cara": "sorpresa"
+  }
+ ]
+}
