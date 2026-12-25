@@ -2,7 +2,10 @@
 hueco), le pone rayas de velocidad y la recorta para que el personaje se vea más grande. Escribe NUEVO.png,
 NUEVO_mascara.png y NUEVO.json, listos para miniaturas.py.
 
-    python miniatura_velocidad.py FOTOS NOMBRE NUEVO [zoom=1.25] [cx] [cy] [barrido=0.06] [rayas=40]
+    python miniatura_velocidad.py FOTOS NOMBRE NUEVO [zoom=1.25] [cx] [cy] [barrido=0.06] [rayas=40] [personaje]
+
+Con "personaje" al final, la máscara que se escribe para las letras es solo el personaje y la columna de cables sobre
+él (cuando la cabina llena el cuadro y no quedaría lugar para el texto).
 
 zoom > 1 recorta (centrado en cx, cy de 0 a 1; por omisión, el personaje). barrido = largo del barrido en fracción del
 alto. La máscara (cabina y personaje) queda nítida.
@@ -36,6 +39,15 @@ def main():
 
     a = np.asarray(img, np.float32)
     b = barrer(a, max(2, int(H * barrido)))
+    # la máscara de la foto deja huecos (el interior de la cabina, el cuerpo): se rellena cada renglón entre su
+    # primer y último pixel, así solo se barren las paredes del hueco
+    mm = np.asarray(m) > 100
+    lleno = np.zeros_like(mm)
+    for y in range(H):
+        xs = np.where(mm[y])[0]
+        if len(xs):
+            lleno[y, xs[0]:xs[-1] + 1] = True
+    m = Image.fromarray((lleno * 255).astype(np.uint8))
     mk = np.asarray(m.filter(ImageFilter.GaussianBlur(H * 0.004)), np.float32)[..., None] / 255
     out = a * mk + b * (1 - mk)
     im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
@@ -59,7 +71,16 @@ def main():
     y0 = min(max(cy * H - h / 2, 0), H - h)
     caja = tuple(int(round(v)) for v in (x0, y0, x0 + w, y0 + h))
     im.crop(caja).resize((W, H), Image.LANCZOS).save(fotos / f"{nuevo}.png")
-    Image.open(fotos / f"{nombre}_mascara.png").convert("RGBA").resize(img.size).crop(caja).resize((W, H)).save(fotos / f"{nuevo}_mascara.png")
+    if len(sys.argv) > 9 and sys.argv[9] == "personaje":
+        mp = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        dm = ImageDraw.Draw(mp)
+        ancho = (u1 - u0) * W
+        dm.rectangle(((u0 * W) - ancho * 0.15, v0 * H - 0.04 * H, u1 * W + ancho * 0.15, H), fill=(255, 255, 255, 255))
+        cxp = (u0 + u1) / 2 * W   # columna de cables sobre la cabeza
+        dm.rectangle((cxp - ancho * 0.45, 0, cxp + ancho * 0.45, v0 * H), fill=(255, 255, 255, 255))
+        mp.crop(caja).resize((W, H)).save(fotos / f"{nuevo}_mascara.png")
+    else:
+        Image.open(fotos / f"{nombre}_mascara.png").convert("RGBA").resize(img.size).crop(caja).resize((W, H)).save(fotos / f"{nuevo}_mascara.png")
 
     def u(x):
         return (x * W - caja[0]) / (caja[2] - caja[0])
