@@ -424,7 +424,7 @@ def armar(assets, ficha=None):
         import personaje
 
         p = ficha["personaje"]
-        rig = personaje.construir()
+        rig = personaje.construir(variante=p.get("variante"))
         rig.location = p.get("pos", (0, 0, 0))
         rig.rotation_euler = (0, 0, math.radians(p.get("giro", 0)))
         cabeza = _empty("ancla_cabeza")

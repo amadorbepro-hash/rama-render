@@ -198,16 +198,31 @@ def _ojos_y_piel(rig, humano):
             g.inputs["Contrast"].default_value = 0.1
 
 
-def construir(nombre="Tipo"):
-    humano = H.create_human(macro_detail_dict={**T.get_default_macro_info_dict(), **MACRO})
+# Otros personajes de un solo video (p. ej. una persona real que el video nombra): mismas caras y mismo estilo,
+# otro cuerpo, pelo y ropa. La ficha los pide con "personaje": {"variante": "<nombre>"}.
+VARIANTES = {
+    "mujer_1945": {   # Betty Lou Oliver (video 05): mujer joven; la máquina le pone el uniforme y la gorra
+        "macro": {"gender": 0.0, "age": 0.45, "muscle": 0.45, "weight": 0.5, "height": 0.42},
+        "piel": "young_caucasian_female",
+        "equipo": [e for e in EQUIPO if e[0] not in ("Hair", "Clothes")] +
+                  [("Hair", "hair", "bob02"), ("Clothes", "clothes", "female_elegantsuit01"),
+                   ("Clothes", "clothes", "shoes02")],
+    },
+}
+
+
+def construir(nombre="Tipo", variante=None):
+    v = VARIANTES.get(variante or "", {})
+    humano = H.create_human(macro_detail_dict={**T.get_default_macro_info_dict(), **v.get("macro", MACRO)})
     humano.name = nombre
     rig = H.add_builtin_rig(humano, "default")
     rig.name = nombre + ".rig"
-    H.set_character_skin(_archivo("skins", "young_caucasian_male", ext=".mhmat"), humano)
-    for tipo, carpeta, item in EQUIPO:
+    H.set_character_skin(_archivo("skins", v.get("piel", "young_caucasian_male"), ext=".mhmat"), humano)
+    for tipo, carpeta, item in v.get("equipo", EQUIPO):
         H.add_mhclo_asset(_archivo(carpeta, item), humano, asset_type=tipo)
-    ropa = next(o for o in rig.children_recursive if o.name.endswith("male_casualsuit06"))
-    _pintar_playera(ropa)
+    ropa = next((o for o in rig.children_recursive if o.name.endswith("male_casualsuit06")), None)
+    if ropa is not None and not v:
+        _pintar_playera(ropa)
 
     # Caras como shape keys en cero, listas para animar.
     unidades = os.path.join(L.get_mpfb_data(), "targets", "expression", "units", "caucasian")

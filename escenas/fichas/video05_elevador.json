@@ -1,0 +1,135 @@
+{
+ "nombre": "video05_elevador",
+ "fps": 24,
+ "maquina": "elevador",
+ "personaje": {
+  "pos": [ 1200, 30, -20],
+  "giro": 0,
+  "variante": "mujer_1945"
+ },
+ "nota": "Etapa de escenas (2026-12-24). Máquina: render/escenas/maquinas/elevador.py (6 lugares, ver videos/05_elevador/maquina_notas.md). Suma de dur = 233.89 s (voz 233.89 s). 3D 147.13 s, 2D 86.76 s.",
+ "tomas": [
+  { "id": "t01", "dur": 5.55, "frase": "This elevator is falling down the Empire State Building, with all of its cables cut.", "lugar": "hueco", "tipo": "fija", "objetivo": "techo", "dist": [  3.5,  3.3 ], "angulo": [  -8,  -4 ], "altura": [  -1.9,  -1.8 ], "lente": 18, "luces_x": 5.0, "estado": "cortado", "piso_en": {  "n": 64,  "z": 1.8 }, "vel": [  10,  12 ], "acciones": [  "caida",  "chispas" ], "luz_cabina": true, "nota": "gancho = miniatura '75 FLOORS': se entiende sin sonido (cables cortados + número de piso)"
+  },
+  { "id": "t02", "dur": 3.62, "frase": "Seventy-five floors. About the height of the Eiffel Tower.", "video": "graficos/g01_eiffel.mp4"
+  },
+  { "id": "t03", "dur": 4.06, "frase": "Inside is a twenty-year-old woman. She survives the fall.", "lugar": "piso80", "puerta_cab": "cerrada", "tipo": "fija", "objetivo": "cabina_dentro", "dist": [  0.8,  0.78 ], "angulo": [  -22,  -18 ], "altura": [  0.42,  0.42 ], "lente": 18, "pose": "en_cabina", "luces_x": 1.7, "acciones": [  "cab_cae",  "agarrar" ], "cara": "miedo"
+  },
+  { "id": "t04", "dur": 2.63, "frase": "How does anyone live through that?", "lugar": "fosa", "tipo": "fija", "objetivo": "fosa_arriba", "dist": [  0.35,  0.35 ], "angulo": [  15,  15 ], "altura": [  -13.3,  -13.3 ], "lente": 18, "fosa": "vacia", "cabina_z": [  24,  9 ], "acciones": [  "fosa_baja" ]
+  },
+  { "id": "t05a", "dur": 2.13, "frase": "It really happened, in nineteen forty-five.", "lugar": "edificio", "tipo": "fija", "objetivo": "torre", "dist": [  24,  23 ], "angulo": [  24,  22 ], "altura": [  -6,  -5.5 ], "lente": 28
+  },
+  { "id": "t05b", "dur": 2.2, "frase": "For the next few minutes, you're her.", "lugar": "piso80", "tipo": "fija", "objetivo": "cabeza", "dist": [  1.7,  1.6 ], "angulo": [  12,  10 ], "altura": [  -0.05,  -0.05 ], "lente": 40, "pose": "puerta", "puerta_cab": "cerrada", "dial": [  80,  80 ], "cara": "seco"
+  },
+  { "id": "t06", "dur": 4.26, "frase": "And the trick everyone knows, jumping at the last second, would not have saved you.", "lugar": "piso80", "puerta_cab": "cerrada", "tipo": "fija", "objetivo": "cabina_dentro", "dist": [  0.8,  0.8 ], "angulo": [  14,  18 ], "altura": [  -0.35,  -0.35 ], "lente": 18, "pose": "en_cabina", "luces_x": 1.7, "acciones": [  "cab_cae",  "saltar" ], "cara": "alerta"
+  },
+  { "id": "t07", "dur": 3.06, "frase": "A Saturday in July, nine forty in the morning.", "video": "graficos/g12_fecha.mp4"
+  },
+  { "id": "t08a", "dur": 3.7, "frase": "You're Betty Lou Oliver, running an elevator on the eightieth floor.", "lugar": "piso80", "tipo": "fija", "objetivo": "puerta_izq", "dist": [  4.1,  3.9 ], "angulo": [  74,  76 ], "altura": [  0.3,  0.3 ], "lente": 24, "pose": "puerta", "puerta_cab": "cerrada", "dial": [  80,  80 ]
+  },
+  { "id": "t08b", "dur": 2.44, "frase": "It's one of your last days on the job.", "lugar": "piso80", "tipo": "acercar", "objetivo": "cabeza", "dist": [  1.9,  1.6 ], "angulo": [  12,  10 ], "altura": [  -0.3,  -0.3 ], "lente": 30, "pose": "palanca", "puerta_cab": "abierta", "cara": "seco"
+  },
+  { "id": "t09", "dur": 3.35, "frase": "Outside, the fog is so thick the city has disappeared.", "lugar": "piso80", "tipo": "fija", "objetivo": "ventana", "dist": [  3.6,  3.4 ], "angulo": [  96,  94 ], "altura": [  -0.1,  -0.1 ], "lente": 28, "pose": "ventana", "puerta_cab": "cerrada"
+  },
+  { "id": "t10", "dur": 4.4, "frase": "Somewhere inside it, an army bomber is lost, flying far too low.", "lugar": "edificio", "tipo": "fija", "objetivo": "impacto", "dist": [  15.8,  15.8 ], "angulo": [  -24,  -24 ], "altura": [  1.4,  1.4 ], "lente": 30, "acciones": [  "avion_vuela" ], "avion": [  [   -7.8,   -18.5,   31.4  ],  [   -0.5,   -4.0,   30.0  ] ]
+  },
+  { "id": "t11", "dur": 2.73, "frase": "It hits the building just below your floor.", "lugar": "edificio", "tipo": "fija", "objetivo": "impacto", "dist": [  13,  13 ], "angulo": [  -62,  -60 ], "altura": [  -0.8,  -0.8 ], "lente": 32, "acciones": [  "avion_choca" ], "avion": [  [   -7,   -12,   30.4  ] ], "impacto_u": 0.4, "golpes": [  0.95 ]
+  },
+  { "id": "t12", "dur": 4.07, "frase": "The blast throws you out of your elevator. Your clothes are on fire.", "lugar": "piso80", "tipo": "fija", "objetivo": "puerta_izq", "dist": [  4.2,  4.1 ], "angulo": [  60,  58 ], "altura": [  -0.55,  -0.55 ], "lente": 20, "puerta_cab": "cerrada", "acciones": [  "explosion" ], "explosion_u": 0.12, "golpes": [  0.3 ]
+  },
+  { "id": "t13", "dur": 4.51, "frase": "One engine tears straight through the building and lands on a roof across the street.", "video": "graficos/g02_motor.mp4"
+  },
+  { "id": "t14", "dur": 4.64, "frase": "The other one drops into an elevator shaft. Nobody sees where it goes.", "lugar": "hueco", "tipo": "fija", "objetivo": "hueco_arriba", "dist": [  0.6,  0.6 ], "angulo": [  20,  20 ], "altura": [  -22,  -22 ], "lente": 20, "sin_cabina": true, "estado": "intacto", "motor_z": [  30,  4 ], "acciones": [  "motor_cae" ]
+  },
+  { "id": "t15", "dur": 3.67, "frase": "Fourteen people will die today. You are not one of them, yet.", "video": "graficos/g13_catorce.mp4"
+  },
+  { "id": "t16", "dur": 3.66, "frase": "You're badly burned, and the street is a thousand feet below you.", "video": "graficos/g03_mil_pies.mp4"
+  },
+  { "id": "t17a", "dur": 2.06, "frase": "So the rescuers do the obvious thing.", "lugar": "piso80", "tipo": "fija", "objetivo": "rescate", "dist": [  3.4,  3.3 ], "angulo": [  72,  70 ], "altura": [  0.2,  0.2 ], "lente": 28, "rescate": true, "humo": true, "escombros": true, "puerta_cab": "abierta"
+  },
+  { "id": "t17b", "dur": 3.37, "frase": "They carry you into another elevator, and send it down.", "lugar": "piso80", "tipo": "fija", "objetivo": "dial", "dist": [  1.3,  1.25 ], "angulo": [  -8,  -6 ], "altura": [  -0.45,  -0.45 ], "lente": 35, "puerta_cab": "cerrada", "humo": true, "dial": [  80,  74 ], "acciones": [  "dial_baja" ]
+  },
+  { "id": "t18", "dur": 3.5, "frase": "That should be the safest ride in the building. Here's why.", "lugar": "hueco", "tipo": "fija", "objetivo": "cabina_ext", "dist": [  3.5,  3.4 ], "angulo": [  138,  142 ], "altura": [  0.6,  0.5 ], "lente": 26, "estado": "intacto", "piso": 79, "vel": [  1.2,  1.2 ], "acciones": [  "bajar" ]
+  },
+  { "id": "t19", "dur": 2.74, "frase": "Your car hangs from six steel ropes.", "lugar": "hueco", "tipo": "fija", "objetivo": "cuerdas", "dist": [  1.7,  1.6 ], "angulo": [  118,  122 ], "altura": [  -1.0,  0.9 ], "lente": 24, "estado": "intacto", "piso": 78, "vel": [  1.2,  1.2 ], "acciones": [  "bajar" ]
+  },
+  { "id": "t20", "dur": 9.17, "frase": "Together, they could hold several cars like yours, full of people. Lose one, and the rest still hold you easily. To drop, every one of them has to go at once.", "video": "graficos/g04_seis_cables.mp4"
+  },
+  { "id": "t22", "dur": 2.77, "frase": "That second engine fell down your shaft.", "lugar": "hueco", "tipo": "fija", "objetivo": "hueco_arriba", "dist": [  0.7,  0.7 ], "angulo": [  35,  35 ], "altura": [  -20.8,  -20.8 ], "lente": 18, "estado": "intacto", "motor_z": [  30,  6 ], "acciones": [  "motor_cae" ], "corte": []
+  },
+  { "id": "t23", "dur": 5.09, "frase": "On its way, it cut all six ropes, and one thinner cable: the one that's supposed to save you.", "lugar": "hueco", "tipo": "fija", "objetivo": "cuerdas", "dist": [  3.1,  3.0 ], "angulo": [  140,  144 ], "altura": [  0.3,  0.3 ], "lente": 28, "estado": "cortado", "rayos_x": true, "resaltar": [  "cuerdas",  "gobernador_cable" ], "piso": 77, "vel": [  0,  1.0 ], "acciones": [  "arranca" ]
+  },
+  { "id": "t24", "dur": 2.96, "frase": "The doors slide shut. Nobody knows.", "lugar": "piso80", "tipo": "fija", "objetivo": "puerta_cab", "dist": [  1.55,  1.5 ], "angulo": [  182,  180 ], "altura": [  0.1,  0.1 ], "lente": 22, "pose": "palanca", "puerta_cab": "abierta", "acciones": [  "puertas_cierran" ], "cara": "seco"
+  },
+  { "id": "t25", "dur": 4.07, "frase": "The whole fall takes only a few seconds. Here it is, slowed down.", "lugar": "hueco", "tipo": "fija", "objetivo": "cabina_ext", "dist": [  3.4,  3.3 ], "angulo": [  -58,  -62 ], "altura": [  0.6,  0.5 ], "lente": 24, "estado": "cortado", "piso": 75, "vel": [  0,  3 ], "acciones": [  "arranca" ]
+  },
+  { "id": "t26", "dur": 4.09, "frase": "For the first second, you weigh nothing. Your feet barely touch the floor.", "lugar": "piso80", "puerta_cab": "cerrada", "tipo": "fija", "objetivo": "cabina_dentro", "dist": [  0.8,  0.78 ], "angulo": [  0,  4 ], "altura": [  0.0,  0.0 ], "lente": 18, "pose": "en_cabina", "luces_x": 1.7, "acciones": [  "cab_cae",  "flotar" ], "cara": "sorpresa"
+  },
+  { "id": "t27", "dur": 4.2, "frase": "Seventy floors. Up in the machine room, something should already be stopping you.", "lugar": "hueco", "tipo": "fija", "objetivo": "cuerdas", "dist": [  2.6,  2.5 ], "angulo": [  -140,  -136 ], "altura": [  -0.6,  1.2 ], "lente": 24, "estado": "cortado", "piso_en": {  "n": 70,  "z": 4.0 }, "vel": [  5,  6 ], "acciones": [  "caida" ]
+  },
+  { "id": "t28", "dur": 4.12, "frase": "That thinner cable runs from your car up to a spinning wheel called a governor.", "lugar": "maquinas", "tipo": "orbitar", "objetivo": "gobernador", "dist": [  2.5,  2.4 ], "angulo": [  18,  42 ], "altura": [  0.4,  0.4 ], "lente": 30, "gob": "entero", "acciones": [  "gob_gira" ]
+  },
+  { "id": "t29a", "dur": 2.18, "frase": "Fall too fast, and it spins too fast.", "lugar": "maquinas", "tipo": "fija", "objetivo": "gob_pesas", "dist": [  1.4,  1.3 ], "angulo": [  -30,  -26 ], "altura": [  0.1,  0.1 ], "lente": 35, "gob": "entero", "gob_vel": [  1.2,  2.6 ], "gob_abre": [  0.3,  0.75 ], "acciones": [  "gob_gira" ]
+  },
+  { "id": "t29b", "dur": 3.89, "frase": "Weights fly outward, grab that cable, and yank the brakes on.", "lugar": "maquinas", "tipo": "fija", "objetivo": "gobernador", "dist": [  2.2,  2.1 ], "angulo": [  40,  44 ], "altura": [  0.3,  0.3 ], "lente": 30, "gob": "entero", "rayos_x": true, "resaltar": [  "pesas",  "mordaza" ], "acciones": [  "gob_dispara" ]
+  },
+  { "id": "t30a", "dur": 1.71, "frase": "This morning, that cable is cut.", "lugar": "hueco", "tipo": "fija", "objetivo": "gob_cable", "dist": [  1.1,  1.0 ], "angulo": [  62,  58 ], "altura": [  0.2,  0.3 ], "lente": 30, "estado": "cortado", "resaltar": [  "gobernador_cable" ], "piso": 66, "vel": [  6,  6.5 ], "acciones": [  "caida" ]
+  },
+  { "id": "t30b", "dur": 3.81, "frase": "Up in the machine room, the governor never even feels you falling.", "video": "graficos/g16_gobernador.mp4"
+  },
+  { "id": "t31", "dur": 3.47, "frase": "Sixty floors. The brakes on your car are an old idea.", "lugar": "hueco", "tipo": "acercar", "objetivo": "cabina_ext", "dist": [  2.7,  2.3 ], "angulo": [  158,  155 ], "altura": [  -1.3,  -1.2 ], "lente": 24, "luz_cabina": true, "acciones": [  "caida",  "chispas" ], "estado": "cortado", "piso_en": {  "n": 60,  "z": 0.9 }, "vel": [  6,  7 ]
+  },
+  { "id": "t32a", "dur": 1.95, "frase": "They go back to eighteen fifty-four,", "lugar": "otis", "tipo": "fija", "objetivo": "otis_salon", "dist": [  9.2,  9.0 ], "angulo": [  14,  16 ], "altura": [  -2.6,  -2.6 ], "lente": 28, "cuerda": "entera"
+  },
+  { "id": "t32b", "dur": 3.68, "frase": "when Elisha Otis stood on a platform in front of a crowd in New York,", "lugar": "otis", "tipo": "fija", "objetivo": "otis_mira", "dist": [  9.0,  8.9 ], "angulo": [  23,  23.5 ], "altura": [  -0.4,  -0.4 ], "lente": 24, "cuerda": "entera", "cameo": {  "donde": "cameo_otis",  "cara": "tonto",  "luz": 220 }
+  },
+  { "id": "t32c", "dur": 2.09, "frase": "and had the rope holding it cut.", "lugar": "otis", "tipo": "fija", "objetivo": "otis_plat", "dist": [  5.0,  4.8 ], "angulo": [  -26,  -24 ], "altura": [  0.4,  0.4 ], "lente": 30, "cuerda": "entera", "acciones": [  "otis_corte" ], "corte_u": 0.35
+  },
+  { "id": "t33", "dur": 4.01, "frase": "Metal teeth bit into the rails, and it stopped after a few inches.", "lugar": "otis", "tipo": "fija", "objetivo": "dientes", "dist": [  1.25,  1.15 ], "angulo": [  -37,  -33 ], "altura": [  0.1,  0.1 ], "lente": 35, "cuerda": "entera", "acciones": [  "otis_corte" ], "corte_u": 0.2, "golpes": [  0.6 ]
+  },
+  { "id": "t34", "dur": 4.04, "frase": "Your car has those teeth. But nothing is left to tell them to bite.", "lugar": "hueco", "tipo": "fija", "objetivo": "frenos", "dist": [  1.35,  1.3 ], "angulo": [  112,  116 ], "altura": [  0.05,  0.05 ], "lente": 28, "luces_x": 3.0, "fantasma": 3.5, "estado": "cortado", "rayos_x": true, "resaltar": [  "frenos" ], "piso": 55, "vel": [  7,  8 ], "acciones": [  "caida" ]
+  },
+  { "id": "t35", "dur": 4.58, "frase": "Fifty floors. A car falling this far can pass two hundred kilometers an hour.", "lugar": "hueco", "tipo": "fija", "objetivo": "cuerdas", "dist": [  2.4,  2.4 ], "angulo": [  -145,  -150 ], "altura": [  -0.45,  -0.4 ], "lente": 24, "estado": "cortado", "piso_en": {  "n": 50,  "z": 5.0 }, "vel": [  10,  11 ], "acciones": [  "caida" ]
+  },
+  { "id": "t36a", "dur": 2.89, "frase": "Later, she told her sister: I was going down so fast", "video": "graficos/g14_cita.mp4"
+  },
+  { "id": "t36b", "dur": 2.53, "frase": "that I just had to hang onto the sides.", "lugar": "piso80", "puerta_cab": "cerrada", "tipo": "fija", "objetivo": "cabina_dentro", "dist": [  0.82,  0.8 ], "angulo": [  18,  22 ], "altura": [  0.1,  0.1 ], "lente": 18, "pose": "en_cabina", "luces_x": 1.7, "acciones": [  "cab_cae",  "agarrar" ], "temblor": 0.02, "cara": "miedo"
+  },
+  { "id": "t37", "dur": 3.43, "frase": "Forty floors. So, should you jump just before the bottom?", "lugar": "hueco", "tipo": "fija", "objetivo": "cabina_ext", "dist": [  3.0,  2.9 ], "angulo": [  -150,  -154 ], "altura": [  -1.6,  -1.5 ], "lente": 22, "luz_cabina": true, "estado": "cortado", "piso_en": {  "n": 40,  "z": 1.4 }, "vel": [  11,  12 ], "acciones": [  "caida" ]
+  },
+  { "id": "t38", "dur": 5.94, "frase": "Your best jump takes about thirteen kilometers an hour off a fall of over two hundred. Almost nothing.", "video": "graficos/g05_salto.mp4"
+  },
+  { "id": "t39", "dur": 4.24, "frase": "And there are no windows. You'd have to guess the right tenth of a second, blind.", "video": "graficos/g06_ciego.mp4"
+  },
+  { "id": "t41", "dur": 8.08, "frase": "What actually saved her was underneath the car. This shaft is narrow, and almost sealed. The car fills it like a plunger in a syringe.", "video": "graficos/g07_jeringa.mp4"
+  },
+  { "id": "t42", "dur": 4.86, "frase": "Air below the car can't get out fast enough. It squeezes, and starts pushing back.", "video": "graficos/g17_aire.mp4"
+  },
+  { "id": "t43", "dur": 3.34, "frase": "Twenty floors. The faster you fall, the harder it pushes.", "video": "graficos/g15_empuje.mp4"
+  },
+  { "id": "t44", "dur": 2.75, "frase": "And there's a second cushion waiting at the bottom.", "lugar": "fosa", "tipo": "acercar", "objetivo": "fosa_piso", "dist": [  3.0,  2.5 ], "angulo": [  30,  30 ], "altura": [  1.6,  1.3 ], "lente": 24, "fosa": "vacia"
+  },
+  { "id": "t45a", "dur": 1.89, "frase": "The six cut ropes got there first.", "lugar": "fosa", "tipo": "fija", "objetivo": "pila", "dist": [  2.6,  2.5 ], "angulo": [  -30,  -28 ], "altura": [  1.6,  1.6 ], "lente": 24, "fosa": "vacia", "acciones": [  "cuerdas_caen" ]
+  },
+  { "id": "t45b", "dur": 3.37, "frase": "They're lying in a pile, coiled up like a giant spring.", "lugar": "fosa", "tipo": "acercar", "objetivo": "pila", "dist": [  2.0,  1.7 ], "angulo": [  40,  42 ], "altura": [  0.9,  0.8 ], "lente": 30, "fosa": "pila", "resaltar": [  "espiral" ]
+  },
+  { "id": "t46", "dur": 3.37, "frase": "The car lands on the coil, and then on the floor of the shaft.", "lugar": "fosa", "tipo": "fija", "objetivo": "pila", "dist": [  3.0,  3.0 ], "angulo": [  -32,  -30 ], "altura": [  0.9,  0.9 ], "lente": 22, "fosa": "pila", "cabina_z": [  5,  0 ], "impacto_u": 0.3, "acciones": [  "aterriza" ], "golpes": [  0.95 ]
+  },
+  { "id": "t47", "dur": 4.71, "frase": "The man in charge of the elevators said that floor was crushed like an eggshell.", "video": "graficos/g08_cascara.mp4"
+  },
+  { "id": "t48", "dur": 2.6, "frase": "Rescuers had to cut her out of the car.", "lugar": "fosa", "tipo": "fija", "objetivo": "soplete", "dist": [  1.6,  1.5 ], "angulo": [  40,  44 ], "altura": [  0.2,  0.2 ], "lente": 30, "fosa": "aplastada", "cabina_z": [  0.54,  0.54 ], "acciones": [  "soplete" ]
+  },
+  { "id": "t49", "dur": 4.99, "frase": "Her pelvis, her back and her neck were broken. She had been awake the entire way down.", "video": "graficos/g09_huesos.mp4"
+  },
+  { "id": "t50", "dur": 7.96, "frase": "She spent months in the hospital. Then she went home to Arkansas, and had three children. Betty Lou Oliver lived another fifty-four years.", "video": "graficos/g10_vida.mp4"
+  },
+  { "id": "t51b", "dur": 3.37, "frase": "Nobody has survived a longer elevator fall since.", "lugar": "fosa", "tipo": "fija", "objetivo": "fosa_arriba", "dist": [  0.35,  0.35 ], "angulo": [  -10,  -10 ], "altura": [  -13.2,  -13.0 ], "lente": 18, "fosa": "aplastada", "cabina_z": [  -30,  -30 ]
+  },
+  { "id": "t52", "dur": 8.25, "frase": "And today, your elevator would have to fail the way hers did. A bomber, in the fog, cutting every rope and the brake cable in a single morning.", "video": "graficos/g11_lista.mp4"
+  },
+  { "id": "t54", "dur": 3.15, "frase": "Next time the doors slide shut, that's what it would take.", "lugar": "piso80", "tipo": "fija", "objetivo": "cabina_dentro", "dist": [  2.6,  2.6 ], "angulo": [  0,  0 ], "altura": [  0.2,  0.2 ], "lente": 26, "pose": "en_cabina", "puerta_cab": "abierta", "acciones": [  "puertas_cierran" ], "cara": "seco"
+  },
+  { "id": "t55", "dur": 3.94, "frase": "If you want to know what else is quietly keeping you alive, subscribe.", "lugar": "maquinas", "tipo": "alejar", "objetivo": "gobernador", "dist": [  1.9,  3.6 ], "angulo": [  30,  34 ], "altura": [  0.3,  0.5 ], "lente": 30, "gob": "entero", "gob_vel": [  0.6,  0.6 ], "gob_abre": [  0.15,  0.15 ], "acciones": [  "gob_gira" ]
+  }
+ ]
+}
